@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDirectoryGrid, { type ProjectCardData } from '../../components/ProjectDirectoryGrid';
+import { BASE_PATH, withBase } from '../../config/site';
+import githubInventory from '../../data/github-inventory.json';
+
+const rawProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const projectCards: ProjectCardData[] = rawProjects.map(({ data }) => ({
+  slug: data.slug,
+  title: data.title,
+  summary: data.summary,
+  categories: data.categories,
+  primaryLanguage: data.primaryLanguage,
+  license: data.license,
+  repoUrl: data.repoUrl,
+  demoUrl: data.demo?.url,
+  demoLabel: data.demo?.label,
+  skillsDemonstrated: data.skillsDemonstrated,
+  visual: data.visual,
+}));
+---
+
+<BaseLayout
+  title="Projects Directory — Ridhaant Thackur"
+  description="Verified software systems, case studies, architecture schematics, and commit permalinks built by Ridhaant Thackur."
+  canonicalPath="/projects/"
+>
+  <section class="projects-page">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb mono-code">
+        <a href={withBase('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Projects</span>
+      </nav>
+
+      <header class="page-header">
+        <span class="mono-label">VERIFIED PROJECT DIRECTORY</span>
+        <h1>Engineering Case Studies ({rawProjects.length} Systems)</h1>
+        <p class="prose-measure">
+          All projects below were audited directly against <code>github.com/Ridhaant</code> ({githubInventory.total_owned_public_repos} total owned public repos on {githubInventory.audited_at.slice(0, 10)}). Filter by domain or inspect each system’s architecture, source commits, and honest tradeoffs.
+        </p>
+      </header>
+
+      <ProjectDirectoryGrid projects={projectCards} basePath={BASE_PATH} client:load />
+
+      <aside class="inventory-note surface-card" aria-labelledby="inventory-audit-title">
+        <h2 id="inventory-audit-title" class="mono-label">NON-CODE / PROFILE REPOSITORIES OMITTED FROM SOFTWARE DIRECTORY</h2>
+        <ul>
+          <li>
+            <strong>Ridhaant/Ridhaant:</strong> GitHub profile repository (`ReadMe.md` + `snake.yml`) used strictly as a verified biography source.
+          </li>
+          <li>
+            <strong>Ridhaant/AlgoStack-Public:</strong> White-label directory showcase containing placeholder `0`-byte files linking back to AlgoStack’s executable codebase.
+          </li>
+          <li>
+            <strong>Ridhaant/Job-Automator:</strong> Architecture &amp; design blueprint (`README.md`, `.gitignore`, diagrams only) omitted until implementation files are committed.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-page {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .breadcrumb a {
+    color: var(--accent-mint);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .page-header {
+    margin-bottom: 2.25rem;
+  }
+  .page-header h1 {
+    margin: 0.45rem 0 0.75rem;
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+  .inventory-note {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .inventory-note ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.92rem;
+  }
+</style>

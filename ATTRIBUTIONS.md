@@ -1,0 +1,17 @@
+# Credits, Licenses & Notices
+
+This portfolio (`https://ridhaant.github.io/portfolio/`) uses the following packages, fonts, and project assets:
+
+- **Framework & Tooling:**
+  - [Astro](https://astro.build/) & `@astrojs/react`, `@astrojs/sitemap`, `@astrojs/check` — MIT License.
+  - [React](https://react.dev/) & `react-dom` — MIT License.
+  - [Motion](https://motion.dev/) (`motion/react` `useScroll`, `useReducedMotion`, `MotionConfig`) — MIT License.
+- **Self-Hosted Fonts:**
+  - [`@fontsource/geist`](https://fontsource.org/fonts/geist) (Geist Sans by Vercel) — SIL Open Font License 1.1.
+  - [`@fontsource/ibm-plex-mono`](https://fontsource.org/fonts/ibm-plex-mono) (IBM Plex Mono by IBM) — SIL Open Font License 1.1.
+- **Interactive Behavior References (Implemented Directly Without Copied Proprietary Code):**
+  - Scoped hero cursor spotlight & target reticle inspired by [21st.dev Motion Primitives Cursor](https://21st.dev/@ibelick/components/cursor) and [React Bits Target Cursor](https://reactbits.dev/animations/target-cursor).
+  - Sticky chapter scroll progression & SVG path trace inspired by [21st.dev Interactive Scrolling Story](https://21st.dev/@minhxthanh/components/interactive-scrolling-story-component), [21st.dev SVG Follow Scroll](https://21st.dev/@reuno-ui/components/svg-follow-scroll), and [Aceternity Sticky Scroll Reveal](https://ui.aceternity.com/components/sticky-scroll-reveal), implemented natively using `motion/react` and semantic HTML/SVG.
+- **Project Screenshots & Evidence:**
+  - `public/images/algostack-equity.webp`, `algostack-commodity.webp`, `sentitrade-dash.webp`, `sentinelvault-overview.webp`, `khetsetu-catalogue.webp`, `gemvault-inventory.webp`, and `electronics-crm-dashboard.webp` were captured from Ridhaant Thackur's public repositories (`Ridhaant/*`) during Playwright verification runs and optimized locally to WebP.
+  - All SVG diagrams (Hero System Trace, AlgoStack sticky architecture, Nexus data path, VectorSweep grid, SentiTrade pipeline, SentinelVault role matrix) are original drawings authored from repository source code.

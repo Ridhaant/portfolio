@@ -1,0 +1,246 @@
+---
+interface Props {
+  type: 'nexus-data-path' | 'vectorsweep-grid' | 'sentitrade-pipeline' | 'sentinelvault-matrix';
+  alt: string;
+}
+
+const { type, alt } = Astro.props;
+const uid = `diag-${type}`;
+---
+
+{
+  type === 'nexus-data-path' && (
+    <svg
+      viewBox="0 0 640 380"
+      width="640"
+      height="380"
+      role="img"
+      aria-labelledby={`${uid}-title ${uid}-desc`}
+      class="w-full h-auto"
+    >
+      <title id={`${uid}-title`}>Nexus Price Bus Data Path Architecture</title>
+      <desc id={`${uid}-desc`}>{alt}</desc>
+      <rect width="640" height="380" rx="12" fill="#0D141D" stroke="#223142" stroke-width="1.5" />
+
+      <!-- Ingestion Column -->
+      <rect x="24" y="42" width="150" height="68" rx="8" fill="#101822" stroke="#31465E" />
+      <text x="99" y="70" text-anchor="middle" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13" font-weight="600">NSE Equities</text>
+      <text x="99" y="90" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">yfinance / NSE 1s</text>
+
+      <rect x="24" y="138" width="150" height="68" rx="8" fill="#101822" stroke="#31465E" />
+      <text x="99" y="166" text-anchor="middle" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13" font-weight="600">Binance Crypto</text>
+      <text x="99" y="186" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">WSS + CoinGecko</text>
+
+      <rect x="24" y="234" width="150" height="68" rx="8" fill="#101822" stroke="#31465E" />
+      <text x="99" y="262" text-anchor="middle" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13" font-weight="600">Custom Feeds</text>
+      <text x="99" y="282" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">callable -&gt; IST dict</text>
+
+      <!-- Delta Gate -->
+      <path d="M 174 76 L 222 172 M 174 172 L 222 172 M 174 268 L 222 172" stroke="#31465E" stroke-width="2" fill="none" />
+      <rect x="222" y="116" width="136" height="112" rx="8" fill="#15202D" stroke="#68F0C4" stroke-width="1.5" />
+      <text x="290" y="152" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">DELTA FILTER</text>
+      <text x="290" y="176" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">|px - prev| &gt; 1e-9</text>
+      <text x="290" y="200" text-anchor="middle" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11">Drops unchanged ticks</text>
+
+      <!-- Active ZMQ Fast Path -->
+      <path d="M 358 148 L 418 96" stroke="#68F0C4" stroke-width="2.5" fill="none" />
+      <rect x="418" y="42" width="198" height="106" rx="8" fill="#101822" stroke="#68F0C4" stroke-width="1.5" />
+      <text x="517" y="70" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">PRIMARY: ZMQ PUB</text>
+      <text x="517" y="94" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">tcp://127.0.0.1:28081</text>
+      <text x="517" y="116" text-anchor="middle" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11">Topics: equity | crypto | all</text>
+      <text x="517" y="134" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10">SNDHWM=2 · LINGER=0</text>
+
+      <!-- Amber Atomic JSON Fallback Path -->
+      <path d="M 358 198 L 418 256" stroke="#F5A623" stroke-width="2" stroke-dasharray="6 4" fill="none" />
+      <rect x="418" y="198" width="198" height="114" rx="8" fill="#101822" stroke="#F5A623" stroke-width="1.5" />
+      <text x="517" y="226" text-anchor="middle" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">FALLBACK: ATOMIC JSON</text>
+      <text x="517" y="250" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">_AtomicJsonWriter</text>
+      <text x="517" y="272" text-anchor="middle" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11">.tmp write -&gt; os.replace()</text>
+      <text x="517" y="294" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10">Zero torn reads on fallback</text>
+
+      <text x="320" y="352" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">nexus_price_bus.py // Dual-transport pub/sub with crash-safe state snapshots</text>
+    </svg>
+  )
+}
+
+{
+  type === 'vectorsweep-grid' && (
+    <svg
+      viewBox="0 0 640 380"
+      width="640"
+      height="380"
+      role="img"
+      aria-labelledby={`${uid}-title ${uid}-desc`}
+      class="w-full h-auto"
+    >
+      <title id={`${uid}-title`}>VectorSweep Strategy Parameter Grid &amp; Boolean Masks</title>
+      <desc id={`${uid}-desc`}>{alt}</desc>
+      <rect width="640" height="380" rx="12" fill="#0D141D" stroke="#223142" stroke-width="1.5" />
+
+      <!-- Left Decimal Grid Matrix -->
+      <text x="32" y="42" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">1. DECIMAL-28 PARAMETER GRID</text>
+      <rect x="32" y="56" width="166" height="252" rx="8" fill="#101822" stroke="#31465E" />
+      <text x="48" y="82" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">x[0]     = 0.008000</text>
+      <text x="48" y="108" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">x[1]     = 0.008001</text>
+      <text x="48" y="134" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="11">x[i]     = prev + Δ</text>
+      <line x1="46" y1="150" x2="184" y2="150" stroke="#223142" />
+      <text x="48" y="176" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11">buy[N]   = pc + x</text>
+      <text x="48" y="200" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11">sell[N]  = pc - x</text>
+      <text x="48" y="224" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="11">sl[N]    = anchor ∓ x</text>
+      <text x="48" y="248" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="11">t1..5[N] = ladder</text>
+      <text x="48" y="284" fill="#93A7BC" font-family="Geist, sans-serif" font-size="11">Zero float64 step drift</text>
+
+      <!-- Middle SoA Boolean Mask Grid -->
+      <path d="M 198 182 L 236 182" stroke="#68F0C4" stroke-width="2" />
+      <text x="236" y="42" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">2. BROADCAST &amp; MASK MATRIX</text>
+      <rect x="236" y="56" width="212" height="252" rx="8" fill="#101822" stroke="#68F0C4" stroke-width="1.5" />
+
+      <!-- 4x4 State Grid visual -->
+      <rect x="256" y="76" width="38" height="28" rx="4" fill="#15202D" stroke="#31465E" />
+      <rect x="300" y="76" width="38" height="28" rx="4" fill="rgba(104,240,196,0.22)" stroke="#68F0C4" />
+      <rect x="344" y="76" width="38" height="28" rx="4" fill="rgba(104,240,196,0.22)" stroke="#68F0C4" />
+      <rect x="388" y="76" width="38" height="28" rx="4" fill="#15202D" stroke="#31465E" />
+
+      <rect x="256" y="112" width="38" height="28" rx="4" fill="rgba(104,240,196,0.22)" stroke="#68F0C4" />
+      <rect x="300" y="112" width="38" height="28" rx="4" fill="rgba(245,166,35,0.22)" stroke="#F5A623" />
+      <rect x="344" y="112" width="38" height="28" rx="4" fill="#15202D" stroke="#31465E" />
+      <rect x="388" y="112" width="38" height="28" rx="4" fill="rgba(104,240,196,0.22)" stroke="#68F0C4" />
+
+      <text x="342" y="168" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">can_enter &amp; (px &gt;= buy_above)</text>
+      <text x="342" y="192" text-anchor="middle" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="11">np.where(any_exit, net, 0)</text>
+      <text x="342" y="222" text-anchor="middle" fill="#93A7BC" font-family="Geist, sans-serif" font-size="11.5">Contiguous Structure-of-Arrays</text>
+      <text x="342" y="244" text-anchor="middle" fill="#93A7BC" font-family="Geist, sans-serif" font-size="11.5">~11 MB float32/bool (38×32K)</text>
+      <text x="342" y="284" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="10.5">No Python object inner loop</text>
+
+      <!-- Right Execution Tiers -->
+      <path d="M 448 182 L 480 182" stroke="#68F0C4" stroke-width="2" />
+      <text x="480" y="42" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">3. AUTO TIERS</text>
+      <rect x="480" y="56" width="136" height="74" rx="8" fill="#15202D" stroke="#68F0C4" />
+      <text x="548" y="84" text-anchor="middle" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13" font-weight="600">CuPy CUDA</text>
+      <text x="548" y="106" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10">GPU VRAM path</text>
+
+      <rect x="480" y="145" width="136" height="74" rx="8" fill="#15202D" stroke="#68F0C4" />
+      <text x="548" y="173" text-anchor="middle" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13" font-weight="600">Numba @njit</text>
+      <text x="548" y="195" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="10">31.34M evals/s</text>
+
+      <rect x="480" y="234" width="136" height="74" rx="8" fill="#101822" stroke="#F5A623" />
+      <text x="548" y="262" text-anchor="middle" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13" font-weight="600">NumPy</text>
+      <text x="548" y="284" text-anchor="middle" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="10">Baseline fallback</text>
+
+      <text x="320" y="352" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">vectorsweep.py // Parallel LLVM &amp; CUDA array kernels with NumPy fallback</text>
+    </svg>
+  )
+}
+
+{
+  type === 'sentitrade-pipeline' && (
+    <svg
+      viewBox="0 0 640 380"
+      width="640"
+      height="380"
+      role="img"
+      aria-labelledby={`${uid}-title ${uid}-desc`}
+      class="w-full h-auto"
+    >
+      <title id={`${uid}-title`}>SentiTrade Annotated Headline Document Pipeline</title>
+      <desc id={`${uid}-desc`}>{alt}</desc>
+      <rect width="640" height="380" rx="12" fill="#0D141D" stroke="#223142" stroke-width="1.5" />
+
+      <text x="32" y="42" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">ANNOTATED HEADLINE CLASSIFICATION TRACE</text>
+
+      <!-- Sample Input Card -->
+      <rect x="32" y="58" width="576" height="72" rx="8" fill="#101822" stroke="#31465E" />
+      <text x="48" y="84" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">RSS INGEST (ET Markets / Moneycontrol) -&gt; _article_id() = sha256(url)[:16]</text>
+      <text x="48" y="109" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="13.5" font-weight="600">"RBI announces rate cut, strong guidance for Banking &amp; FII inflows"</text>
+
+      <!-- Vertical connectors -->
+      <line x1="120" y1="130" x2="120" y2="164" stroke="#68F0C4" stroke-width="2" />
+      <line x1="320" y1="130" x2="320" y2="164" stroke="#68F0C4" stroke-width="2" />
+      <line x1="520" y1="130" x2="520" y2="164" stroke="#68F0C4" stroke-width="2" />
+
+      <!-- 3 Pipeline Stages -->
+      <rect x="32" y="164" width="176" height="102" rx="8" fill="#15202D" stroke="#31465E" />
+      <text x="120" y="190" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">1. FIFO DEDUP</text>
+      <text x="120" y="214" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">_DedupeCache</text>
+      <text x="120" y="236" text-anchor="middle" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11">Bounded 10K set+deque</text>
+      <text x="120" y="254" text-anchor="middle" fill="#93A7BC" font-family="Geist, sans-serif" font-size="10.5">Evicts oldest O(1)</text>
+
+      <rect x="232" y="164" width="176" height="102" rx="8" fill="#15202D" stroke="#68F0C4" stroke-width="1.5" />
+      <text x="320" y="190" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">2. SCORE ENGINE</text>
+      <text x="320" y="214" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">VADER + NSE Boost</text>
+      <text x="320" y="236" text-anchor="middle" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">+-0.05/hit (cap 0.5)</text>
+      <text x="320" y="254" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">x1.2 impact -&gt; [-1,1]</text>
+
+      <rect x="432" y="164" width="176" height="102" rx="8" fill="#15202D" stroke="#31465E" />
+      <text x="520" y="190" text-anchor="middle" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">3. SECTOR &amp; BUS</text>
+      <text x="520" y="214" text-anchor="middle" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11">["Banking"]</text>
+      <text x="520" y="236" text-anchor="middle" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11">ZMQ PUSH :28090</text>
+      <text x="520" y="254" text-anchor="middle" fill="#93A7BC" font-family="Geist, sans-serif" font-size="10.5">+ /intel/ Dash UI</text>
+
+      <!-- Output Event Footer -->
+      <rect x="32" y="286" width="576" height="44" rx="6" fill="#080D13" stroke="#223142" />
+      <text x="46" y="313" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="10">
+        Signal &#123; label: "BULLISH", sector: ["Banking"], impact: "HIGH" &#125;
+      </text>
+      <text x="320" y="358" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">sentiment_analyzer.py &amp; sentitrade.py // 17/17 pytest specs passing</text>
+    </svg>
+  )
+}
+
+{
+  type === 'sentinelvault-matrix' && (
+    <svg
+      viewBox="0 0 640 380"
+      width="640"
+      height="380"
+      role="img"
+      aria-labelledby={`${uid}-title ${uid}-desc`}
+      class="w-full h-auto"
+    >
+      <title id={`${uid}-title`}>SentinelVault Multi-Tenant RBAC &amp; Audit Matrix</title>
+      <desc id={`${uid}-desc`}>{alt}</desc>
+      <rect width="640" height="380" rx="12" fill="#0D141D" stroke="#223142" stroke-width="1.5" />
+
+      <text x="28" y="38" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">RBAC, TENANT ISOLATION &amp; CRYPTOGRAPHIC CONTROLS</text>
+
+      <!-- Header row -->
+      <rect x="28" y="54" width="584" height="38" rx="6" fill="#15202D" stroke="#31465E" />
+      <text x="42" y="78" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">ROLE</text>
+      <text x="164" y="78" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">MFA GUARD</text>
+      <text x="282" y="78" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">TENANT DIR</text>
+      <text x="404" y="78" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">AES-256-GCM</text>
+      <text x="518" y="78" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">AUDIT CHAIN</text>
+
+      <!-- Row 1: admin -->
+      <rect x="28" y="102" width="584" height="54" rx="6" fill="#101822" stroke="#68F0C4" stroke-opacity="0.6" />
+      <text x="42" y="134" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">admin</text>
+      <text x="164" y="134" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="11.5">TOTP + Backup</text>
+      <text x="282" y="134" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="10.5">org_id Root</text>
+      <text x="404" y="134" fill="#68F0C4" font-family="IBM Plex Mono, monospace" font-size="10.5">Manage AAD</text>
+      <text x="518" y="134" fill="#68F0C4" font-family="Geist, sans-serif" font-size="11.5">Verify Log</text>
+
+      <!-- Row 2: analyst -->
+      <rect x="28" y="166" width="584" height="54" rx="6" fill="#101822" stroke="#223142" />
+      <text x="42" y="198" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">analyst</text>
+      <text x="164" y="198" fill="#EAF0F6" font-family="Geist, sans-serif" font-size="11.5">TOTP + CSRF</text>
+      <text x="282" y="198" fill="#EAF0F6" font-family="IBM Plex Mono, monospace" font-size="10.5">Scoped org</text>
+      <text x="404" y="198" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">Scoped Read</text>
+      <text x="518" y="198" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11.5">Append Event</text>
+
+      <!-- Row 3: client_readonly -->
+      <rect x="28" y="230" width="584" height="54" rx="6" fill="#101822" stroke="#223142" />
+      <text x="42" y="262" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">client_ro</text>
+      <text x="164" y="262" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11.5">Session Gate</text>
+      <text x="282" y="262" fill="#B8C7D6" font-family="IBM Plex Mono, monospace" font-size="10.5">Read-Only</text>
+      <text x="404" y="262" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">Denied</text>
+      <text x="518" y="262" fill="#B8C7D6" font-family="Geist, sans-serif" font-size="11.5">Auth Logged</text>
+
+      <!-- Bottom Shamir Boundary Note -->
+      <rect x="28" y="296" width="584" height="42" rx="6" fill="#15202D" stroke="#F5A623" stroke-opacity="0.5" />
+      <text x="42" y="321" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="10">
+        AUDIT: SHA-256 JSONL hash chain (19/19 core pass) · Shamir GF(257) boundary noted
+      </text>
+      <text x="320" y="362" text-anchor="middle" fill="#93A7BC" font-family="IBM Plex Mono, monospace" font-size="10.5">enterprise_auth.py &amp; sentinel_vault.py // Multi-tenant isolation at the access boundary</text>
+    </svg>
+  )
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "electronics-crm",
+  "title": "Electronics CRM",
+  "order": 8,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "None declared in GitHub metadata",
+  "primaryLanguage": "TypeScript",
+  "repoName": "Electronics-Crm-",
+  "repoUrl": "https://github.com/Ridhaant/Electronics-Crm-",
+  "defaultBranch": "main",
+  "commitSha": "2e301399ec653705efb62468cd56cf6740abc924",
+  "demo": {
+    "url": "https://ridhaant.github.io/Electronics-Crm-/",
+    "label": "Live GitHub Pages Demo",
+    "credentialsNote": "Sign in as owner@soneja.com / Soneja@123 (uses browser-resident handleMockApi when backend API is unmounted).",
+    "verifiedAt": "2026-11-26"
+  },
+  "categories": ["Full-Stack Apps", "IPC & Data"],
+  "summary": "Indian wholesale electronics distribution ERP reconciling per-model TV stock, multi-tranche dealer credit aging, and 18% GST Input Tax Credit waterfalls.",
+  "problem": "Regional electronics distributors lose visibility into actual net profitability when purchase costs include 18% GST Input Tax Credit (ITC) and wholesale dealer invoices settle across staggered partial tranches.",
+  "contribution": "Implemented the FastAPI + async Motor MongoDB backend (backend/server.py, 1,386 lines) with Passlib bcrypt/HS256 JWT RBAC alongside a React 19 + TanStack Query v5 SPA with Firebase sync and offline static fallback.",
+  "architecture": "FastAPI computes credit aging and stock deltas asynchronously against MongoDB collections in Docker Compose, while frontend/src/api.ts redirects cleanly to handleMockApi in browser storage on GitHub Pages.",
+  "howItWorks": [
+    "Orders derive cleared, partial, or unpaid states directly from multi-tranche payment arrays, calculating balance and overdue age_days dynamically.",
+    "Stock reconciliation computes opening_stock + purchased - sold per SKU to surface godown inventory deficits.",
+    "Owner vs staff RBAC gates supplier cost sheets and P&L waterfalls behind JWT authentication.",
+    "GitHub Actions deploys the static Vite ./docs bundle continuously to ridhaant.github.io/Electronics-Crm-/."
+  ],
+  "tradeoff": "Providing a browser mock API mirrors core billing and dashboard workflows cleanly on GitHub Pages without hosting MongoDB, though tests_crm_logic.mjs uses extensionless TS imports that require a TS bundler rather than bare Node execution.",
+  "skillsDemonstrated": [
+    "FastAPI + Motor Async MongoDB",
+    "React 19 + TanStack Query v5",
+    "JWT RBAC + Passlib bcrypt",
+    "18% GST ITC & credit aging math",
+    "Docker Compose 3-tier stack"
+  ],
+  "sourceLinks": [
+    {
+      "label": "backend/server.py (FastAPI models & settlement logic)",
+      "url": "https://github.com/Ridhaant/Electronics-Crm-/blob/2e301399ec653705efb62468cd56cf6740abc924/backend/server.py#L1-L100",
+      "kind": "code"
+    },
+    {
+      "label": "backend/tests/test_server_logic.py (6/6 pytest passing)",
+      "url": "https://github.com/Ridhaant/Electronics-Crm-/blob/2e301399ec653705efb62468cd56cf6740abc924/backend/tests/test_server_logic.py",
+      "kind": "test"
+    },
+    {
+      "label": "deploy.yml (GitHub Pages deployment workflow)",
+      "url": "https://github.com/Ridhaant/Electronics-Crm-/blob/2e301399ec653705efb62468cd56cf6740abc924/.github/workflows/deploy.yml",
+      "kind": "docs"
+    },
+    {
+      "label": "Repository README & architecture notes",
+      "url": "https://github.com/Ridhaant/Electronics-Crm-/blob/2e301399ec653705efb62468cd56cf6740abc924/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Backend settlement & aging test suite",
+      "value": "6 / 6 pytest tests passing in 5.94s",
+      "backend": "pytest (test_server_logic.py)",
+      "hardware": "Windows local host & live GitHub Pages",
+      "workload": "GST ITC extraction, multi-tranche payment status, inventory balance; live SPA sign-in + tabs verified",
+      "sourceNote": "frontend/tests_crm_logic.mjs fails under bare Node on extensionless ./firebaseSync import without TS loader."
+    }
+  ],
+  "visual": {
+    "kind": "screenshot",
+    "src": "/images/electronics-crm-dashboard.webp",
+    "width": 960,
+    "height": 600,
+    "alt": "Electronics CRM executive dashboard displaying total sales, receivables, payables, and 18% GST Input Tax Credit metrics",
+    "caption": "Verified live static SPA capture of Electronics CRM logged in as owner@soneja.com.",
+    "simulated": false
+  },
+  "assetCredit": "Screenshot captured from Ridhaant/Electronics-Crm- static build under Playwright verification."
+}

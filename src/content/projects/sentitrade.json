@@ -1,0 +1,75 @@
+{
+  "slug": "sentitrade",
+  "title": "SentiTrade",
+  "order": 4,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "MIT",
+  "primaryLanguage": "Python",
+  "repoName": "SentiTrade",
+  "repoUrl": "https://github.com/Ridhaant/SentiTrade",
+  "defaultBranch": "main",
+  "commitSha": "113cc5c18f820c093a9915e32cc9d3a55227602f",
+  "categories": ["NLP & Security", "IPC & Data"],
+  "summary": "Ingests Indian financial RSS feeds, deduplicates headlines with SHA-256 FIFO bounds, scores sentiment via VADER plus NSE vocabulary, tags affected sectors, and emits ZeroMQ signals.",
+  "problem": "Generic sentiment libraries misread Indian equity news phrases such as \"rate cut\", \"FII buying\", or \"SEBI probe\", while unconstrained RSS pollers re-process duplicate syndicated links and leak memory.",
+  "contribution": "Implemented IndianMarketSentimentAnalyzer in sentiment_analyzer.py alongside the SentiPipeline poller, bounded _DedupeCache, SentimentSignal PUSH emitter, Dash /intel/ monitor, and 17 pytest verification specs.",
+  "architecture": "RSS items pass through URL SHA-256 hashing against a bounded 10,000-entry FIFO buffer, combine VADER compound polarity with curated NSE/BSE keyword deltas and high-impact amplifiers, tag equity sectors, and broadcast over ZeroMQ PUSH sockets.",
+  "howItWorks": [
+    "_article_id() hashes headline URLs into 16-character SHA-256 keys inside a bounded 10,000-entry FIFO set + deque so memory remains constant during 24/7 polling.",
+    "IndianMarketSentimentAnalyzer.analyze() combines base VADER polarity with keyword boosts (+/-0.05 per bullish/bearish Indian market trigger, clamped +/-0.5).",
+    "Words like breaking, crash, surge, or plunge multiply scores by 1.2 before clamping to [-1.0, +1.0] and assigning BULLISH (> 0.1), BEARISH (< -0.1), or NEUTRAL.",
+    "Matched sector dictionaries (Banking, IT, Pharma, Auto, Energy, Metals, FMCG, Realty, Indices, Telecom/Aviation/Crypto across module variants) attach to SentimentSignal events pushed over tcp://127.0.0.1:28090."
+  ],
+  "tradeoff": "Combining rule-weighted domain lexicons with VADER gives deterministic, transparent triggers and sub-millisecond CPU inference without GPU model weights, at the cost of missing sarcasm or cross-sentence context that transformer classifiers capture.",
+  "skillsDemonstrated": [
+    "Applied NLP & domain lexicons",
+    "Bounded FIFO hash deduplication",
+    "ZeroMQ PUSH signal delivery",
+    "RSS XML pipeline hardening",
+    "Pytest invariant verification"
+  ],
+  "sourceLinks": [
+    {
+      "label": "sentiment_analyzer.py (IndianMarketSentimentAnalyzer)",
+      "url": "https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/sentiment_analyzer.py#L29-L206",
+      "kind": "code"
+    },
+    {
+      "label": "sentitrade.py (analyse_text, _DedupeCache & SentiPipeline)",
+      "url": "https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/sentitrade.py#L110-L219",
+      "kind": "code"
+    },
+    {
+      "label": "test_sentitrade.py (17/17 pytest specs)",
+      "url": "https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/test_sentitrade.py",
+      "kind": "test"
+    },
+    {
+      "label": "README & Dash /intel/ dashboard overview",
+      "url": "https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Standalone NLP & pipeline test suite",
+      "value": "17 / 17 pytest specs passing in 0.18s",
+      "backend": "pytest + vaderSentiment 3.3.2",
+      "hardware": "Windows local host, Python 3.13",
+      "workload": "Polarity clamping, domain keywords, FIFO cache wraparound eviction, ZMQ callbacks",
+      "sourceNote": "Measured directly after fixing standalone module import fallback."
+    }
+  ],
+  "visual": {
+    "kind": "diagram",
+    "diagramType": "sentitrade-pipeline",
+    "width": 640,
+    "height": 380,
+    "alt": "SentiTrade annotated document pipeline showing RSS feed ingestion, SHA-256 10K FIFO dedup, VADER plus NSE vocabulary booster, sector tagging, and ZeroMQ PUSH event output",
+    "caption": "Annotated headline scoring pipeline modeled directly from sentiment_analyzer.py and sentitrade.py.",
+    "simulated": false
+  },
+  "assetCredit": "Original SVG technical diagram derived from sentiment_analyzer.py and sentitrade.py (with verified /intel/ screenshot archived in repo README)."
+}

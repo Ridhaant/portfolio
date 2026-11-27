@@ -1,0 +1,83 @@
+{
+  "slug": "nexus-price-bus",
+  "title": "Nexus Price Bus",
+  "order": 2,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "MIT",
+  "primaryLanguage": "Python",
+  "repoName": "Nexus-Price-Bus",
+  "repoUrl": "https://github.com/Ridhaant/Nexus-Price-Bus",
+  "defaultBranch": "main",
+  "commitSha": "b9878c9a379e1b64382a8f6d73cd0d7c4f796019",
+  "categories": ["Real-Time Systems", "IPC & Data"],
+  "summary": "Normalizes NSE equity, Binance crypto, and custom price feeds onto a topic-routed ZeroMQ PUB/SUB socket backed by an atomic os.replace() JSON snapshot store.",
+  "problem": "When multiple scanner processes and web views poll Yahoo Finance or exchanges independently, requests quickly hit rate limits, and writing shared JSON directly leaves readers exposed to truncated files mid-flush.",
+  "contribution": "Extracted and packaged AlgoStack's market ingestion and IPC layer into PriceBus, PriceSubscriber, 3-tier PriceService (fast_info -> batch download -> NSE REST), delta deduplication, and thread-safe _AtomicJsonWriter.",
+  "architecture": "Feed threads poll NSE batches or subscribe to Binance miniticker WebSockets, filter unchanged prices beyond a 1e-9 threshold, publish topic frames over tcp://127.0.0.1:28081, and mirror unified snapshots via temporary-file swap.",
+  "howItWorks": [
+    "_EquityFeed polls yfinance batches every 1s–60s depending on IST market hours while _CryptoFeed maintains a streaming WebSocket (falling back to CoinGecko REST polling).",
+    "Ticks only propagate when abs(px - last_price) > 1e-9, reducing redundant socket churn during flat intervals.",
+    "PriceBus binds a ZeroMQ PUB socket (SNDHWM + LINGER = 0) multiplexing \"equity\", \"crypto\", and \"all\" topic prefixes.",
+    "_AtomicJsonWriter serializes payloads into live_prices.json.tmp under threading.Lock() and commits via atomic os.replace() so consumers without pyzmq (or initial cold-start dashboards) never observe partial writes."
+  ],
+  "tradeoff": "Constraining send high-water marks and storing only latest prices via os.replace() guarantees low latency and crash-safe state reads, at the cost of intentionally dropping intermediate ticks when subscribers stall—making it unsuitable for historical tick capture without a separate append log.",
+  "skillsDemonstrated": [
+    "ZeroMQ PUB/SUB topic framing",
+    "Atomic filesystem pointer swap",
+    "Multi-tier feed fallback",
+    "Thread-safe delta filtering",
+    "Pytest concurrency verification"
+  ],
+  "sourceLinks": [
+    {
+      "label": "nexus_price_bus.py (_AtomicJsonWriter & _EquityFeed)",
+      "url": "https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/nexus_price_bus.py#L85-L218",
+      "kind": "code"
+    },
+    {
+      "label": "price_service.py (3-tier _fetch_all waterfall)",
+      "url": "https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/price_service.py#L221-L254",
+      "kind": "code"
+    },
+    {
+      "label": "test_nexus_price_bus.py (5/5 pytest assertions)",
+      "url": "https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/test_nexus_price_bus.py",
+      "kind": "test"
+    },
+    {
+      "label": "README & benchmark documentation",
+      "url": "https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "ZeroMQ loopback fan-out",
+      "value": "2,000 / 2,000 ticks in 18.31 ms (109,241 msg/s)",
+      "backend": "PyZMQ PUB/SUB over 127.0.0.1 loopback",
+      "hardware": "Windows host, Python 3.13",
+      "workload": "Source-reported loopback benchmark recorded in repo README",
+      "sourceNote": "Loopback IPC measurement; excludes upstream exchange network latency."
+    },
+    {
+      "label": "Atomic JSON snapshot flush",
+      "value": "200 snapshots in 375.21 ms (1.88 ms/op)",
+      "backend": "_AtomicJsonWriter (threading.Lock + os.replace)",
+      "hardware": "Windows local NTFS storage, Python 3.13",
+      "workload": "Source-reported benchmark + 50-thread stress test in test_nexus_price_bus.py (5/5 passing)",
+      "sourceNote": "Standalone pytest run passed 5/5 in 1.99s after fixing module import fallback."
+    }
+  ],
+  "visual": {
+    "kind": "diagram",
+    "diagramType": "nexus-data-path",
+    "width": 640,
+    "height": 380,
+    "alt": "Nexus Price Bus data path showing NSE and Binance ingestion through 1e-9 delta filter to ZeroMQ PUB/SUB topics and _AtomicJsonWriter os.replace() snapshot fallback",
+    "caption": "Dual-transport market data path drawn from nexus_price_bus.py: primary ZMQ topic routing with atomic temp-file swap fallback.",
+    "simulated": false
+  },
+  "assetCredit": "Original SVG technical drawing derived directly from nexus_price_bus.py and price_service.py."
+}

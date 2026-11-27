@@ -1,0 +1,81 @@
+{
+  "slug": "khetsetu",
+  "title": "KhetSetu (खेतसेतु)",
+  "order": 6,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "None declared in GitHub metadata",
+  "primaryLanguage": "TypeScript",
+  "repoName": "khetsetu",
+  "repoUrl": "https://github.com/Ridhaant/khetsetu",
+  "defaultBranch": "main",
+  "commitSha": "548918842ff0654d9b7521387d48ce6d87ffeb94",
+  "demo": {
+    "url": "https://ridhaant.github.io/khetsetu/",
+    "label": "Live GitHub Pages Demo",
+    "credentialsNote": "Zero-backend static fallback enabled automatically via pilotClient.ts and pilotStore.mjs (EN/HI switch, 89-crop WebP directory, local quote receipts).",
+    "verifiedAt": "2026-11-26"
+  },
+  "categories": ["Full-Stack Apps", "IPC & Data"],
+  "summary": "Connects Indian produce growers and wholesale buyers with an 89-crop bilingual React frontend, Cloudflare Worker D1 edge intake, and SERIALIZABLE PostgreSQL commerce backend.",
+  "problem": "Agricultural wholesale platforms suffer from hotlink image breakage, currency rounding drift across unit conversions, concurrent stock races during checkout, and inability to operate smoothly on low-connectivity regions.",
+  "contribution": "Engineered the TypeScript monorepo across React 18 (PilotApp.tsx, dual HTTP/static pilotClient.ts), Cloudflare Worker edge SQLite/D1 API (worker/pilot.mjs), Express + PostgreSQL SERIALIZABLE repository (postgres-repository.ts), and raw-byte HMAC payment verifier (payments.ts).",
+  "architecture": "Dual-mode web adapter routes requests to /api/pilot/* Cloudflare D1 endpoints or falls back transparently to LocalStorage-backed pilotStore.mjs on GitHub Pages, while apps/api enforces deadlock-free sorted row locks and raw HMAC-SHA256 verification.",
+  "howItWorks": [
+    "All 89 produce images are cropped locally to 400x280 WebP (~2.2 MB combined) and packed cleanly so GitHub Pages and CSP img-src 'self' policies never suffer external image failures.",
+    "postgres-repository.ts sorts listing IDs ([...quantities.keys()].sort()) inside SERIALIZABLE PostgreSQL transactions with FOR UPDATE OF l,i and retries serialization conflicts up to 3x.",
+    "worker/pilot.mjs calculates crop, transport, and packaging components in integer paise, enforces compare-and-swap version checks (409 Conflict), and schedules 90-day PII anonymization.",
+    "63 automated tests (20 Worker + 12 Web + 22 API + 9 Mobile) execute alongside strict tsc --noEmit and AST safety linting in CI."
+  ],
+  "tradeoff": "Maintaining API-compatible Worker SQLite/D1 storage alongside an in-browser static fallback makes zero-cost live demonstration reliable, while keeping live Razorpay gateways, native mobile builds, and external Docker PostgreSQL isolated behind fail-closed adapters.",
+  "skillsDemonstrated": [
+    "PostgreSQL SERIALIZABLE & sorted locks",
+    "Cloudflare Workers & D1 SQLite",
+    "Integer-paise arithmetic",
+    "Raw-byte HMAC-SHA256 webhooks",
+    "Bilingual React 18 & TypeScript"
+  ],
+  "sourceLinks": [
+    {
+      "label": "postgres-repository.ts (SERIALIZABLE & sorted row locking)",
+      "url": "https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/apps/api/src/postgres-repository.ts#L16-L94",
+      "kind": "code"
+    },
+    {
+      "label": "pilotStore.mjs (Static runtime state machine)",
+      "url": "https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/apps/web/src/pilotStore.mjs",
+      "kind": "code"
+    },
+    {
+      "label": "ci.yml (63-test & build CI matrix)",
+      "url": "https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/.github/workflows/ci.yml",
+      "kind": "test"
+    },
+    {
+      "label": "Repository README & verification log",
+      "url": "https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Full workspace verification suite",
+      "value": "63 / 63 tests passing + tsc 0 errors + 90/90 live images loaded",
+      "backend": "Node.js 24 node:test + Chromium Playwright",
+      "hardware": "Windows local host & live GitHub Pages (ridhaant.github.io/khetsetu/)",
+      "workload": "20 Worker SQLite + 12 Web + 22 API HTTP + 9 Mobile tests; live 89-crop catalogue check",
+      "sourceNote": "Re-verified after final docs commit 5489188; live PostgreSQL/Razorpay gateways intentionally unmounted in demo mode."
+    }
+  ],
+  "visual": {
+    "kind": "screenshot",
+    "src": "/images/khetsetu-catalogue.webp",
+    "width": 960,
+    "height": 600,
+    "alt": "KhetSetu 89-crop bilingual Indian produce directory displaying locally bundled WebP produce cards, regional origin metadata, and direct quote requests",
+    "caption": "Verified live UI capture of KhetSetu's 89-crop bilingual catalogue hosted at ridhaant.github.io/khetsetu/.",
+    "simulated": false
+  },
+  "assetCredit": "Screenshot captured from Ridhaant/khetsetu built SPA with locally bundled produce imagery."
+}

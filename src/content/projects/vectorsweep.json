@@ -1,0 +1,83 @@
+{
+  "slug": "vectorsweep",
+  "title": "VectorSweep",
+  "order": 3,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "MIT",
+  "primaryLanguage": "Python",
+  "repoName": "VectorSweep",
+  "repoUrl": "https://github.com/Ridhaant/VectorSweep",
+  "defaultBranch": "main",
+  "commitSha": "510c7866af4c98cedffc8d7b15b4ac36828f338c",
+  "categories": ["Vectorized Compute", "Real-Time Systems"],
+  "summary": "Replaces nested Python strategy loops with Decimal-exact level arrays and boolean exit masks across auto-selected CuPy CUDA, Numba JIT, and NumPy execution tiers.",
+  "problem": "Testing 10,000 to 32,000 intraday X-deviation parameter tuples tick-by-tick inside Python loops hits GIL serialization, while cumulative binary float steps introduce threshold drift.",
+  "contribution": "Built gen_x_values() with 28-digit Decimal step arithmetic, vectorized _build_level_arrays(), pure NumPy boolean mask kernel (_numpy_sweep), parallel LLVM Numba kernel (_numba_tick_kernel), and batched CuPy CUDA 12 state in gpu_sweep.py.",
+  "architecture": "Generates candidate X thresholds once with Decimal precision, lays out parallel arrays per variant in Structure-of-Arrays (SoA) form, probes CUDA -> Numba -> NumPy at import, and advances every variant per price tick in lock-free vectorized masks.",
+  "howItWorks": [
+    "gen_x_values() steps from x_min to x_max in decimal.Decimal (prec = 28) before casting to float64 so 1e-6 increments remain monotone.",
+    "_build_level_arrays() computes buy_above[N], sell_below[N], sl_buy[N], sl_sell[N], t1_buy[N], t1_sell[N], and capital-sized qty[N] in a single pass.",
+    "_numpy_sweep uses bitwise masks (can_enter & (px >= buy_above)) and np.where() updates, while _numba_tick_kernel executes prange(N) in native LLVM machine code.",
+    "gpu_sweep.py extends the state machine across T1..T5/ST1..ST5 targets and the 65%/25% peak retreat rule, estimating ~11 MB VRAM across 38 symbols x 32,000 float32 variants."
+  ],
+  "tradeoff": "Structure-of-Arrays vectorization eliminates Python object overhead and scales linearly across SIMD lanes, at the cost of restricting strategy logic to uniform array state masks rather than arbitrary dynamic callbacks per candidate.",
+  "skillsDemonstrated": [
+    "Structure-of-Arrays (SoA) memory layout",
+    "Numba LLVM @njit(parallel=True)",
+    "CuPy CUDA fallback architecture",
+    "Decimal fixed-step precision",
+    "Vectorized boolean masking"
+  ],
+  "sourceLinks": [
+    {
+      "label": "vectorsweep.py (3-tier probe, gen_x_values & _numpy_sweep)",
+      "url": "https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/vectorsweep.py#L52-L287",
+      "kind": "code"
+    },
+    {
+      "label": "gpu_sweep.py (CuPy VRAM layout & Numba 5-target + retreat kernel)",
+      "url": "https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/gpu_sweep.py#L8-L250",
+      "kind": "code"
+    },
+    {
+      "label": "sweep_core.py (full intraday simulator)",
+      "url": "https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/sweep_core.py#L66-L100",
+      "kind": "code"
+    },
+    {
+      "label": "test_vectorsweep.py (11/11 pytest specs)",
+      "url": "https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/test_vectorsweep.py",
+      "kind": "test"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Peak sweep throughput (10,000 variants)",
+      "value": "31.34M variant-tick evals/s (124.46 ms total)",
+      "backend": "Numba @njit(parallel=True, fastmath=True) CPU JIT",
+      "hardware": "Windows local CPU, Python 3.13.3",
+      "workload": "10,000 strategy variants x 390 session ticks = 3.90M evaluations",
+      "sourceNote": "Source-reported benchmark in VectorSweep README. CuPy CUDA path was not hardware-measured without local NVIDIA GPU."
+    },
+    {
+      "label": "Sustained wide sweep (32,000 variants)",
+      "value": "24.69M variant-tick evals/s (505.46 ms total)",
+      "backend": "Numba CPU JIT",
+      "hardware": "Windows local CPU, Python 3.13.3",
+      "workload": "32,000 strategy variants x 390 ticks = 12.48M evaluations; standalone pytest 11/11 passing",
+      "sourceNote": "Measured via vectorsweep.SweepEngine; verified 11/11 pytest pass in 3.85s."
+    }
+  ],
+  "visual": {
+    "kind": "diagram",
+    "diagramType": "vectorsweep-grid",
+    "width": 640,
+    "height": 380,
+    "alt": "VectorSweep parameter grid visualization mapping Decimal-28 X intervals across vectorized entry/stop/target arrays and Boolean exit masks",
+    "caption": "Vectorized parameter grid pipeline derived from vectorsweep.py and gpu_sweep.py across CUDA, Numba, and NumPy tiers.",
+    "simulated": false
+  },
+  "assetCredit": "Original SVG technical diagram derived from vectorsweep.py and gpu_sweep.py."
+}

@@ -1,0 +1,427 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTopology from '../components/HeroTopology';
+import AlgoStackScrollStory from '../components/AlgoStackScrollStory';
+import AlgoStackSimulation from '../components/AlgoStackSimulation';
+import ProjectDirectoryGrid, { type ProjectCardData } from '../components/ProjectDirectoryGrid';
+import { BASE_PATH, SITE_META, withBase } from '../config/site';
+import githubInventory from '../data/github-inventory.json';
+
+const rawProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const projectCards: ProjectCardData[] = rawProjects.map(({ data }) => ({
+  slug: data.slug,
+  title: data.title,
+  summary: data.summary,
+  categories: data.categories,
+  primaryLanguage: data.primaryLanguage,
+  license: data.license,
+  repoUrl: data.repoUrl,
+  demoUrl: data.demo?.url,
+  demoLabel: data.demo?.label,
+  skillsDemonstrated: data.skillsDemonstrated,
+  visual: data.visual,
+}));
+
+const engineeringEvidence = [
+  {
+    skill: 'Process Supervision',
+    technique:
+      'Dependency-ordered child supervision (PROCESS_DEPS), per-hour restart caps (MAX_RESTARTS_PER_HOUR = 5), and Windows/Linux CPU affinity masks.',
+    project: 'AlgoStack',
+    slug: 'algostack',
+    codeLabel: 'autohealer.py#L75-L92',
+    codeUrl:
+      'https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/autohealer.py#L75-L92',
+  },
+  {
+    skill: 'Message Routing & Durability',
+    technique:
+      'ZeroMQ PUB/SUB topics (equity, crypto, all) tuned with SNDHWM = 2 / LINGER = 0 and atomic os.replace() JSON snapshots under threading.Lock().',
+    project: 'Nexus Price Bus',
+    slug: 'nexus-price-bus',
+    codeLabel: 'nexus_price_bus.py#L85-L100',
+    codeUrl:
+      'https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/nexus_price_bus.py#L85-L100',
+  },
+  {
+    skill: 'Vectorized Computation',
+    technique:
+      'Decimal-28 step grids broadcast into contiguous float arrays and boolean exit masks across CuPy CUDA, Numba @njit(parallel=True), and NumPy fallbacks.',
+    project: 'VectorSweep',
+    slug: 'vectorsweep',
+    codeLabel: 'vectorsweep.py#L52-L100',
+    codeUrl:
+      'https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/vectorsweep.py#L52-L100',
+  },
+  {
+    skill: 'Financial NLP Pipeline',
+    technique:
+      'SHA-256 10K FIFO URL deduplication feeding VADER compound scores weighted by Indian market lexicons and multi-sector tagging over ZeroMQ PUSH.',
+    project: 'SentiTrade',
+    slug: 'sentitrade',
+    codeLabel: 'sentiment_analyzer.py#L104-L165',
+    codeUrl:
+      'https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/sentiment_analyzer.py#L104-L165',
+  },
+  {
+    skill: 'Access Control & Audit Logs',
+    technique:
+      'Multi-tenant org_id isolation, RFC 6238 TOTP 2FA with backup codes, compare_digest CSRF guards, AES-256-GCM AEAD, and SHA-256 JSONL audit chains.',
+    project: 'SentinelVault',
+    slug: 'sentinelvault',
+    codeLabel: 'enterprise_auth.py#L109-L242',
+    codeUrl:
+      'https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/enterprise_auth.py#L109-L242',
+  },
+  {
+    skill: 'SERIALIZABLE Commerce Locking',
+    technique:
+      'Lexicographically sorted FOR UPDATE locks eliminating AB-BA deadlocks, raw-byte timingSafeEqual HMAC webhooks, and integer-paise arithmetic.',
+    project: 'KhetSetu',
+    slug: 'khetsetu',
+    codeLabel: 'postgres-repository.ts#L16-L73',
+    codeUrl:
+      'https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/apps/api/src/postgres-repository.ts#L16-L73',
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE_META.author} — Real-Time Market Data & Trading Systems Portfolio`}
+  description="Developer portfolio for Ridhaant Thackur: real-time Python systems for market data, ZeroMQ routing, GPU/JIT parameter sweeping, NLP pipelines, access control, and full-stack web delivery."
+  canonicalPath="/"
+>
+  <!-- Hero -->
+  <section class="hero-section" aria-labelledby="hero-title">
+    <div class="container hero-grid grid-12">
+      <div class="hero-copy">
+        <p class="mono-label">REAL-TIME PYTHON SYSTEMS · MARKET DATA &amp; INFRASTRUCTURE</p>
+        <h1 id="hero-title" class="hero-title">{SITE_META.author}</h1>
+        <p class="hero-role">{SITE_META.roleLine}</p>
+        <p class="hero-lead prose-measure">
+          Flagship system <strong>AlgoStack</strong> coordinates NSE equity, MCX commodity, and 24/7 Binance crypto engines through ZeroMQ PUB/SUB routing, atomic JSON fallback storage, vectorized Numba/CuPy sweeps, and TOTP-protected operations dashboards.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#featured" class="btn-primary">Explore projects</a>
+          <a
+            href={SITE_META.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            GitHub
+          </a>
+          <a href={withBase('/projects/algostack/')} class="hero-inline-link mono-code">
+            AlgoStack case study -&gt;
+          </a>
+        </div>
+
+        <dl class="hero-facts" aria-label="Verified engineering scope">
+          <div>
+            <dt>Flagship platform</dt>
+            <dd>AlgoStack (75 Python modules · 30 Dash routes)</dd>
+          </div>
+          <div>
+            <dt>Extracted systems</dt>
+            <dd>Nexus Price Bus · VectorSweep · SentiTrade · SentinelVault</dd>
+          </div>
+          <div>
+            <dt>Audited repositories</dt>
+            <dd>{rawProjects.length} software projects ({githubInventory.total_owned_public_repos} total owned public repos)</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <HeroTopology base={BASE_PATH} client:idle />
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Scroll Story -->
+  <AlgoStackScrollStory client:visible />
+
+  <!-- Interactive Walkthrough Simulation -->
+  <AlgoStackSimulation client:idle />
+
+  <!-- Complete Project Directory -->
+  <section id="projects" class="directory-section" aria-labelledby="directory-heading">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="mono-label">02 // VERIFIED REPOSITORY DIRECTORY</span>
+          <h2 id="directory-heading" class="section-heading">
+            Authored Systems &amp; Live Deployments
+          </h2>
+          <p class="prose-measure">
+            Audited from <code>/users/Ridhaant/repos?type=owner&amp;per_page=100</code>. Every card links to a dedicated static case study documenting architecture, tradeoffs, tests, and commit permalinks.
+          </p>
+        </div>
+        <a href={withBase('/projects/')} class="btn-secondary">Open standalone directory</a>
+      </div>
+
+      <ProjectDirectoryGrid projects={projectCards} basePath={BASE_PATH} client:idle />
+
+      <p class="audit-footnote mono-code">
+        Repository inventory transparency ({githubInventory.audited_at.slice(0, 10)}): 11 owned public repos on GitHub (0 forks, 0 archived). 8 implemented projects are catalogued here; <code>Ridhaant/Ridhaant</code> serves as the profile README bio source; <code>AlgoStack-Public</code> (placeholder stubs) and <code>Job-Automator</code> (README blueprint only) are excluded until implementation code is published.
+      </p>
+    </div>
+  </section>
+
+  <!-- Engineering Evidence -->
+  <section id="engineering" class="evidence-section" aria-labelledby="evidence-heading">
+    <div class="container">
+      <span class="mono-label">03 // ENGINEERING EVIDENCE MATRIX</span>
+      <h2 id="evidence-heading" class="section-heading">
+        Decisions Verified Directly in Source &amp; Tests
+      </h2>
+      <p class="prose-measure">
+        Core infrastructure disciplines demonstrated across repositories with direct commit permalinks to implementations and test suites.
+      </p>
+
+      <div class="evidence-grid">
+        {
+          engineeringEvidence.map((item) => (
+            <article class="evidence-card surface-card">
+              <div class="evidence-top">
+                <span class="mono-label">{item.skill}</span>
+                <a href={withBase(`/projects/${item.slug}/`)} class="mono-code evidence-proj">
+                  {item.project}
+                </a>
+              </div>
+              <p class="evidence-text">{item.technique}</p>
+              <a
+                href={item.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="evidence-code-link mono-code"
+              >
+                {item.codeLabel} -&gt;
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Concise Profile & Working Contact -->
+  <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-card surface-card grid-12">
+        <div class="contact-bio">
+          <span class="mono-label">04 // ENGINEER PROFILE &amp; CONTACT</span>
+          <h2 id="contact-heading" class="section-heading">Ridhaant Thackur</h2>
+          <p class="prose-measure">
+            {SITE_META.education} ({SITE_META.credential}). Focused on reliable backend services, low-latency market data plumbing, vectorized numerical tooling, and self-hosted operational security.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href={`mailto:${SITE_META.email}`} class="btn-primary">
+            Email {SITE_META.email}
+          </a>
+          <a
+            href={SITE_META.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            github.com/Ridhaant
+          </a>
+          <a
+            href={SITE_META.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            linkedin.com/in/ridhaant
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  }
+  .hero-grid {
+    align-items: center;
+  }
+  .hero-copy {
+    grid-column: span 6;
+  }
+  .hero-visual {
+    grid-column: span 6;
+  }
+  .hero-title {
+    margin: 0.45rem 0 0.4rem;
+    font-size: clamp(2.35rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+  .hero-role {
+    margin: 0 0 1rem;
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    font-weight: 500;
+    color: var(--accent-mint);
+  }
+  .hero-lead {
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1rem;
+    margin-bottom: 2rem;
+  }
+  .hero-inline-link {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .hero-inline-link:hover {
+    color: var(--accent-mint);
+    text-decoration: underline;
+  }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .hero-facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+  }
+  .hero-facts dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+  }
+
+  .directory-section,
+  .evidence-section,
+  .contact-section {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .section-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .section-heading {
+    margin: 0.45rem 0 0.75rem;
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .audit-footnote {
+    margin: 1.75rem 0 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .evidence-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  .evidence-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .evidence-proj {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .evidence-proj:hover {
+    color: var(--accent-mint);
+    text-decoration: underline;
+  }
+  .evidence-text {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    flex: 1;
+  }
+  .evidence-code-link {
+    font-size: 0.8rem;
+    color: var(--accent-mint);
+    text-decoration: none;
+  }
+  .evidence-code-link:hover {
+    text-decoration: underline;
+  }
+
+  .contact-card {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    align-items: center;
+  }
+  .contact-bio {
+    grid-column: span 7;
+  }
+  .contact-actions {
+    grid-column: span 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-copy,
+    .hero-visual,
+    .contact-bio,
+    .contact-actions {
+      grid-column: span 12;
+    }
+    .contact-actions {
+      justify-content: flex-start;
+    }
+    .evidence-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .hero-facts,
+    .evidence-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

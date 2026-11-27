@@ -1,0 +1,75 @@
+{
+  "slug": "sentinelvault",
+  "title": "SentinelVault",
+  "order": 5,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "MIT",
+  "primaryLanguage": "Python",
+  "repoName": "SentinelVault",
+  "repoUrl": "https://github.com/Ridhaant/SentinelVault",
+  "defaultBranch": "main",
+  "commitSha": "a87ae3a9dd53ab938ae16e922ab1c444bf9b7130",
+  "categories": ["NLP & Security", "Full-Stack Apps"],
+  "summary": "Provides self-hosted multi-tenant authentication with RFC 6238 TOTP MFA, role-based access control, AES-256-GCM AEAD vaults, and tamper-evident SHA-256 audit chains.",
+  "problem": "Self-hosted trading terminals need authentication, tenant storage separation, secret custody, and immutable audit trails without relying on cloud Identity-as-a-Service providers.",
+  "contribution": "Built enterprise_auth.py (SQLite/PostgreSQL multi-tenant orgs, admin/analyst/client_readonly RBAC, TOTP 2FA + hashed backup codes, CSRF tokens), sentinel_vault.py (AES-GCM, Argon2id, BIP-39/44, Shamir), secrets_audit.py, and sentinel_dashboard.py.",
+  "architecture": "enterprise_auth.py attaches Flask-Login sessions, HTTPOnly/Lax cookies, and per-organization directories to Dash/WSGI servers, backed by AES-256-GCM key derivation and append-only SHA-256 linked JSONL audit ledgers in sentinel_vault.py.",
+  "howItWorks": [
+    "organizations and users SQL tables (enterprise_auth.py) enforce foreign-key org_id ownership and provision isolated storage roots via tenant_dir(org_id).",
+    "Role enforcement gates routes across admin, analyst, and client_readonly personas using hashed passwords and constant-time compare_digest CSRF verification.",
+    "RFC 6238 TOTP MFA pairs authenticator secrets with single-use salted backup codes (consumed monotonically from backup_codes_json on use).",
+    "Every auth and vault operation writes size-rotated JSONL entries (audit_event) or hash-linked SHA-256 records (TamperEvidentAuditLog.verify_chain) where a 1-byte mutation fails integrity checks."
+  ],
+  "tradeoff": "Self-hosting identity in local SQLite WAL and rotated JSONL audit files keeps internal trading infrastructure independent of SaaS auth vendors, while requiring explicit Shamir finite-field migration (from PRIME = 257 modulo bytearrays to GF(2^8)) before quorum key-splitting handles arbitrary byte values—an edge case documented transparently via TestShamir::test_2of5_wrong.",
+  "skillsDemonstrated": [
+    "Multi-tenant RBAC modeling",
+    "RFC 6238 TOTP MFA & backup codes",
+    "AES-256-GCM AEAD & PBKDF2",
+    "SHA-256 hash-chained audit logs",
+    "Constant-time HMAC / CSRF defense"
+  ],
+  "sourceLinks": [
+    {
+      "label": "enterprise_auth.py (Multi-tenant DB, create_user & tenant_dir)",
+      "url": "https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/enterprise_auth.py#L109-L441",
+      "kind": "code"
+    },
+    {
+      "label": "enterprise_auth.py (Backup codes & attach_enterprise_auth)",
+      "url": "https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/enterprise_auth.py#L458-L620",
+      "kind": "code"
+    },
+    {
+      "label": "sentinel_vault.py (AES-GCM, AuditLog & Shamir implementation)",
+      "url": "https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/sentinel_vault.py#L950-L1025",
+      "kind": "code"
+    },
+    {
+      "label": "test_sentinel.py (41-test pytest suite)",
+      "url": "https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/test_sentinel.py",
+      "kind": "test"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Core cryptography, auth & audit test classes",
+      "value": "19 / 19 passing in 3.51s",
+      "backend": "pytest (TestAuditLog, TestPasswordManager, TestAESVault, TestTOTP, TestJWT)",
+      "hardware": "Windows local host, Python 3.13",
+      "workload": "Hash-chain tamper detection, Argon2id/PBKDF2 hashes, AEAD verification, TOTP windows, JWT verification",
+      "sourceNote": "Observed directly; in full 41-test run, TestCryptoWallet passed 10/10 and TestShamir passed 4/5 (test_2of5_wrong triggers PRIME=257 value 256 in bytearray)."
+    }
+  ],
+  "visual": {
+    "kind": "diagram",
+    "diagramType": "sentinelvault-matrix",
+    "width": 640,
+    "height": 380,
+    "alt": "SentinelVault role and tenant security matrix mapping admin, analyst, and client_readonly across TOTP MFA, org_id isolation, AES-GCM AEAD, and SHA-256 hash-linked audit chains",
+    "caption": "Role-based access, tenant isolation, and cryptographic audit boundary derived from enterprise_auth.py and sentinel_vault.py.",
+    "simulated": false
+  },
+  "assetCredit": "Original SVG security role matrix diagram derived from enterprise_auth.py and sentinel_vault.py."
+}

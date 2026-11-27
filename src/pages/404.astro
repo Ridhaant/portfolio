@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../config/site';
+---
+
+<BaseLayout
+  title="404 — Route Not Found | Ridhaant Thackur"
+  description="The requested route does not exist inside Ridhaant Thackur's portfolio."
+  canonicalPath="/404.html"
+>
+  <section class="not-found">
+    <div class="container">
+      <div class="nf-box surface-card">
+        <span class="mono-label nf-code">HTTP 404 // ROUTE UNMAPPED</span>
+        <h1>Signal Lost: Page Not Found</h1>
+        <p class="prose-measure">
+          The requested path does not match a published case study or directory route under <code>/portfolio/</code>. Return to the main architecture trace or browse all verified repositories.
+        </p>
+        <div class="nf-actions">
+          <a href={withBase('/')} class="btn-primary">Return to home</a>
+          <a href={withBase('/projects/')} class="btn-secondary">Browse projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+  .nf-box {
+    max-width: 64ch;
+    padding: 2rem;
+  }
+  .nf-code {
+    color: var(--accent-amber-soft);
+  }
+  .nf-box h1 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+</style>

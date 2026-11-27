@@ -1,0 +1,42 @@
+:root {
+  /* Core System Trace palette */
+  --bg-ink: #0B1118;
+  --bg-surface: #101822;
+  --bg-elevated: #15202D;
+  --bg-code: #080D13;
+
+  --text-primary: #EAF0F6;
+  --text-secondary: #B8C7D6;
+  --text-muted: #93A7BC;
+
+  --accent-mint: #68F0C4;
+  --accent-mint-dim: rgba(104, 240, 196, 0.14);
+  --accent-mint-border: rgba(104, 240, 196, 0.42);
+  --accent-mint-ink: #06130E;
+
+  --accent-amber: #F5A623;
+  --accent-amber-soft: #FBBF24;
+  --accent-amber-dim: rgba(245, 166, 35, 0.14);
+  --accent-amber-border: rgba(245, 166, 35, 0.48);
+
+  --border-subtle: #223142;
+  --border-strong: #31465E;
+
+  /* Typography */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout & Rhythm */
+  --container-max: 1240px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --measure: 64ch;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion */
+  --ease-trace: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 280ms;
+  --dur-draw: 850ms;
+}

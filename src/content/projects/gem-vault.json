@@ -1,0 +1,81 @@
+{
+  "slug": "gem-vault",
+  "title": "Gem-Vault",
+  "order": 7,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "None declared in GitHub metadata",
+  "primaryLanguage": "TypeScript",
+  "repoName": "Gem-Vault",
+  "repoUrl": "https://github.com/Ridhaant/Gem-Vault",
+  "defaultBranch": "main",
+  "commitSha": "89298cdd8ce1c2f24483d82fc8702633e3543c32",
+  "demo": {
+    "url": "https://ridhaant.github.io/Gem-Vault/",
+    "label": "Live GitHub Pages Demo",
+    "credentialsNote": "Click 'Unlock Local Vault ->', enter admin@shreejigems.com and passcode 2014 (falls back to IndexedDB after local backend timeout).",
+    "verifiedAt": "2026-11-26"
+  },
+  "categories": ["Full-Stack Apps", "NLP & Security"],
+  "summary": "Offline-first gemstone merchant ERP managing packet inventory in 0.001 ct millicarats, dual SQLite WAL and IndexedDB storage, role-based cost masking, and a pure-TypeScript 3D canvas shader.",
+  "problem": "Precious gemstone merchants require air-gapped local storage, exact 3-decimal carat parcel arithmetic, and tablet-safe client showrooms where salespeople cannot reveal wholesale purchase prices.",
+  "contribution": "Engineered the FastAPI + SQLite WAL backend (backend/server.py, 3,692 lines) and React 19 frontend featuring custom 3D Euler/Phong Gemstone3D.tsx projection, Reed-Solomon packet QR generation, offlineDb.ts IndexedDB fallback, and RBAC cost masking.",
+  "architecture": "Frontend requests attempt local 127.0.0.1:8000 SQLite WAL API first with a 2.5s timeout before falling back seamlessly to browser-resident handleMockApi and IndexedDB storage.",
+  "howItWorks": [
+    "Gemstone3D.tsx computes 3D Euler X/Y rotation matrices, weak perspective projection, cross-product surface normals, and Phong specular gleam on an HTML5 Canvas without Three.js.",
+    "Remaining weights convert to integer millicarats (Math.round(weight * 1000)) so partial parcel splits preserve 0.001 ct accuracy.",
+    "backend/server.py enables SQLite journal_mode=WAL, foreign_keys=ON, and busy_timeout=5000 for concurrent local desk access.",
+    "Sales views mask wholesale costs unless elevated using Master Vault Passcode 2014."
+  ],
+  "tradeoff": "Probing local FastAPI before falling back to IndexedDB allows zero-setup static demos and offline desktop portability, though probing unreachable localhost timeouts introduces a brief (~2.5–5s) initial login wait on static hosting.",
+  "skillsDemonstrated": [
+    "FastAPI + SQLite WAL persistence",
+    "Pure-TS 3D Canvas vector projection",
+    "Fixed-point millicarat precision",
+    "IndexedDB offline fallback",
+    "React 19 + TypeScript 5.8"
+  ],
+  "sourceLinks": [
+    {
+      "label": "Gemstone3D.tsx (Euler rotation & Phong shader)",
+      "url": "https://github.com/Ridhaant/Gem-Vault/blob/89298cdd8ce1c2f24483d82fc8702633e3543c32/frontend/src/Gemstone3D.tsx#L1-L60",
+      "kind": "code"
+    },
+    {
+      "label": "offlineDb.ts & api.ts (IndexedDB & localhost fallback)",
+      "url": "https://github.com/Ridhaant/Gem-Vault/blob/89298cdd8ce1c2f24483d82fc8702633e3543c32/frontend/src/api.ts#L37-L95",
+      "kind": "code"
+    },
+    {
+      "label": "backend/server.py (SQLite WAL & packets schema)",
+      "url": "https://github.com/Ridhaant/Gem-Vault/blob/89298cdd8ce1c2f24483d82fc8702633e3543c32/backend/server.py#L48-L100",
+      "kind": "code"
+    },
+    {
+      "label": "Repository README & handover docs",
+      "url": "https://github.com/Ridhaant/Gem-Vault/blob/89298cdd8ce1c2f24483d82fc8702633e3543c32/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Bare-shell SQLite & static frontend checks",
+      "value": "6 / 6 pytest checks passing in 4.48s",
+      "backend": "pytest (test_bare_shell_verification + test_frontend_serving)",
+      "hardware": "Windows local host & live GitHub Pages",
+      "workload": "Database initialization, 129 gemstone varieties check, staticSPA unlock flow to #/inventory",
+      "sourceNote": "Verified directly via pytest and headless Playwright login against ridhaant.github.io/Gem-Vault/."
+    }
+  ],
+  "visual": {
+    "kind": "screenshot",
+    "src": "/images/gemvault-inventory.webp",
+    "width": 960,
+    "height": 600,
+    "alt": "Gem-Vault gemstone inventory master desk showing box storage, packet carats, pieces, millimetre dimensions, and certificate labs",
+    "caption": "Verified live capture of Gem-Vault Packet & Box Inventory Master.",
+    "simulated": false
+  },
+  "assetCredit": "Screenshot captured from Ridhaant/Gem-Vault application under Playwright verification."
+}

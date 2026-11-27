@@ -1,0 +1,82 @@
+{
+  "slug": "algostack",
+  "title": "AlgoStack",
+  "order": 1,
+  "featured": true,
+  "archived": false,
+  "forked": false,
+  "license": "None declared in GitHub metadata (MIT noted in README)",
+  "primaryLanguage": "Python",
+  "repoName": "AlgoStack",
+  "repoUrl": "https://github.com/Ridhaant/AlgoStack",
+  "defaultBranch": "main",
+  "commitSha": "7e8a64009d06d14e5b64d8726a38b9487feeb54c",
+  "categories": ["Real-Time Systems", "IPC & Data", "Vectorized Compute"],
+  "summary": "Coordinates NSE equity, MCX commodity, and 24/7 Binance crypto engines alongside 9 parallel parameter scanners under a self-healing process supervisor and 30-route Dash terminal.",
+  "problem": "Multi-asset algorithmic research breaks when ingestion loops, strategy scanners, order-level calculators, and monitoring web servers share one Python process or hit third-party rate limits simultaneously, freezing the UI or losing state during crashes.",
+  "contribution": "Architected and authored the 75-module runtime across autohealer.py, multi-topic ipc_bus.py, Decimal/Numba sweep kernels (sweep_core.py, gpu_sweep.py), TradeRiskController (risk_controls.py), and the 30-route Plotly Dash terminal (unified_dash_v3.py).",
+  "architecture": "AlgoStack decouples market ingestion, strategy scanning, execution risk gates, and web observability into supervised child processes coordinated through a dependency graph, ZeroMQ PUB/SUB sockets, atomic JSON fallback files, and vectorized Numba/CuPy sweep buffers.",
+  "howItWorks": [
+    "autohealer.py resolves dependencies via PROCESS_DEPS so scanners wait on their upstream engine (Algofinal, CommodityEngine, or CryptoEngine), applies per-process restart rate limits (MAX_RESTARTS_PER_HOUR = 5), pins CPU affinity masks, and enforces market-calendar weekday rules.",
+    "ipc_bus.py publishes normalized symbol ticks across tcp://127.0.0.1:28081 (equity/prices) and 28082 (crypto) with SNDHWM = 2 and LINGER = 0, mirrored to atomic live_prices.json snapshots and optional Redis streams.",
+    "Nine scanner processes evaluate X-deviation parameter grids in sweep_core.py (Decimal prec = 28) and gpu_sweep.py across 5 intraday target levels and the 65%/45%/25% peak retreat rule.",
+    "unified_dash_v3.py renders 30 routes (Equity, MCX, Crypto, Scanner/Optimizer pages, SL Insights, Intel, Security, System, AI Help) gated behind TradeRiskController drawdown and cooldown limits."
+  ],
+  "tradeoff": "Running processes under a single-host supervisor with local ZeroMQ sockets and JSON snapshots eliminates distributed broker operational overhead for solo research deployment, at the cost of coupling horizontal scaling to optional Redis mirroring rather than clustered service discovery.",
+  "skillsDemonstrated": [
+    "Multi-process OS supervision",
+    "Dependency-DAG scheduling",
+    "ZeroMQ PUB/SUB IPC",
+    "CPU affinity pinning",
+    "Deterministic risk circuit breakers",
+    "Plotly Dash multi-route UI"
+  ],
+  "sourceLinks": [
+    {
+      "label": "autohealer.py (PROCESS_DEPS & ManagedProcess)",
+      "url": "https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/autohealer.py#L75-L92",
+      "kind": "code"
+    },
+    {
+      "label": "ipc_bus.py (PricePublisher & HWM config)",
+      "url": "https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/ipc_bus.py#L66-L100",
+      "kind": "code"
+    },
+    {
+      "label": "risk_controls.py (TradeRiskController)",
+      "url": "https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/risk_controls.py#L21-L74",
+      "kind": "code"
+    },
+    {
+      "label": "unified_dash_v3.py (30-route nav definitions)",
+      "url": "https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/unified_dash_v3.py",
+      "kind": "code"
+    },
+    {
+      "label": "Repository README & architecture notes",
+      "url": "https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Codebase scope (root + AlgoStack/ package)",
+      "value": "75 Python modules (62,987 LOC), 30 Dash routes",
+      "backend": "Python 3.13 + Plotly Dash v3 + ZeroMQ",
+      "hardware": "Repository static audit (commit 7e8a640)",
+      "workload": "Verified file inventory and router navigation map in unified_dash_v3.py",
+      "sourceNote": "Measured directly from committed source tree; standalone extracted libraries carry unit tests."
+    }
+  ],
+  "visual": {
+    "kind": "screenshot",
+    "diagramType": "algostack",
+    "src": "/images/algostack-equity.webp",
+    "width": 960,
+    "height": 600,
+    "alt": "AlgoStack v10.7 dark-mode Equity Trading Dash terminal rendered locally in headless Chromium with sidebar navigation across Equity, Commodity, and Crypto views",
+    "caption": "Standalone capture of unified_dash_v3.py (Equity desk route /) displaying scanner wait telemetry while live engine feeds are offline.",
+    "simulated": false
+  },
+  "assetCredit": "Screenshot captured directly from Ridhaant/AlgoStack unified_dash_v3.py under local headless Chromium (DISABLE_PUBLIC_TUNNEL=1)."
+}

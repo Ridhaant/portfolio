@@ -1,0 +1,452 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDiagram from '../../components/ProjectDiagram.astro';
+import { withBase } from '../../config/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      project: entry.data,
+      prev: idx > 0 ? projects[idx - 1].data : null,
+      next: idx < projects.length - 1 ? projects[idx + 1].data : null,
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} — Case Study | Ridhaant Thackur`}
+  description={project.summary}
+  canonicalPath={`/projects/${project.slug}/`}
+>
+  <article class="case-study">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb mono-code">
+        <a href={withBase('/')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/projects/')}>Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>{project.title}</span>
+      </nav>
+
+      <!-- Case Study Header -->
+      <header class="cs-header">
+        <div class="cs-badges">
+          <span class="tag-chip">{project.primaryLanguage}</span>
+          <span class="tag-chip">{project.license}</span>
+          <span class="tag-chip mono-code">commit {project.commitSha.slice(0, 7)}</span>
+          {project.archived && <span class="tag-chip tag-amber">Archived</span>}
+        </div>
+
+        <h1 class="cs-title">{project.title}</h1>
+        <p class="cs-outcome">{project.summary}</p>
+
+        <div class="cs-actions">
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            View repository on GitHub
+          </a>
+          {project.demo && (
+            <a
+              href={project.demo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              {project.demo.label}
+            </a>
+          )}
+        </div>
+
+        {project.demo?.credentialsNote && (
+          <p class="demo-note mono-code">
+            Verified demo note ({project.demo.verifiedAt}): {project.demo.credentialsNote}
+          </p>
+        )}
+      </header>
+
+      <!-- Visual Artifact -->
+      <figure class="cs-visual surface-card">
+        {
+          project.visual.kind === 'screenshot' && project.visual.src ? (
+            <img
+              src={withBase(project.visual.src)}
+              alt={project.visual.alt}
+              width={project.visual.width || 960}
+              height={project.visual.height || 600}
+              class="cs-img"
+            />
+          ) : project.visual.diagramType && project.visual.diagramType !== 'algostack' ? (
+            <ProjectDiagram type={project.visual.diagramType} alt={project.visual.alt} />
+          ) : null
+        }
+        <figcaption class="cs-caption">
+          <span>{project.visual.caption}</span>
+          <span class="mono-code caption-credit">{project.assetCredit}</span>
+        </figcaption>
+      </figure>
+
+      <!-- Problem, Contribution, Design & Tradeoff -->
+      <div class="cs-body grid-12">
+        <div class="cs-main">
+          <section aria-labelledby="h-problem">
+            <h2 id="h-problem">Problem</h2>
+            <p class="prose-measure">{project.problem}</p>
+          </section>
+
+          <section aria-labelledby="h-contrib">
+            <h2 id="h-contrib">Contribution</h2>
+            <p class="prose-measure">{project.contribution}</p>
+          </section>
+
+          <section aria-labelledby="h-design">
+            <h2 id="h-design">How the Design Works</h2>
+            <p class="prose-measure">{project.architecture}</p>
+            <ol class="how-list">
+              {project.howItWorks.map((step) => <li>{step}</li>)}
+            </ol>
+          </section>
+
+          <section aria-labelledby="h-tradeoff" class="tradeoff-box">
+            <span class="mono-label tradeoff-label">CONCRETE ARCHITECTURAL TRADEOFF</span>
+            <h2 id="h-tradeoff">Design Constraint &amp; Boundary</h2>
+            <p>{project.tradeoff}</p>
+          </section>
+        </div>
+
+        <aside class="cs-sidebar">
+          <div class="sidebar-panel surface-card">
+            <span class="mono-label">SKILLS APPLIED</span>
+            <ul class="skills-list">
+              {project.skillsDemonstrated.map((sk) => <li class="tag-chip">{sk}</li>)}
+            </ul>
+          </div>
+
+          <div class="sidebar-panel surface-card">
+            <span class="mono-label">EVIDENCE &amp; COMMIT PERMALINKS</span>
+            <ul class="evidence-links">
+              {
+                project.sourceLinks.map((link) => (
+                  <li>
+                    <span class="kind-badge mono-code">{link.kind.toUpperCase()}</span>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Verified Measurements / Benchmarks -->
+      {project.benchmarks.length > 0 && (
+        <section class="benchmarks-sec" aria-labelledby="h-bench">
+          <span class="mono-label">SOURCE-REPORTED BENCHMARKS &amp; CHECKS</span>
+          <h2 id="h-bench">Recorded Measurements &amp; Environment</h2>
+          <div class="bench-grid">
+            {
+              project.benchmarks.map((b) => (
+                <div class="bench-card surface-card">
+                  <div class="bench-val">{b.value}</div>
+                  <div class="bench-lbl">{b.label}</div>
+                  <dl class="bench-meta">
+                    <div>
+                      <dt>Backend</dt>
+                      <dd>{b.backend}</dd>
+                    </div>
+                    <div>
+                      <dt>Hardware</dt>
+                      <dd>{b.hardware}</dd>
+                    </div>
+                    <div>
+                      <dt>Workload</dt>
+                      <dd>{b.workload}</dd>
+                    </div>
+                  </dl>
+                  <p class="bench-note mono-code">{b.sourceNote}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      )}
+
+      <!-- Next / Prev Pagination -->
+      <nav class="cs-pager" aria-label="Adjacent case studies">
+        {
+          prev ? (
+            <a href={withBase(`/projects/${prev.slug}/`)} class="pager-link surface-card">
+              <span class="mono-label">&lt;- Previous</span>
+              <strong>{prev.title}</strong>
+            </a>
+          ) : (
+            <div />
+          )
+        }
+        {
+          next ? (
+            <a href={withBase(`/projects/${next.slug}/`)} class="pager-link pager-next surface-card">
+              <span class="mono-label">Next -&gt;</span>
+              <strong>{next.title}</strong>
+            </a>
+          ) : (
+            <div />
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .breadcrumb a {
+    color: var(--accent-mint);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .cs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .tag-amber {
+    color: var(--accent-amber-soft);
+    border-color: var(--accent-amber-border);
+  }
+  .cs-title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.025em;
+  }
+  .cs-outcome {
+    max-width: 68ch;
+    margin: 0 0 1.4rem;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+  }
+  .cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .demo-note {
+    margin: 0.9rem 0 0;
+    color: var(--accent-mint);
+    font-size: 0.8rem;
+  }
+
+  .cs-visual {
+    margin: 2rem 0 2.75rem;
+    overflow: hidden;
+  }
+  .cs-img {
+    width: 100%;
+    max-height: 540px;
+    object-fit: cover;
+    height: auto;
+  }
+  .cs-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .caption-credit {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  .cs-main {
+    grid-column: span 8;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .cs-main h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.35rem;
+  }
+  .how-list {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    max-width: var(--measure);
+    display: grid;
+    gap: 0.6rem;
+    color: var(--text-secondary);
+  }
+  .tradeoff-box {
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background: #171512;
+    border: 1px solid var(--accent-amber-border);
+  }
+  .tradeoff-label {
+    color: var(--accent-amber-soft);
+  }
+  .tradeoff-box h2 {
+    margin-top: 0.35rem;
+  }
+  .tradeoff-box p {
+    margin: 0;
+    color: var(--text-primary);
+    max-width: var(--measure);
+  }
+
+  .cs-sidebar {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .sidebar-panel {
+    padding: 1.25rem;
+  }
+  .skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.85rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .evidence-links {
+    list-style: none;
+    padding: 0;
+    margin: 0.9rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .evidence-links li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .kind-badge {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  .evidence-links a {
+    color: var(--accent-mint);
+    text-decoration: none;
+    font-size: 0.88rem;
+    word-break: break-word;
+  }
+  .evidence-links a:hover {
+    text-decoration: underline;
+  }
+
+  .benchmarks-sec {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .benchmarks-sec h2 {
+    margin: 0.45rem 0 1.25rem;
+  }
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .bench-card {
+    padding: 1.25rem;
+  }
+  .bench-val {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-mint);
+    margin-bottom: 0.3rem;
+  }
+  .bench-lbl {
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+  .bench-meta {
+    margin: 0 0 0.85rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .bench-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .bench-meta dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .bench-note {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cs-pager {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.1rem 1.25rem;
+    text-decoration: none;
+  }
+  .pager-link:hover {
+    border-color: var(--accent-mint);
+  }
+  .pager-next {
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .cs-main,
+    .cs-sidebar {
+      grid-column: span 12;
+    }
+    .cs-pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pager-next {
+      text-align: left;
+    }
+  }
+</style>
