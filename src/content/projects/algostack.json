@@ -68,15 +68,58 @@
       "sourceNote": "Measured directly from committed source tree; standalone extracted libraries carry unit tests."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "screenshot",
     "diagramType": "algostack",
-    "src": "/images/algostack-equity.webp",
+    "src": "/images/algostack-live-nse.webp",
     "width": 960,
-    "height": 600,
-    "alt": "AlgoStack v10.7 dark-mode Equity Trading Dash terminal rendered locally in headless Chromium with sidebar navigation across Equity, Commodity, and Crypto views",
-    "caption": "Standalone capture of unified_dash_v3.py (Equity desk route /) displaying scanner wait telemetry while live engine feeds are offline.",
+    "height": 520,
+    "alt": "AlgoStack v10.7 live NSE Equity Trading Dash interface running at 127.0.0.1:8055 showing NSE Live feed status across 38 tracked stocks, NIFTY/BANKNIFTY/BTC tickers, green scanner bars, and live PIDILITIND and INDIGO positions",
+    "caption": "User-captured live local Equity desk session of unified_dash_v3.py showing NSE Live status, 38 tracked stocks, active S1-S3 scanners, and open positions.",
     "simulated": false
   },
-  "assetCredit": "Screenshot captured directly from Ridhaant/AlgoStack unified_dash_v3.py under local headless Chromium (DISABLE_PUBLIC_TUNNEL=1)."
+  "gallery": [
+    {
+      "src": "/images/algostack-live-nse.webp",
+      "width": 960,
+      "height": 520,
+      "label": "Live NSE Session",
+      "alt": "AlgoStack live NSE equity session displaying 38 active stocks, live scanner bars, day P&L metrics, and open PIDILITIND/INDIGO positions",
+      "caption": "Live NSE Equity Trading view (unified_dash_v3.py) showing live 38-stock feed heartbeat, scanner bars S1-S3, and real-time P&L."
+    },
+    {
+      "src": "/images/algostack-commodity.webp",
+      "width": 960,
+      "height": 600,
+      "label": "MCX Commodity",
+      "alt": "AlgoStack MCX Commodity Trading view covering Gold, Silver, Crude, NatGas, and Copper desks",
+      "caption": "MCX Commodity Trading desk tracking Gold, Silver, Crude, Natural Gas, and Copper futures with session status telemetry."
+    },
+    {
+      "src": "/images/algostack-crypto.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Binance Crypto",
+      "alt": "AlgoStack 24/7 Binance Crypto desk view for BTC, ETH, BNB, SOL, and ADA perpetuals",
+      "caption": "24/7 Binance Crypto desk tracking startup BTC anchors, active X multiplier, and perpetual levels."
+    },
+    {
+      "src": "/images/algostack-ai.webp",
+      "width": 960,
+      "height": 600,
+      "label": "AI Assistant",
+      "alt": "AlgoStack embedded AI Assistant interface explaining X multiplier calculations, scanner states, and performance metrics",
+      "caption": "Embedded AlgoStack operator assistant (/ai) with quick diagnostics for X multiplier, scanners, and weekend exit behavior."
+    },
+    {
+      "src": "/images/algostack-equity.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Standby / Offline",
+      "alt": "AlgoStack Equity desk standby telemetry state when engine feeds are offline between sessions",
+      "caption": "Pre-market / offline standby state displaying explicit stale-data guard indicators prior to NSE market open."
+    }
+  ],
+  "assetCredit": "Live NSE capture cropped from owner-supplied local v10.8 session; standalone multi-desk views captured directly from Ridhaant/AlgoStack unified_dash_v3.py in headless Chromium."
 }

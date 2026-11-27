@@ -70,14 +70,26 @@
       "sourceNote": "Measured via vectorsweep.SweepEngine; verified 11/11 pytest pass in 3.85s."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "diagram",
     "diagramType": "vectorsweep-grid",
-    "width": 640,
-    "height": 380,
-    "alt": "VectorSweep parameter grid visualization mapping Decimal-28 X intervals across vectorized entry/stop/target arrays and Boolean exit masks",
-    "caption": "Vectorized parameter grid pipeline derived from vectorsweep.py and gpu_sweep.py across CUDA, Numba, and NumPy tiers.",
+    "src": "/images/vectorsweep-benchmark.webp",
+    "width": 960,
+    "height": 480,
+    "alt": "VectorSweep measured Numba CPU JIT execution benchmark showing 31.34M variant-tick evals/sec peak throughput, 505.5 ms for 32,000 variants x 390 ticks, and 11/11 pytest pass",
+    "caption": "Measured VectorSweep Numba JIT throughput scaling from 1K to 32K parameter variants + vectorized broadcasting grid diagram.",
     "simulated": false
   },
-  "assetCredit": "Original SVG technical diagram derived from vectorsweep.py and gpu_sweep.py."
+  "gallery": [
+    {
+      "src": "/images/vectorsweep-benchmark.webp",
+      "width": 960,
+      "height": 480,
+      "label": "Numba JIT Scaling",
+      "alt": "VectorSweep throughput benchmark bars across 1,000 to 32,000 variants x 390 ticks peaking at 31.34M evals/s",
+      "caption": "Direct execution telemetry from vectorsweep.SweepEngine (Python 3.13 Numba JIT, 11/11 pytest assertions passing)."
+    }
+  ],
+  "assetCredit": "Original SVG technical diagram + direct SweepEngine benchmark capture from vectorsweep.py and gpu_sweep.py."
 }

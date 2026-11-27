@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectDiagram from '../../components/ProjectDiagram.astro';
-import { withBase } from '../../config/site';
+import MediaGallery from '../../components/MediaGallery';
+import { BASE_PATH, withBase } from '../../config/site';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort(
@@ -41,7 +42,17 @@ const { project, prev, next } = Astro.props;
         <div class="cs-badges">
           <span class="tag-chip">{project.primaryLanguage}</span>
           <span class="tag-chip">{project.license}</span>
-          <span class="tag-chip mono-code">commit {project.commitSha.slice(0, 7)}</span>
+          <span class="tag-chip mono-code">
+            Updated <time datetime={project.updatedAt}>{project.updatedAt}</time>
+          </span>
+          <button
+            type="button"
+            class="copy-btn btn-copy-inline"
+            data-copy-sha={project.commitSha}
+            aria-label={`Copy full commit SHA ${project.commitSha}`}
+          >
+            Copy SHA {project.commitSha.slice(0, 7)}
+          </button>
           {project.archived && <span class="tag-chip tag-amber">Archived</span>}
         </div>
 
@@ -51,6 +62,7 @@ const { project, prev, next } = Astro.props;
         <div class="cs-actions">
           <a
             href={project.repoUrl}
+            data-utm-tag={`cs_repo_${project.slug}`}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-primary"
@@ -60,6 +72,7 @@ const { project, prev, next } = Astro.props;
           {project.demo && (
             <a
               href={project.demo.url}
+              data-utm-tag={`cs_demo_${project.slug}`}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-secondary"
@@ -76,26 +89,66 @@ const { project, prev, next } = Astro.props;
         )}
       </header>
 
-      <!-- Visual Artifact -->
-      <figure class="cs-visual surface-card">
-        {
-          project.visual.kind === 'screenshot' && project.visual.src ? (
-            <img
-              src={withBase(project.visual.src)}
-              alt={project.visual.alt}
-              width={project.visual.width || 960}
-              height={project.visual.height || 600}
-              class="cs-img"
-            />
-          ) : project.visual.diagramType && project.visual.diagramType !== 'algostack' ? (
+      <!-- Multi-View Interactive Visual Artifact -->
+      <div class="cs-visual-wrap">
+        {project.gallery && project.gallery.length > 0 ? (
+          <MediaGallery
+            title={project.title}
+            items={project.gallery}
+            basePath={BASE_PATH}
+            credit={project.assetCredit}
+            client:idle
+          />
+        ) : (
+          <figure class="cs-visual surface-card">
+            {
+              project.visual.kind === 'screenshot' && project.visual.src ? (
+                <img
+                  src={withBase(project.visual.src)}
+                  alt={project.visual.alt}
+                  width={project.visual.width || 960}
+                  height={project.visual.height || 600}
+                  class="cs-img"
+                />
+              ) : project.visual.diagramType && project.visual.diagramType !== 'algostack' ? (
+                <ProjectDiagram type={project.visual.diagramType} alt={project.visual.alt} />
+              ) : null
+            }
+            <figcaption class="cs-caption">
+              <span>{project.visual.caption}</span>
+              <span class="mono-code caption-credit">{project.assetCredit}</span>
+            </figcaption>
+          </figure>
+        )}
+
+        {project.gallery && project.gallery.length > 0 && project.visual.kind === 'diagram' && project.visual.diagramType && project.visual.diagramType !== 'algostack' && (
+          <figure class="cs-visual surface-card cs-schematic-follow">
             <ProjectDiagram type={project.visual.diagramType} alt={project.visual.alt} />
-          ) : null
-        }
-        <figcaption class="cs-caption">
-          <span>{project.visual.caption}</span>
-          <span class="mono-code caption-credit">{project.assetCredit}</span>
-        </figcaption>
-      </figure>
+            <figcaption class="cs-caption">
+              <span>Architectural Trace Schematic — {project.visual.caption}</span>
+              <span class="mono-code caption-credit">{project.assetCredit}</span>
+            </figcaption>
+          </figure>
+        )}
+      </div>
+
+      <script is:inline>
+        document.querySelectorAll('[data-copy-sha]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sha = btn.getAttribute('data-copy-sha') || '';
+            if (!sha) return;
+            navigator.clipboard?.writeText(sha).catch(() => {});
+            const prev = btn.textContent;
+            btn.classList.add('is-copied');
+            btn.textContent = 'Copied SHA ✓';
+            window.dispatchEvent(new CustomEvent('portfolio:toast', { detail: { message: 'Copied commit SHA ' + sha.slice(0, 7) + ' to clipboard.', kind: 'success' } }));
+            setTimeout(() => {
+              btn.classList.remove('is-copied');
+              btn.textContent = prev;
+            }, 1800);
+          });
+        });
+      </script>
 
       <!-- Problem, Contribution, Design & Tradeoff -->
       <div class="cs-body grid-12">
@@ -308,7 +361,7 @@ const { project, prev, next } = Astro.props;
   .tradeoff-box {
     padding: 1.35rem;
     border-radius: var(--radius-md);
-    background: #171512;
+    background: var(--accent-amber-dim);
     border: 1px solid var(--accent-amber-border);
   }
   .tradeoff-label {
@@ -435,6 +488,15 @@ const { project, prev, next } = Astro.props;
   }
   .pager-next {
     text-align: right;
+  }
+  .cs-visual-wrap {
+    margin: 2rem 0 2.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .cs-schematic-follow {
+    margin: 0 !important;
   }
 
   @media (max-width: 900px) {

@@ -68,6 +68,7 @@
       "sourceNote": "Verified directly via pytest and headless Playwright login against ridhaant.github.io/Gem-Vault/."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "screenshot",
     "src": "/images/gemvault-inventory.webp",
@@ -77,5 +78,55 @@
     "caption": "Verified live capture of Gem-Vault Packet & Box Inventory Master.",
     "simulated": false
   },
-  "assetCredit": "Screenshot captured from Ridhaant/Gem-Vault application under Playwright verification."
+  "gallery": [
+    {
+      "src": "/images/gemvault-3d-login.webp",
+      "width": 960,
+      "height": 600,
+      "label": "3D Vault Unlock",
+      "alt": "Gem-Vault air-gapped login screen with faceted 3D emerald shader and local vault passcode prompt",
+      "caption": "Air-gapped entry gate featuring a custom Emerald/Diamond/Ruby/Sapphire shader and local SQLite vault passcode unlock."
+    },
+    {
+      "src": "/images/gemvault-inventory.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Box & Packet Master",
+      "alt": "Gem-Vault Boxes and Gemstone Inventory Master with QR batch print and cost-price lock toggle",
+      "caption": "Box & Packet Master managing packet carats, piece counts, batch QR label printing, and encrypted cost-price toggle."
+    },
+    {
+      "src": "/images/gemvault-masked.webp",
+      "width": 960,
+      "height": 540,
+      "label": "Cost Mask Locked",
+      "alt": "Gem-Vault stock view with sensitive wholesale cost figures masked before PIN authorization",
+      "caption": "Customer-facing table mode hiding wholesale packet purchase prices behind the secondary cost-reveal PIN gate."
+    },
+    {
+      "src": "/images/gemvault-revealed.webp",
+      "width": 960,
+      "height": 540,
+      "label": "Cost Unlocked View",
+      "alt": "Gem-Vault stock view after PIN 2014 unlock revealing full unit cost basis and margin figures",
+      "caption": "Post-unlock inventory mode exposing unit cost basis and margin figures once staff enters PIN 2014."
+    },
+    {
+      "src": "/images/gemvault-sales.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Sales & Invoices",
+      "alt": "Gem-Vault multi-currency sales and approval allocation invoicing screen",
+      "caption": "Multi-currency invoice and gemstone memo approval ledger with automatic carat allocation tracking."
+    },
+    {
+      "src": "/images/gemvault-analytics.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Profit Waterfall",
+      "alt": "Gem-Vault business intelligence analytics showing multi-company inventory valuation and net profit waterfall",
+      "caption": "Business intelligence analytics dashboard breaking down gross sales, lab certification costs, and net vault profit."
+    }
+  ],
+  "assetCredit": "Screenshots captured directly from Ridhaant/Gem-Vault application under Playwright verification."
 }

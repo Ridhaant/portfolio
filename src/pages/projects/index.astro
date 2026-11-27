@@ -16,11 +16,13 @@ const projectCards: ProjectCardData[] = rawProjects.map(({ data }) => ({
   categories: data.categories,
   primaryLanguage: data.primaryLanguage,
   license: data.license,
+  updatedAt: data.updatedAt || '2026-11-26',
   repoUrl: data.repoUrl,
   demoUrl: data.demo?.url,
   demoLabel: data.demo?.label,
   skillsDemonstrated: data.skillsDemonstrated,
   visual: data.visual,
+  gallery: data.gallery || [],
 }));
 ---
 

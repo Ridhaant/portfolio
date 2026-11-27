@@ -17,6 +17,15 @@ const benchmarkSchema = z.object({
   sourceNote: z.string(),
 });
 
+const galleryItemSchema = z.object({
+  src: z.string(),
+  width: z.number().int(),
+  height: z.number().int(),
+  label: z.string(),
+  alt: z.string(),
+  caption: z.string(),
+});
+
 const projectSchema = z.object({
   slug: z.string(),
   title: z.string(),
@@ -31,6 +40,7 @@ const projectSchema = z.object({
   repoUrl: z.url(),
   defaultBranch: z.string(),
   commitSha: z.string(),
+  updatedAt: z.string().default('2026-11-26'),
   demo: z
     .object({
       url: z.url(),
@@ -63,6 +73,7 @@ const projectSchema = z.object({
     caption: z.string(),
     simulated: z.boolean().default(false),
   }),
+  gallery: z.array(galleryItemSchema).default([]),
   assetCredit: z.string(),
 });
 

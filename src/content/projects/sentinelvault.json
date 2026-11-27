@@ -62,14 +62,50 @@
       "sourceNote": "Observed directly; in full 41-test run, TestCryptoWallet passed 10/10 and TestShamir passed 4/5 (test_2of5_wrong triggers PRIME=257 value 256 in bytearray)."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "diagram",
     "diagramType": "sentinelvault-matrix",
-    "width": 640,
-    "height": 380,
-    "alt": "SentinelVault role and tenant security matrix mapping admin, analyst, and client_readonly across TOTP MFA, org_id isolation, AES-GCM AEAD, and SHA-256 hash-linked audit chains",
-    "caption": "Role-based access, tenant isolation, and cryptographic audit boundary derived from enterprise_auth.py and sentinel_vault.py.",
+    "src": "/images/sentinelvault-overview.webp",
+    "width": 960,
+    "height": 600,
+    "alt": "SentinelVault Security Posture Dashboard displaying subsystem checks across cryptography, argon2-cffi, pyotp, PyJWT, and audit chain integrity",
+    "caption": "SentinelVault Security Posture UI + RBAC/tenant isolation matrix derived from enterprise_auth.py and sentinel_vault.py.",
     "simulated": false
   },
-  "assetCredit": "Original SVG security role matrix diagram derived from enterprise_auth.py and sentinel_vault.py."
+  "gallery": [
+    {
+      "src": "/images/sentinelvault-overview.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Posture Overview",
+      "alt": "SentinelVault Security Posture Dashboard showing subsystem status checks, threat summary, security standards, and architecture stack",
+      "caption": "Security Posture Overview verifying AES-256-GCM, Argon2id, RFC 6238 TOTP, PyJWT, and SHA-256 audit log integrity."
+    },
+    {
+      "src": "/images/sentinelvault-aes.webp",
+      "width": 960,
+      "height": 600,
+      "label": "AES-256-GCM Crypto",
+      "alt": "SentinelVault interactive AES-256-GCM AEAD encryption, nonce, and ciphertext workbench",
+      "caption": "Interactive cryptographic workbench demonstrating AES-256-GCM AEAD authenticated encryption with random 96-bit nonces."
+    },
+    {
+      "src": "/images/sentinelvault-shamir.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Shamir Key Sharing",
+      "alt": "SentinelVault Shamir Secret Sharing k-of-n finite field split and reconstruct module",
+      "caption": "Threshold key recovery console implementing k-of-n Shamir secret splitting across independent key shares."
+    },
+    {
+      "src": "/images/sentinelvault-audit.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Audit Hash Chain",
+      "alt": "SentinelVault tamper-evident SHA-256 hash-linked audit trail verification console",
+      "caption": "Append-only SHA-256 hash-chained audit verification view flagging any tampered record in the event log."
+    }
+  ],
+  "assetCredit": "Security UI captures rendered directly from SentinelVault Dash terminal + original RBAC/tenant matrix SVG."
 }

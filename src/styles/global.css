@@ -10,10 +10,12 @@ html {
   background-color: var(--bg-ink);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.62;
   scroll-behavior: smooth;
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--dur-mid) var(--ease-trace), color var(--dur-mid) var(--ease-trace);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -30,8 +32,16 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-ink);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 15% -6%, var(--hero-glow-1), transparent 70%),
+    radial-gradient(ellipse 56% 42% at 88% 8%, var(--hero-glow-2), transparent 68%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
   color: var(--text-primary);
   overflow-x: clip;
+  transition: background-color var(--dur-mid) var(--ease-trace), color var(--dur-mid) var(--ease-trace);
 }
 
 img,
@@ -42,6 +52,15 @@ svg {
 
 a {
   color: inherit;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.12rem 0.36rem;
+  border-radius: 5px;
+  background: var(--bg-pill-code);
+  color: var(--text-code);
 }
 
 .sr-only {
@@ -56,12 +75,13 @@ a {
   border: 0;
 }
 
+/* Feature 17: Skip to content */
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: -120px;
   left: 1rem;
-  z-index: 200;
-  padding: 0.65rem 1rem;
+  z-index: 300;
+  padding: 0.7rem 1.15rem;
   border-radius: var(--radius-sm);
   background: var(--accent-mint);
   color: var(--accent-mint-ink);
@@ -69,6 +89,7 @@ a {
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: var(--shadow-float);
 }
 
 .skip-link:focus-visible {
@@ -98,7 +119,7 @@ a {
 .mono-label {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-mint);
@@ -114,9 +135,31 @@ a {
   color: var(--text-secondary);
 }
 
-/* Buttons & Actions */
+/* Feature 8: Top Scroll Progress Bar (mirrors jmd.im .scroll-progress-bar) */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--accent-mint), #38bdf8, var(--accent-amber));
+  will-change: transform;
+}
+
+/* Feature 7: Tactile Hover States & Fluid Buttons */
 .btn-primary,
-.btn-secondary {
+.btn-secondary,
+.btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -125,13 +168,16 @@ a {
   padding: 0.65rem 1.25rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-trace),
+  transition:
+    transform var(--dur-fast) var(--ease-trace),
     background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease;
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
 .btn-primary {
@@ -141,8 +187,10 @@ a {
 }
 
 .btn-primary:hover {
-  background: #87f5d1;
-  transform: translateY(-1px);
+  background: var(--accent-mint-hover);
+  border-color: var(--accent-mint-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-mint-dim);
 }
 
 .btn-secondary {
@@ -154,7 +202,23 @@ a {
 .btn-secondary:hover {
   border-color: var(--accent-mint);
   color: var(--accent-mint);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  min-height: 36px;
+  padding: 0.35rem 0.78rem;
+  font-size: 0.78rem;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+  background: var(--accent-mint-dim);
 }
 
 .btn-amber {
@@ -164,26 +228,146 @@ a {
 }
 
 .btn-amber:hover {
-  background: rgba(245, 166, 35, 0.24);
+  background: rgba(245, 166, 35, 0.22);
+  transform: translateY(-1px);
 }
 
-/* Cards & Surfaces */
+.btn-danger {
+  background: var(--accent-danger-dim);
+  color: var(--accent-danger);
+  border: 1px solid var(--accent-danger-border);
+}
+
+.btn-danger:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Cards & Fluid Surfaces */
 .surface-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-mid) var(--ease-trace),
+    border-color var(--dur-mid) ease,
+    box-shadow var(--dur-mid) ease;
+}
+
+.surface-card.is-interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-mint-border);
+  box-shadow: 0 22px 52px rgba(2, 8, 16, 0.22);
 }
 
 .tag-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.22rem 0.6rem;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
   border-radius: 999px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+/* Feature 4: Shimmer Loading & Reveal Keyframes */
+@keyframes traceShimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.skeleton-pulse {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 20%,
+    var(--border-subtle) 50%,
+    var(--bg-elevated) 80%
+  );
+  background-size: 220% 100%;
+  animation: traceShimmer 1.35s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes traceFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up-in {
+  animation: traceFadeUp 0.55s var(--ease-trace) both;
+}
+
+/* Status Alerts (Features 19 & 20: Error & Success States) */
+.status-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.48;
+}
+
+.status-banner.is-error {
+  background: var(--accent-danger-dim);
+  border: 1px solid var(--accent-danger-border);
+  color: var(--accent-danger);
+}
+
+.status-banner.is-success {
+  background: var(--accent-mint-dim);
+  border: 1px solid var(--accent-mint-border);
+  color: var(--accent-mint);
+}
+
+.status-banner.is-warning {
+  background: var(--accent-amber-dim);
+  border: 1px solid var(--accent-amber-border);
+  color: var(--accent-amber-soft);
+}
+
+/* Copy Button pill */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 32px;
+  padding: 0.25rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+}
+
+.copy-btn.is-copied {
+  border-color: var(--accent-mint);
+  background: var(--accent-mint-dim);
+  color: var(--accent-mint);
 }
 
 /* Reduced Motion overrides */
@@ -205,7 +389,6 @@ html[data-reduce-motion='true'] *::after {
   }
 }
 
-/* Tabbed/paused animation safety when document is hidden */
 html[data-tab-hidden='true'] * {
   animation-play-state: paused !important;
 }

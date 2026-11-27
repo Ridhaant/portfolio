@@ -1,0 +1,83 @@
+/* Feature 16: Recruiter-Ready Print Stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0b1118 !important;
+    color-scheme: light !important;
+    font-size: 10.5pt !important;
+    line-height: 1.48 !important;
+  }
+
+  .skip-link,
+  .scroll-progress-track,
+  .site-header,
+  .hero-actions,
+  .cookie-banner,
+  .back-to-top-btn,
+  .chrome-modal-backdrop,
+  .chrome-toast,
+  .header-controls,
+  .mobile-drawer,
+  .gallery-thumbs,
+  .gallery-actions,
+  .sim-controls,
+  .dir-filters,
+  .vault-sandbox-section,
+  .btn-copy-inline {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+  }
+
+  section,
+  article,
+  .surface-card,
+  .evidence-card,
+  .dir-card,
+  .faq-item {
+    background: #ffffff !important;
+    color: #0b1118 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dt,
+  dd,
+  code {
+    color: #0b1118 !important;
+  }
+
+  .mono-label,
+  .tag-chip {
+    color: #046c4e !important;
+    border-color: #94a3b8 !important;
+    background: #f8fafc !important;
+  }
+
+  details.faq-item > div {
+    display: block !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    color: #475569;
+    word-break: break-all;
+  }
+}

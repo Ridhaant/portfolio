@@ -1,0 +1,122 @@
+---
+import { FAQ_ITEMS } from '../data/faq';
+import { withBase } from '../config/site';
+---
+
+<section id="faq" class="faq-section" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="faq-header">
+      <span class="mono-label">05 // TECHNICAL &amp; RECRUITER FAQ</span>
+      <h2 id="faq-heading" class="section-heading">Architecture &amp; Verification Questions</h2>
+      <p class="prose-measure">
+        Direct answers covering IPC transport trade-offs, Decimal-28 precision, database locking, access boundaries, and portfolio data practices.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      {
+        FAQ_ITEMS.map((item, idx) => (
+          <details class="faq-item surface-card" open={idx === 0}>
+            <summary class="faq-summary">
+              <span class="faq-q">{item.question}</span>
+              <span class="faq-icon mono-code" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+              <div class="faq-meta mono-code">
+                <span>Source evidence: <code>{item.codeRef}</code></span>
+                <a href={withBase(`/projects/${item.projectSlug}/`)} class="faq-link">
+                  Open case study -&gt;
+                </a>
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding-block: 4rem;
+  }
+  .faq-header {
+    margin-bottom: 1.75rem;
+  }
+  .section-heading {
+    margin: 0.45rem 0 0.6rem;
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .faq-item {
+    overflow: hidden;
+    transition: border-color var(--dur-fast) ease;
+  }
+  .faq-item[open] {
+    border-color: var(--accent-mint-border);
+  }
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-summary:hover {
+    color: var(--accent-mint);
+  }
+  .faq-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--accent-mint);
+    transition: transform var(--dur-fast) ease;
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--accent-mint-dim);
+  }
+  .faq-answer {
+    padding: 0 1.25rem 1.2rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+  .faq-answer p {
+    margin: 0.9rem 0 0.85rem;
+  }
+  .faq-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .faq-link {
+    color: var(--accent-mint);
+    text-decoration: none;
+  }
+  .faq-link:hover {
+    text-decoration: underline;
+  }
+</style>

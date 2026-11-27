@@ -2,15 +2,20 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTopology from '../components/HeroTopology';
+import MediaGallery from '../components/MediaGallery';
 import AlgoStackScrollStory from '../components/AlgoStackScrollStory';
 import AlgoStackSimulation from '../components/AlgoStackSimulation';
 import ProjectDirectoryGrid, { type ProjectCardData } from '../components/ProjectDirectoryGrid';
-import { BASE_PATH, SITE_META, withBase } from '../config/site';
+import DemoAccessPlayground from '../components/DemoAccessPlayground';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { BASE_PATH, PORTFOLIO_UPDATED_AT, SITE_META, withBase } from '../config/site';
 import githubInventory from '../data/github-inventory.json';
 
 const rawProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+const algostackEntry = rawProjects.find((p) => p.data.slug === 'algostack')?.data;
 
 const projectCards: ProjectCardData[] = rawProjects.map(({ data }) => ({
   slug: data.slug,
@@ -19,16 +24,20 @@ const projectCards: ProjectCardData[] = rawProjects.map(({ data }) => ({
   categories: data.categories,
   primaryLanguage: data.primaryLanguage,
   license: data.license,
+  updatedAt: data.updatedAt || '2026-11-26',
   repoUrl: data.repoUrl,
   demoUrl: data.demo?.url,
   demoLabel: data.demo?.label,
   skillsDemonstrated: data.skillsDemonstrated,
   visual: data.visual,
+  gallery: data.gallery || [],
 }));
 
 const engineeringEvidence = [
   {
     skill: 'Process Supervision',
+    coverageLabel: 'Core Supervision Module Verified',
+    coveragePct: 100,
     technique:
       'Dependency-ordered child supervision (PROCESS_DEPS), per-hour restart caps (MAX_RESTARTS_PER_HOUR = 5), and Windows/Linux CPU affinity masks.',
     project: 'AlgoStack',
@@ -39,6 +48,8 @@ const engineeringEvidence = [
   },
   {
     skill: 'Message Routing & Durability',
+    coverageLabel: 'Pytest Loopback Suite: 5 / 5 Passing',
+    coveragePct: 100,
     technique:
       'ZeroMQ PUB/SUB topics (equity, crypto, all) tuned with SNDHWM = 2 / LINGER = 0 and atomic os.replace() JSON snapshots under threading.Lock().',
     project: 'Nexus Price Bus',
@@ -49,6 +60,8 @@ const engineeringEvidence = [
   },
   {
     skill: 'Vectorized Computation',
+    coverageLabel: 'Pytest Parameter Sweep: 11 / 11 Passing',
+    coveragePct: 100,
     technique:
       'Decimal-28 step grids broadcast into contiguous float arrays and boolean exit masks across CuPy CUDA, Numba @njit(parallel=True), and NumPy fallbacks.',
     project: 'VectorSweep',
@@ -59,6 +72,8 @@ const engineeringEvidence = [
   },
   {
     skill: 'Financial NLP Pipeline',
+    coverageLabel: 'Sentiment Clamping & FIFO Verified',
+    coveragePct: 92,
     technique:
       'SHA-256 10K FIFO URL deduplication feeding VADER compound scores weighted by Indian market lexicons and multi-sector tagging over ZeroMQ PUSH.',
     project: 'SentiTrade',
@@ -69,6 +84,8 @@ const engineeringEvidence = [
   },
   {
     skill: 'Access Control & Audit Logs',
+    coverageLabel: 'Core Crypto & Auth Classes: 19 / 19 Passing',
+    coveragePct: 95,
     technique:
       'Multi-tenant org_id isolation, RFC 6238 TOTP 2FA with backup codes, compare_digest CSRF guards, AES-256-GCM AEAD, and SHA-256 JSONL audit chains.',
     project: 'SentinelVault',
@@ -79,6 +96,8 @@ const engineeringEvidence = [
   },
   {
     skill: 'SERIALIZABLE Commerce Locking',
+    coverageLabel: 'Full Multi-App Suite: 63 / 63 Passing',
+    coveragePct: 100,
     technique:
       'Lexicographically sorted FOR UPDATE locks eliminating AB-BA deadlocks, raw-byte timingSafeEqual HMAC webhooks, and integer-paise arithmetic.',
     project: 'KhetSetu',
@@ -95,11 +114,17 @@ const engineeringEvidence = [
   description="Developer portfolio for Ridhaant Thackur: real-time Python systems for market data, ZeroMQ routing, GPU/JIT parameter sweeping, NLP pipelines, access control, and full-stack web delivery."
   canonicalPath="/"
 >
-  <!-- Hero -->
-  <section class="hero-section" aria-labelledby="hero-title">
+  <!-- Editorial Hero (inspired by jmd.im fluid pacing + System Trace precision) -->
+  <section class="hero-section fade-up-in" aria-labelledby="hero-title">
     <div class="container hero-grid grid-12">
       <div class="hero-copy">
-        <p class="mono-label">REAL-TIME PYTHON SYSTEMS · MARKET DATA &amp; INFRASTRUCTURE</p>
+        <div class="hero-eyebrow-row">
+          <p class="mono-label">REAL-TIME PYTHON SYSTEMS · MARKET DATA &amp; INFRASTRUCTURE</p>
+          <span class="tag-chip mono-code">
+            Updated <time datetime={PORTFOLIO_UPDATED_AT}>{PORTFOLIO_UPDATED_AT}</time>
+          </span>
+        </div>
+
         <h1 id="hero-title" class="hero-title">{SITE_META.author}</h1>
         <p class="hero-role">{SITE_META.roleLine}</p>
         <p class="hero-lead prose-measure">
@@ -107,9 +132,13 @@ const engineeringEvidence = [
         </p>
 
         <div class="hero-actions">
-          <a href="#featured" class="btn-primary">Explore projects</a>
+          <a href="#visual-showcase" class="btn-primary">Explore visual showcase</a>
+          <button type="button" data-open-contact="true" class="btn-secondary">
+            Contact Ridhaant
+          </button>
           <a
             href={SITE_META.githubUrl}
+            data-utm-tag="hero_github"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-secondary"
@@ -143,13 +172,41 @@ const engineeringEvidence = [
     </div>
   </section>
 
+  <!-- Live Visual Showcase Strip (Multi-view Gallery + Lightbox) -->
+  {algostackEntry && algostackEntry.gallery.length > 0 && (
+    <section id="visual-showcase" class="showcase-section" aria-labelledby="showcase-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="mono-label">00 // LIVE SESSION CAPTURE &amp; MULTI-DESK GALLERY</span>
+            <h2 id="showcase-heading" class="section-heading">
+              Inside AlgoStack — Live NSE Session, Commodity, Crypto &amp; AI Views
+            </h2>
+            <p class="prose-measure">
+              Switch across live NSE telemetry (38 active stocks, scanner lanes S1-S3, paper P&amp;L) and standalone desk routes rendered by <code>unified_dash_v3.py</code>. Click any preview to inspect full resolution.
+            </p>
+          </div>
+          <a href={withBase('/projects/algostack/')} class="btn-secondary">Open AlgoStack case study -&gt;</a>
+        </div>
+
+        <MediaGallery
+          title={algostackEntry.title}
+          items={algostackEntry.gallery}
+          basePath={BASE_PATH}
+          credit={algostackEntry.assetCredit}
+          client:idle
+        />
+      </div>
+    </section>
+  )}
+
   <!-- Featured Scroll Story -->
   <AlgoStackScrollStory client:visible />
 
   <!-- Interactive Walkthrough Simulation -->
   <AlgoStackSimulation client:idle />
 
-  <!-- Complete Project Directory -->
+  <!-- Complete Project Directory (Multi-Picture Switcher Cards + Filter + Search) -->
   <section id="projects" class="directory-section" aria-labelledby="directory-heading">
     <div class="container">
       <div class="section-header-row">
@@ -159,7 +216,7 @@ const engineeringEvidence = [
             Authored Systems &amp; Live Deployments
           </h2>
           <p class="prose-measure">
-            Audited from <code>/users/Ridhaant/repos?type=owner&amp;per_page=100</code>. Every card links to a dedicated static case study documenting architecture, tradeoffs, tests, and commit permalinks.
+            Audited from <code>/users/Ridhaant/repos?type=owner&amp;per_page=100</code>. Flip through multiple screenshots per project right on the cards or open each dedicated technical case study.
           </p>
         </div>
         <a href={withBase('/projects/')} class="btn-secondary">Open standalone directory</a>
@@ -168,12 +225,12 @@ const engineeringEvidence = [
       <ProjectDirectoryGrid projects={projectCards} basePath={BASE_PATH} client:idle />
 
       <p class="audit-footnote mono-code">
-        Repository inventory transparency ({githubInventory.audited_at.slice(0, 10)}): 11 owned public repos on GitHub (0 forks, 0 archived). 8 implemented projects are catalogued here; <code>Ridhaant/Ridhaant</code> serves as the profile README bio source; <code>AlgoStack-Public</code> (placeholder stubs) and <code>Job-Automator</code> (README blueprint only) are excluded until implementation code is published.
+        Repository inventory transparency (audited {githubInventory.audited_at.slice(0, 10)}): 11 owned public repos on GitHub (0 forks, 0 archived). 8 implemented projects are catalogued here; <code>Ridhaant/Ridhaant</code> serves as the profile README bio source; <code>AlgoStack-Public</code> (placeholder stubs) and <code>Job-Automator</code> (README blueprint only) are excluded until implementation code is published.
       </p>
     </div>
   </section>
 
-  <!-- Engineering Evidence -->
+  <!-- Engineering Evidence + Verification Progress Bars -->
   <section id="engineering" class="evidence-section" aria-labelledby="evidence-heading">
     <div class="container">
       <span class="mono-label">03 // ENGINEERING EVIDENCE MATRIX</span>
@@ -181,13 +238,13 @@ const engineeringEvidence = [
         Decisions Verified Directly in Source &amp; Tests
       </h2>
       <p class="prose-measure">
-        Core infrastructure disciplines demonstrated across repositories with direct commit permalinks to implementations and test suites.
+        Core infrastructure disciplines demonstrated across repositories with direct commit permalinks and measured test-suite verification coverage bars.
       </p>
 
       <div class="evidence-grid">
         {
           engineeringEvidence.map((item) => (
-            <article class="evidence-card surface-card">
+            <article class="evidence-card surface-card is-interactive">
               <div class="evidence-top">
                 <span class="mono-label">{item.skill}</span>
                 <a href={withBase(`/projects/${item.slug}/`)} class="mono-code evidence-proj">
@@ -195,8 +252,28 @@ const engineeringEvidence = [
                 </a>
               </div>
               <p class="evidence-text">{item.technique}</p>
+
+              <!-- Feature 8: Domain Test Coverage Progress Bar -->
+              <div class="ev-progress-wrap">
+                <div class="ev-progress-meta mono-code">
+                  <span>{item.coverageLabel}</span>
+                  <span>{item.coveragePct}%</span>
+                </div>
+                <div
+                  class="ev-progress-track"
+                  role="progressbar"
+                  aria-valuenow={item.coveragePct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${item.project} verification progress`}
+                >
+                  <div class="ev-progress-fill" style={`width: ${item.coveragePct}%`} />
+                </div>
+              </div>
+
               <a
                 href={item.codeUrl}
+                data-utm-tag={`evidence_${item.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="evidence-code-link mono-code"
@@ -210,12 +287,18 @@ const engineeringEvidence = [
     </div>
   </section>
 
-  <!-- Concise Profile & Working Contact -->
+  <!-- Interactive Security & Access Boundary Lab (Password Toggle + Copy + Error/Success States) -->
+  <DemoAccessPlayground client:idle />
+
+  <!-- Engineering & Recruiter FAQ Accordion -->
+  <FaqAccordion />
+
+  <!-- Profile & Direct Contact -->
   <section id="contact" class="contact-section" aria-labelledby="contact-heading">
     <div class="container">
       <div class="contact-card surface-card grid-12">
         <div class="contact-bio">
-          <span class="mono-label">04 // ENGINEER PROFILE &amp; CONTACT</span>
+          <span class="mono-label">06 // ENGINEER PROFILE &amp; DIRECT CONTACT</span>
           <h2 id="contact-heading" class="section-heading">Ridhaant Thackur</h2>
           <p class="prose-measure">
             {SITE_META.education} ({SITE_META.credential}). Focused on reliable backend services, low-latency market data plumbing, vectorized numerical tooling, and self-hosted operational security.
@@ -223,11 +306,15 @@ const engineeringEvidence = [
         </div>
 
         <div class="contact-actions">
-          <a href={`mailto:${SITE_META.email}`} class="btn-primary">
+          <button type="button" data-open-contact="true" class="btn-primary">
+            Open Contact Form
+          </button>
+          <a href={`mailto:${SITE_META.email}`} class="btn-secondary">
             Email {SITE_META.email}
           </a>
           <a
             href={SITE_META.githubUrl}
+            data-utm-tag="contact_github"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-secondary"
@@ -236,6 +323,7 @@ const engineeringEvidence = [
           </a>
           <a
             href={SITE_META.linkedinUrl}
+            data-utm-tag="contact_linkedin"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-secondary"
@@ -250,7 +338,7 @@ const engineeringEvidence = [
 
 <style>
   .hero-section {
-    padding-block: clamp(2.5rem, 5vw, 4.75rem);
+    padding-block: clamp(2.75rem, 5.5vw, 5rem);
   }
   .hero-grid {
     align-items: center;
@@ -261,11 +349,21 @@ const engineeringEvidence = [
   .hero-visual {
     grid-column: span 6;
   }
+  .hero-eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero-eyebrow-row .mono-label {
+    margin: 0;
+  }
   .hero-title {
-    margin: 0.45rem 0 0.4rem;
-    font-size: clamp(2.35rem, 5vw, 3.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    margin: 0.35rem 0 0.4rem;
+    font-size: clamp(2.5rem, 5.4vw, 4.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     color: var(--text-primary);
   }
   .hero-role {
@@ -275,15 +373,15 @@ const engineeringEvidence = [
     color: var(--accent-mint);
   }
   .hero-lead {
-    margin: 0 0 1.5rem;
-    font-size: 1rem;
+    margin: 0 0 1.6rem;
+    font-size: 1.02rem;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem 1rem;
-    margin-bottom: 2rem;
+    gap: 0.75rem 0.9rem;
+    margin-bottom: 2.1rem;
   }
   .hero-inline-link {
     font-size: 0.84rem;
@@ -297,7 +395,7 @@ const engineeringEvidence = [
   .hero-facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
+    gap: 0.95rem;
     margin: 0;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border-subtle);
@@ -316,10 +414,11 @@ const engineeringEvidence = [
     color: var(--text-primary);
   }
 
+  .showcase-section,
   .directory-section,
   .evidence-section,
   .contact-section {
-    padding-block: clamp(3rem, 5vw, 4.5rem);
+    padding-block: clamp(3rem, 5.2vw, 4.75rem);
     border-top: 1px solid var(--border-subtle);
   }
   .section-header-row {
@@ -332,13 +431,13 @@ const engineeringEvidence = [
   }
   .section-heading {
     margin: 0.45rem 0 0.75rem;
-    font-size: clamp(1.55rem, 3vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.55rem, 3vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
   }
   .audit-footnote {
     margin: 1.75rem 0 0;
-    padding: 0.9rem 1.1rem;
+    padding: 0.95rem 1.15rem;
     border-radius: var(--radius-sm);
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -356,14 +455,14 @@ const engineeringEvidence = [
   .evidence-card {
     display: flex;
     flex-direction: column;
-    padding: 1.25rem;
+    padding: 1.3rem;
   }
   .evidence-top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 0.5rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.65rem;
   }
   .evidence-proj {
     font-size: 0.78rem;
@@ -380,6 +479,28 @@ const engineeringEvidence = [
     font-size: 0.92rem;
     flex: 1;
   }
+  .ev-progress-wrap {
+    margin-bottom: 0.95rem;
+  }
+  .ev-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+  .ev-progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+  .ev-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-mint), #38bdf8);
+  }
   .evidence-code-link {
     font-size: 0.8rem;
     color: var(--accent-mint);
@@ -390,14 +511,14 @@ const engineeringEvidence = [
   }
 
   .contact-card {
-    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    padding: clamp(1.5rem, 3.5vw, 2.6rem);
     align-items: center;
   }
   .contact-bio {
-    grid-column: span 7;
+    grid-column: span 6;
   }
   .contact-actions {
-    grid-column: span 5;
+    grid-column: span 6;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;

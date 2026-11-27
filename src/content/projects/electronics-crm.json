@@ -68,6 +68,7 @@
       "sourceNote": "frontend/tests_crm_logic.mjs fails under bare Node on extensionless ./firebaseSync import without TS loader."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "screenshot",
     "src": "/images/electronics-crm-dashboard.webp",
@@ -77,5 +78,39 @@
     "caption": "Verified live static SPA capture of Electronics CRM logged in as owner@soneja.com.",
     "simulated": false
   },
-  "assetCredit": "Screenshot captured from Ridhaant/Electronics-Crm- static build under Playwright verification."
+  "gallery": [
+    {
+      "src": "/images/electronics-crm-dashboard.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Executive Overview",
+      "alt": "Electronics CRM executive dashboard showing Rs 25.3L total sales, net profit pre/post GST, receivables, payables, and ITC carry-forward",
+      "caption": "Executive Overview displaying net profit before/after 18% GST, ITC credit balance, receivables, and low-stock deficit warnings."
+    },
+    {
+      "src": "/images/electronics-crm-sales.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Dealer Sales Ledger",
+      "alt": "Electronics CRM multi-tranche dealer sales ledger with payment settlement tracking",
+      "caption": "Multi-tranche dealer sales desk tracking partial payments, aging receivables, and invoice settlement status."
+    },
+    {
+      "src": "/images/electronics-crm-inventory.webp",
+      "width": 960,
+      "height": 600,
+      "label": "SKU Stock Control",
+      "alt": "Electronics CRM appliance inventory table with live unit stock and deficit alerts",
+      "caption": "Appliance SKU stock table reconciling cumulative purchased quantities minus fulfilled dealer deliveries."
+    },
+    {
+      "src": "/images/electronics-crm-pnl.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Monthly GST & P&L",
+      "alt": "Electronics CRM monthly GST settlement and net profitability breakdown report",
+      "caption": "Monthly 18% GST reconciliation and pre/post-tax profitability ledger isolating input tax credit offsets."
+    }
+  ],
+  "assetCredit": "Screenshots captured from Ridhaant/Electronics-Crm- static build under Playwright verification."
 }

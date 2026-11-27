@@ -68,6 +68,7 @@
       "sourceNote": "Re-verified after final docs commit 5489188; live PostgreSQL/Razorpay gateways intentionally unmounted in demo mode."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "screenshot",
     "src": "/images/khetsetu-catalogue.webp",
@@ -77,5 +78,47 @@
     "caption": "Verified live UI capture of KhetSetu's 89-crop bilingual catalogue hosted at ridhaant.github.io/khetsetu/.",
     "simulated": false
   },
-  "assetCredit": "Screenshot captured from Ridhaant/khetsetu built SPA with locally bundled produce imagery."
+  "gallery": [
+    {
+      "src": "/images/khetsetu-catalogue.webp",
+      "width": 960,
+      "height": 600,
+      "label": "89-Crop Directory",
+      "alt": "KhetSetu produce directory filtering 89 crops across fruits, vegetables, gourdes, herbs, and grains",
+      "caption": "Filterable 89-crop produce catalog with seasonal availability, regional belt tags, and zero external image failures."
+    },
+    {
+      "src": "/images/khetsetu-hero.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Landing Desk",
+      "alt": "KhetSetu B2B produce sourcing landing hero with buyer quote request and farmer supply registration CTAs",
+      "caption": "English editorial landing view introducing buyer quote intake and farmer supply registration."
+    },
+    {
+      "src": "/images/khetsetu-hindi.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Devanagari UI",
+      "alt": "KhetSetu complete Hindi Devanagari localization mode for Indian farmers and mandi buyers",
+      "caption": "Full Hindi Devanagari UI toggle covering crop names, unit selectors, and sourcing workflows."
+    },
+    {
+      "src": "/images/khetsetu-receipt.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Quote Receipt",
+      "alt": "KhetSetu buyer requirement submission receipt with tracking token KS- and landed price breakdown",
+      "caption": "Server-generated KS- reference receipt displaying landed pricing, grade, and coordinator review state."
+    },
+    {
+      "src": "/images/khetsetu-ops.webp",
+      "width": 960,
+      "height": 600,
+      "label": "Ops Coordinator",
+      "alt": "KhetSetu operations staff coordinator dashboard with token-gated buyer/supplier matching controls",
+      "caption": "Token-gated coordinator ops desk for managing RFQ leads, quotes, and farm supply allocations."
+    }
+  ],
+  "assetCredit": "Screenshots captured from Ridhaant/khetsetu built SPA & Playwright mobile/desktop verification runs."
 }

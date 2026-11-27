@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface TickFixture {
   topic: 'equity' | 'crypto';
@@ -70,8 +71,7 @@ export default function AlgoStackSimulation() {
     setTickIdx(next);
     setSeq((s) => s + 1);
     setLiveStatus(
-      `Simulation: Sent sample ${f.topic} tick for ${f.symbol} at ${f.price} via ${
-        busOutage ? 'atomic JSON snapshot fallback' : 'ZeroMQ PUB topic ' + f.topic
+      `Simulation: Sent sample ${f.topic} tick for ${f.symbol} at ${f.price} via ${busOutage ? 'atomic JSON snapshot fallback' : 'ZeroMQ PUB topic ' + f.topic
       }.`,
     );
   };
@@ -135,6 +135,15 @@ export default function AlgoStackSimulation() {
             {liveStatus}
           </p>
 
+          {busOutage && (
+            <div className="status-banner is-error sim-status-banner" role="alert">
+              <span>
+                <strong>ZMQ Bus Alert (Simulated Error State):</strong> Socket publisher unavailable — consumers fell back atomically to{' '}
+                <code>levels/live_prices.json</code>.
+              </span>
+            </div>
+          )}
+
           {/* Visual State Pipeline */}
           <div className="sim-flow" role="region" aria-label="Simulated message transport pipeline">
             <div className="sim-box">
@@ -190,7 +199,16 @@ export default function AlgoStackSimulation() {
             </div>
 
             <div className="sim-json-wrap">
-              <div className="sim-json-title mono-code">NORMALIZED EVENT PAYLOAD (SYNTHETIC)</div>
+              <div className="sim-json-head">
+                <div className="sim-json-title mono-code">NORMALIZED EVENT PAYLOAD (SYNTHETIC)</div>
+                <button
+                  type="button"
+                  className="copy-btn btn-copy-inline"
+                  onClick={() => copyToClipboard(JSON.stringify(payload, null, 2), 'JSON payload')}
+                >
+                  Copy JSON
+                </button>
+              </div>
               <pre className="sim-json">
                 <code>{JSON.stringify(payload, null, 2)}</code>
               </pre>
@@ -275,7 +293,7 @@ export default function AlgoStackSimulation() {
         }
         .sim-box-amber {
           border-color: var(--accent-amber-border);
-          background: #1B1712;
+          background: var(--accent-amber-dim);
         }
         .sim-box-amber .mono-label {
           color: var(--accent-amber-soft);
@@ -327,16 +345,25 @@ export default function AlgoStackSimulation() {
           color: var(--text-secondary);
           font-size: 0.92rem;
         }
+        .sim-status-banner {
+          margin-bottom: 1rem;
+        }
         .sim-json-wrap {
           border-radius: var(--radius-md);
           background: var(--bg-code);
           border: 1px solid var(--border-subtle);
           overflow: hidden;
         }
-        .sim-json-title {
+        .sim-json-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
           padding: 0.5rem 0.9rem;
           border-bottom: 1px solid var(--border-subtle);
-          color: var(--text-muted);
+        }
+        .sim-json-title {
+          color: #b8c7d6;
           font-size: 0.74rem;
         }
         .sim-json {
@@ -346,7 +373,7 @@ export default function AlgoStackSimulation() {
           font-family: var(--font-mono);
           font-size: 0.8rem;
           line-height: 1.45;
-          color: var(--text-primary);
+          color: #eef4fa;
         }
         @media (max-width: 900px) {
           .sim-flow {

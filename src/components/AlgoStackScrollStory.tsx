@@ -409,7 +409,7 @@ export default function AlgoStackScrollStory() {
           }
           .chapter-card-active {
             border-color: var(--accent-mint);
-            background: #121D29;
+            background: var(--bg-elevated);
           }
           .chapter-meta {
             display: flex;

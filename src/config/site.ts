@@ -2,6 +2,7 @@ export const REPO_SLUG = 'portfolio';
 export const GITHUB_OWNER = 'Ridhaant';
 export const SITE_URL = 'https://ridhaant.github.io';
 export const BASE_PATH = `/${REPO_SLUG}`;
+export const PORTFOLIO_UPDATED_AT = '2026-11-27';
 
 export const SITE_META = {
   author: 'Ridhaant Thackur',
@@ -20,4 +21,18 @@ export function withBase(path: string): string {
   const cleanBase = BASE_PATH.endsWith('/') ? BASE_PATH.slice(0, -1) : BASE_PATH;
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return `${cleanBase}${cleanPath}`;
+}
+
+export function buildUtmUrl(url: string, content = 'cta', enabled = true): string {
+  if (!enabled || !url.startsWith('http')) return url;
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set('utm_source', 'ridhaant_portfolio');
+    parsed.searchParams.set('utm_medium', 'referral');
+    parsed.searchParams.set('utm_campaign', 'system_trace_showcase');
+    parsed.searchParams.set('utm_content', content);
+    return parsed.toString();
+  } catch {
+    return url;
+  }
 }

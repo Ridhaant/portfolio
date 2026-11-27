@@ -62,14 +62,26 @@
       "sourceNote": "Measured directly after fixing standalone module import fallback."
     }
   ],
+  "updatedAt": "2026-11-26",
   "visual": {
     "kind": "diagram",
     "diagramType": "sentitrade-pipeline",
-    "width": 640,
-    "height": 380,
-    "alt": "SentiTrade annotated document pipeline showing RSS feed ingestion, SHA-256 10K FIFO dedup, VADER plus NSE vocabulary booster, sector tagging, and ZeroMQ PUSH event output",
-    "caption": "Annotated headline scoring pipeline modeled directly from sentiment_analyzer.py and sentitrade.py.",
+    "src": "/images/sentitrade-dash.webp",
+    "width": 960,
+    "height": 600,
+    "alt": "SentiTrade /intel/ live web dashboard displaying macro index ribbons, retail social sentiment, sector news heatmap, and economic calendar",
+    "caption": "Live Dash sentiment terminal (/intel/) paired with annotated RSS -> SHA-256 -> VADER -> ZMQ PUSH pipeline diagram.",
     "simulated": false
   },
-  "assetCredit": "Original SVG technical diagram derived from sentiment_analyzer.py and sentitrade.py (with verified /intel/ screenshot archived in repo README)."
+  "gallery": [
+    {
+      "src": "/images/sentitrade-dash.webp",
+      "width": 960,
+      "height": 600,
+      "label": "/intel/ Terminal",
+      "alt": "SentiTrade dark-mode /intel/ dashboard displaying macro indices, 11 sector sentiment heatmap tiles, and RSS news feed panels",
+      "caption": "Local Chromium capture of SentiTrade /intel/ dashboard monitoring NSE banking, IT, pharma, auto, and energy sentiment heatmaps."
+    }
+  ],
+  "assetCredit": "Original SVG pipeline diagram derived from sentiment_analyzer.py + verified /intel/ dashboard capture from SentiTrade."
 }
