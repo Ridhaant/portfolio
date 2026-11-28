@@ -1,49 +1,49 @@
 :root {
-  /* Core System Trace Dark Palette (Default) */
-  --bg-ink: #070b10;
-  --bg-surface: #0e151f;
-  --bg-elevated: #141f2d;
-  --bg-glass: rgba(9, 14, 21, 0.92);
-  --bg-code: #080d14;
-  --bg-pill-code: #111b27;
+  /* Restrained 60-30-10 Studio Palette (60% Charcoal Canvas / 30% Slate Surface / 10% Muted Mint Accent) */
+  --bg-ink: #0c1016;
+  --bg-surface: #141a22;
+  --bg-elevated: #1a222d;
+  --bg-glass: rgba(12, 16, 22, 0.92);
+  --bg-code: #080c12;
+  --bg-pill-code: #141d29;
 
-  --text-primary: #eef4fa;
-  --text-secondary: #bccad9;
-  --text-muted: #93a7bd;
-  --text-code: #7af0ca;
+  --text-primary: #edf2f7;
+  --text-secondary: #bcc8d6;
+  --text-muted: #91a2b6;
+  --text-code: #6ee7b7;
 
-  --accent-mint: #68f0c4;
-  --accent-mint-hover: #8ef5d4;
-  --accent-mint-dim: rgba(104, 240, 196, 0.13);
-  --accent-mint-border: rgba(104, 240, 196, 0.42);
-  --accent-mint-ink: #05140e;
+  --accent-mint: #4fd1a5;
+  --accent-mint-hover: #73e0bb;
+  --accent-mint-dim: rgba(79, 209, 165, 0.13);
+  --accent-mint-border: rgba(79, 209, 165, 0.42);
+  --accent-mint-ink: #051610;
 
-  --accent-amber: #f5a623;
+  --accent-amber: #f59e0b;
   --accent-amber-soft: #fbbf24;
-  --accent-amber-dim: rgba(245, 166, 35, 0.14);
-  --accent-amber-border: rgba(245, 166, 35, 0.48);
+  --accent-amber-dim: rgba(245, 158, 11, 0.13);
+  --accent-amber-border: rgba(245, 158, 11, 0.44);
 
   --accent-danger: #f87171;
   --accent-danger-dim: rgba(248, 113, 113, 0.14);
-  --accent-danger-border: rgba(248, 113, 113, 0.48);
+  --accent-danger-border: rgba(248, 113, 113, 0.45);
 
-  --border-subtle: #1e2d3d;
-  --border-strong: #32485f;
-  --shadow-card: 0 18px 44px rgba(2, 6, 12, 0.45);
-  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --border-subtle: #232d3a;
+  --border-strong: #374659;
+  --shadow-card: 0 14px 36px rgba(2, 6, 12, 0.4);
+  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.52);
 
-  --hero-glow-1: rgba(104, 240, 196, 0.11);
-  --hero-glow-2: rgba(56, 189, 248, 0.08);
-  --grid-line: rgba(147, 167, 189, 0.045);
+  --hero-glow-1: rgba(79, 209, 165, 0.08);
+  --hero-glow-2: rgba(56, 189, 248, 0.06);
+  --grid-line: rgba(145, 162, 182, 0.035);
 
   /* Typography */
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout & Rhythm */
-  --container-max: 1260px;
-  --gutter: clamp(1.1rem, 3.2vw, 2.25rem);
-  --measure: 64ch;
+  --container-max: 1280px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --measure: 62ch;
   --radius-sm: 7px;
   --radius-md: 12px;
   --radius-lg: 18px;
@@ -55,25 +55,24 @@
   --dur-draw: 850ms;
 }
 
-/* Crisp Editorial Light Polarity (inspired by jmd.im) with verified >= 4.5:1 AA contrast */
 html[data-theme='light'] {
   color-scheme: light;
-  --bg-ink: #fafafa;
+  --bg-ink: #f7f8fa;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --bg-glass: rgba(250, 250, 250, 0.94);
+  --bg-elevated: #eef2f6;
+  --bg-glass: rgba(247, 248, 250, 0.94);
   --bg-code: #0f172a;
-  --bg-pill-code: #e8eef5;
+  --bg-pill-code: #e7edf4;
 
-  --text-primary: #0b1118;
+  --text-primary: #0d141c;
   --text-secondary: #334155;
   --text-muted: #475569;
   --text-code: #046c4e;
 
   --accent-mint: #046c4e;
   --accent-mint-hover: #03543d;
-  --accent-mint-dim: rgba(4, 108, 78, 0.1);
-  --accent-mint-border: rgba(4, 108, 78, 0.36);
+  --accent-mint-dim: rgba(4, 108, 78, 0.09);
+  --accent-mint-border: rgba(4, 108, 78, 0.35);
   --accent-mint-ink: #ffffff;
 
   --accent-amber: #b45309;
@@ -85,12 +84,12 @@ html[data-theme='light'] {
   --accent-danger-dim: rgba(185, 28, 28, 0.08);
   --accent-danger-border: rgba(185, 28, 28, 0.36);
 
-  --border-subtle: #dbe3ec;
+  --border-subtle: #dbe2ea;
   --border-strong: #94a3b8;
-  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.06);
-  --shadow-float: 0 22px 48px rgba(15, 23, 42, 0.14);
+  --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 18px 42px rgba(15, 23, 42, 0.12);
 
-  --hero-glow-1: rgba(4, 108, 78, 0.07);
-  --hero-glow-2: rgba(14, 165, 233, 0.07);
-  --grid-line: rgba(15, 23, 42, 0.04);
+  --hero-glow-1: rgba(4, 108, 78, 0.05);
+  --hero-glow-2: rgba(14, 165, 233, 0.05);
+  --grid-line: rgba(15, 23, 42, 0.03);
 }

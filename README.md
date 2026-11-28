@@ -4,12 +4,12 @@
 
 # Ridhaant Thackur — Interactive 3D Engineering Portfolio
 
-[![Live Site](https://img.shields.io/badge/Live%20Site-ridhaant.github.io%2Fportfolio-68F0C4?style=for-the-badge&logo=githubpages&logoColor=070B10&labelColor=0E151F)](https://ridhaant.github.io/portfolio/)
-[![Three.js + GLB](https://img.shields.io/badge/Three.js-Rigged%20GLB%20v2-38BDF8?style=for-the-badge&labelColor=0E151F)](#avatar-rig--3d-architecture)
-[![Astro + React](https://img.shields.io/badge/Astro%207-React%2019%20Islands-BC52EE?style=for-the-badge&labelColor=0E151F)](https://astro.build/)
-[![WCAG AA](https://img.shields.io/badge/Axe%20WCAG%20AA-0%20Violations%20(Dark%20%26%20Light)-22C55E?style=for-the-badge&labelColor=0E151F)](#-verified-qa--performance-telemetry)
+[![Live Site](https://img.shields.io/badge/Live%20Site-ridhaant.github.io%2Fportfolio-4FD1A5?style=for-the-badge&logo=githubpages&logoColor=0C1016&labelColor=141A22)](https://ridhaant.github.io/portfolio/)
+[![Three.js + Skinned GLB](https://img.shields.io/badge/Three.js-Skinned%20GLB%20v2-38BDF8?style=for-the-badge&labelColor=141A22)](#continuous-3d-narrative--skinned-rig)
+[![Astro + React](https://img.shields.io/badge/Astro%207-React%2019%20Islands-BC52EE?style=for-the-badge&labelColor=141A22)](https://astro.build/)
+[![WCAG AA](https://img.shields.io/badge/Axe%20WCAG%20AA-0%20Violations%20(Dark%20%26%20Light)-22C55E?style=for-the-badge&labelColor=141A22)](#-verified-qa--playwright-audit)
 
-Four-chapter interactive 3D engineering story built for hiring managers, recruiters, and technical teams: **Meet me → See how I think → Watch my projects work → Get in touch**. Grounded strictly in verified repository commits, automated test runs, live UI captures, and real demo recordings.
+A continuous, single-character interactive 3D engineering portfolio: **Terminal Intro -> Meet Me -> How I Think -> Live Software in Action -> Get in Touch**. Built around verified code excerpts, step-through systems architecture, and live working full-stack application panels.
 
 **[Launch Live 3D Portfolio](https://ridhaant.github.io/portfolio/) · [Projects Directory](https://ridhaant.github.io/portfolio/projects/) · [AlgoStack Case Study](https://ridhaant.github.io/portfolio/projects/algostack/)**
 
@@ -17,104 +17,100 @@ Four-chapter interactive 3D engineering story built for hiring managers, recruit
 
 ---
 
-## Four-Chapter Narrative Showcase
+## Continuous 3D Narrative & Embedded Live Software
 
 <table>
   <tr>
     <td width="50%">
-      <strong>Chapter 1 — Meet Me (Dark Polarity Workshop)</strong><br />
-      <img src="docs/screenshots/hero-dark.webp" alt="Chapter 1 3D Workshop in Dark Mode with rigged likeness avatar and AlgoStack screens" width="100%" />
+      <strong>Chapter 1 — Terminal Pull-Back &amp; Dark Workshop</strong><br />
+      <img src="docs/screenshots/story-ch1-dark.png" alt="Chapter 1 3D Workshop pulling back from the desk terminal with skinned avatar" width="100%" />
     </td>
     <td width="50%">
-      <strong>Chapter 1 — Editorial Light Polarity</strong><br />
-      <img src="docs/screenshots/hero-light.webp" alt="Chapter 1 Workshop in Editorial Light Mode" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <strong>Chapter 2 — Scroll-Driven 3D Pipeline Assembly</strong><br />
-      <img src="docs/screenshots/ch2-assembly-3d.webp" alt="Chapter 2 standing avatar assembling ZMQ pipeline and VectorSweep test grid" width="100%" />
-    </td>
-    <td width="50%">
-      <strong>Chapter 3 — Live Product Simulators (SentinelVault / AlgoStack)</strong><br />
-      <img src="docs/screenshots/ch3-projects-sims.webp" alt="Chapter 3 interactive SHA-256 tamper simulation and posture captures" width="100%" />
+      <strong>Chapter 1 — Crisp Light Editorial Polarity</strong><br />
+      <img src="docs/screenshots/story-ch1-light.png" alt="Chapter 1 Workshop in Light editorial mode with transparent contact shadow floor" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <strong>Chapter 3 — Recorded Walkthroughs + Captions (KhetSetu / CRM)</strong><br />
-      <img src="docs/screenshots/ch3-video-player.webp" alt="Chapter 3 real recorded walkthrough video player with WebVTT captions and accessible controls" width="100%" />
+      <strong>Chapter 2 — 3/4 Over-the-Shoulder Code &amp; Step Diagrams</strong><br />
+      <img src="docs/screenshots/story-ch2-overshoulder.png" alt="Chapter 2 3/4 over-the-shoulder angle with step-through AlgoStack architecture" width="100%" />
     </td>
     <td width="50%">
-      <strong>Chapter 4 — Closing Gesture &amp; Contact Hub</strong><br />
-      <img src="docs/screenshots/ch4-closing-3d.webp" alt="Chapter 4 waving 3D avatar beside direct Email, GitHub, LinkedIn, and WhatsApp links" width="100%" />
+      <strong>Chapter 3 — Standing Presenter &amp; Interactive Software</strong><br />
+      <img src="docs/screenshots/story-ch3-presenting.png" alt="Chapter 3 persistent skinned character standing and pointing toward live software panels" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Live Embedded KhetSetu (89-Crop Bilingual RFQ Store)</strong><br />
+      <img src="docs/screenshots/app-khetsetu-live.png" alt="Embedded live KhetSetu market UI in Hindi generating validated KS receipt" width="100%" />
+    </td>
+    <td width="50%">
+      <strong>Live Embedded Gem-Vault (Interactive Gemstone3D + PIN)</strong><br />
+      <img src="docs/screenshots/app-gemvault-live.png" alt="Embedded dark jewelry studio Gem-Vault panel with rotatable 3D Ruby and packet valuation" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Live Embedded Electronics CRM (Invoice Settlement Engine)</strong><br />
+      <img src="docs/screenshots/app-crm-live.png" alt="Embedded light ledger Electronics CRM showing overdue to paid payment recalculation" width="100%" />
+    </td>
+    <td width="50%">
+      <strong>Chapter 4 — Closing Contact Framing</strong><br />
+      <img src="docs/screenshots/story-ch4-contact.png" alt="Chapter 4 persistent character in calm resting framing beside Contact actions" width="100%" />
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/screenshots/mobile-responsive.webp" alt="390px mobile responsive 3D chapter view" width="240" />
+  <img src="docs/screenshots/story-mobile-cinema.png" alt="390px mobile responsive sticky 3D cinema framing" width="240" />
 </p>
 
 ---
 
-## Avatar Rig & 3D Architecture
+## Continuous 3D Narrative & Skinned Rig
 
-- **Published Rigged Avatar ([`public/models/ridhaant-avatar.glb`](public/models/ridhaant-avatar.glb)):** Procedural sculpted humanoid GLB v2 (`420.6 KB`) generated by [`scripts/generate-avatar-glb.mjs`](scripts/generate-avatar-glb.mjs) from the owner's reference portrait (right-to-left side-swept dark crop, warm skin tone, no glasses, subtle stud earrings, white button-down pocket shirt, dark trousers) with standard node names (`Hips`, `Spine`, `Chest`, `Neck`, `Head`, `LeftEye`, `RightEye`, `EyelidTopL/R`, arms/forearms, and legs). Drop-in compatible with higher-poly Blender/ReadyPlayerMe human GLBs using matching node naming.
-- **Cursor Tracking & Touch Interactions ([`src/components/WorkshopStory3D.tsx`](src/components/WorkshopStory3D.tsx)):** `LeftEye`/`RightEye` track the cursor first, followed by damped `Head`/`Neck` and gentle `Chest` rotation inside ergonomic limits, easing back to typing idle + blinking when the pointer leaves. Touch devices receive autonomous screen-scan idle + tap acknowledgment impulses.
-- **Bidirectional Scroll Assembly (`#how-i-think`):** Scrolling down stands the avatar from the desk and assembles glowing 3D `PriceService → Nexus ZMQ PUB (:28081) → VectorSweep` modules with moving data orbs and illuminated vector sweep cells; scrolling up smoothly reverses every transform. Includes an explicit `Jump to Projects ↓` escape hatch and static fallbacks when `Reduce motion` or WebGL unavailability applies.
-- **One Active Heavy Animation / Video at a Time ([`src/utils/activeMediaLock.ts`](src/utils/activeMediaLock.ts)):** WebGL stages and Chapter 3 `<video>` walkthroughs share a single active slot coordinated with `IntersectionObserver` + `visibilitychange` pauses, while lazy-loading Three.js asynchronously via dynamic `import('three')`.
+- **Terminal-First Continuous Shot ([`src/components/PersistentStoryStage.tsx`](src/components/PersistentStoryStage.tsx)):** Opens zoomed onto the 3D desk monitor running a live `CanvasTexture` shell (`npm run build` + `autohealer` + `ipc_bus :28081` telemetry), then pulls smoothly back in one continuous camera move over ~3.15s to reveal Ridhaant typing at his desk (with an immediate **Skip Intro** button and settled view under `prefers-reduced-motion`). Hero `View Projects`, `Contact Me`, and repository links remain interactive from frame 1.
+- **Skinned Likeness GLB & 6 Embedded Animation Clips ([`public/models/ridhaant-avatar.glb`](public/models/ridhaant-avatar.glb)):** Generated cleanly via [`scripts/generate-avatar-glb.mjs`](scripts/generate-avatar-glb.mjs) (`524.6 KB`, `4` `SkinnedMesh` groups across oxford shirt, skin limbs, charcoal trousers, shoes; `19` `THREE.Bone` nodes; sculpted portrait geometry matching warm complexion, right-to-left side-swept dark hair, ear studs, and white pocket shirt without glasses) driving `typing`, `looking_up`, `standing`, `walking`, `pointing`, and `resting` `AnimationClip`s inside `THREE.AnimationMixer`.
+- **Whole-Page Eye-First Cursor Tracking ([`src/utils/avatarRig.ts`](src/utils/avatarRig.ts)):** Passive `window` pointer listener guides `LeftEye`/`RightEye` first, followed by damped `Neck`/`Head` and `Chest` additively over the active mixer clip—even over text, embedded app canvases, and the footer—while `#persistent-story-stage` keeps `pointer-events: none` so clicks, scrolling, text selection, and keyboard Tab navigation are never blocked.
 
 ---
 
-## Chapter 3: Projects in Motion (All 8 Shipped Systems)
+## Embedded Working Applications & Systems Architecture
 
-Every system answers **Problem Solved**, **Built & Decided**, and **Result in Action**, linking to live GitHub source (`target="_blank"`), live demos when deployed, and deep case studies under `/portfolio/projects/<slug>/`:
-
-| Project | Motion Format | Verified Evidence & Links |
+| Project | Interactive Module Inside Portfolio | Reused / Verified Source Modules |
 | :--- | :--- | :--- |
-| **[AlgoStack](https://github.com/Ridhaant/AlgoStack)** *(Role Match)* | Interactive Multi-Bus Orchestrator Simulator + 5-View Live NSE/MCX/Crypto/AI Gallery | `autohealer.py`, `ipc_bus.py`, `unified_dash_v3.py` (75 modules, 30 routes) |
-| **[Nexus Price Bus](https://github.com/Ridhaant/Nexus-Price-Bus)** *(Role Match)* | `1e-9` Delta Filter & ZMQ / Atomic `os.replace()` Step Simulator + Loopback Chart | `109,241 msg/s` ZMQ loopback · `5/5` pytest passing |
-| **[VectorSweep](https://github.com/Ridhaant/VectorSweep)** *(Role Match)* | Decimal-28 Parameter Grid Broadcast Simulator + Scaling Chart | `31.34M evals/s` Numba JIT · `11/11` pytest passing |
-| **[SentiTrade](https://github.com/Ridhaant/SentiTrade)** *(Role Match)* | Headline RSS → SHA-256 10K FIFO Dedup → VADER + NSE Lexicon → ZMQ PUSH Runner | `17/17` pytest specs passing in `0.18s` |
-| **[SentinelVault](https://github.com/Ridhaant/SentinelVault)** *(Role Match)* | 1-Byte SHA-256 Audit Chain Tamper Simulator + 4 Dashboard Captures | `19/19` Core Auth & Crypto tests passing |
-| **[KhetSetu](https://github.com/Ridhaant/khetsetu)** | Recorded Playwright Walkthrough Video (`.webm`/`.mp4` + `.vtt` captions) + [Live Site](https://ridhaant.github.io/khetsetu/) | `63/63` multi-workspace tests passing |
-| **[Gem-Vault](https://github.com/Ridhaant/Gem-Vault)** | Recorded Walkthrough Video + PIN `2014` Cost-Mask Toggle + [Live Site](https://ridhaant.github.io/Gem-Vault/) | `6/6` SQLite WAL & SPA verification tests passing |
-| **[Electronics CRM](https://github.com/Ridhaant/Electronics-Crm-)** | Recorded Owner Session Walkthrough Video + `.vtt` Captions + [Live Site](https://ridhaant.github.io/Electronics-Crm-/) | `6/6` backend settlement & 18% GST pytest checks passing |
+| **[AlgoStack](https://github.com/Ridhaant/AlgoStack)** *(Flagship)* | Multi-Bus Orchestrator Simulator + 5-View Capture Gallery | `autohealer.py`, `ipc_bus.py`, `unified_dash_v3.py` |
+| **[KhetSetu](https://github.com/Ridhaant/khetsetu)** | Bright Market Panel (`KhetSetuLivePanel.tsx`): EN/HI toggle, 89-crop search/group filters, quote form issuing `KS-...` receipts & reset | [`khetsetuCatalog.mjs`](src/lib/reused/khetsetuCatalog.mjs), [`khetsetuDomain.mjs`](src/lib/reused/khetsetuDomain.mjs), [`khetsetuPilotStore.mjs`](src/lib/reused/khetsetuPilotStore.mjs) (isolated under `portfolio.demo.khetsetu.*`) |
+| **[Gem-Vault](https://github.com/Ridhaant/Gem-Vault)** | Dark Jewelry Studio (`GemVaultLivePanel.tsx`): real draggable `Gemstone3D` canvas (`emerald`/`diamond`/`ruby`/`sapphire`), packet weight & piece recalculation, PIN `2014` mask toggle | [`Gemstone3D.tsx`](src/lib/reused/Gemstone3D.tsx), [`gemVaultCalc.ts`](src/lib/reused/gemVaultCalc.ts) |
+| **[Electronics CRM](https://github.com/Ridhaant/Electronics-Crm-)** | Light Invoice Ledger (`ElectronicsCrmLivePanel.tsx`): distinct `paid`/`partial`/`overdue` states with live partial/clearing payment recalculation (`Before` -> `After`) & reset | [`electronicsCrmLedger.ts`](src/lib/reused/electronicsCrmLedger.ts) (`serialize_order` translation from `backend/server.py`) |
+| **[Nexus Price Bus](https://github.com/Ridhaant/Nexus-Price-Bus)** | `1e-9` Delta Filter & ZMQ / Atomic `os.replace()` Step Runner + Step-Through Diagram | `nexus_price_bus.py` (`5/5` pytest loopback suite) |
+| **[VectorSweep](https://github.com/Ridhaant/VectorSweep)** | Decimal-28 Parameter Sweep Grid Simulator + Step-Through Architecture Trace | `vectorsweep.py`, `sweep_core.py` (`11/11` pytest passing) |
+| **[SentiTrade](https://github.com/Ridhaant/SentiTrade)** | Financial RSS -> SHA-256 FIFO -> VADER + NSE Lexicon -> ZMQ PUSH Runner | `sentiment_analyzer.py`, `sentitrade.py` (`17/17` specs) |
+| **[SentinelVault](https://github.com/Ridhaant/SentinelVault)** | 1-Byte SHA-256 Audit Chain Tamper Detector + Security Credential Lab | `enterprise_auth.py`, `sentinel_vault.py` (`19/19` core classes) |
 
 ---
 
-## Verified QA & Performance Telemetry
+## Verified QA & Playwright Audit
 
-Checked automatically by running [`scripts/verify-site.mjs`](scripts/verify-site.mjs):
+Checked automatically against the built static distribution (`dist/`) via [`scripts/verify-site.mjs`](scripts/verify-site.mjs):
 
-| Verification Check | Observed Result |
-| :--- | :--- |
-| **TypeScript & Astro Check** | `0 errors · 0 warnings · 0 hints` (`28` files) |
-| **Static Build & Sitemap** | `11` HTML routes `HTTP 200`, custom `/404.html`, valid `ridhaant-avatar.glb` & walkthrough `.mp4`/`.webm` |
-| **Responsive Layout** | `0` horizontal overflow at `390x844`, `768x1024`, and `1440x900` |
-| **3D Narrative & Video Tests** | `ch1Canvas: true`, `ch2ForwardReverseOk: 0% -> 100% -> 0%`, `8` projects, `ch3VideoPlaybackOk: true`, `ch4ClosingCanvas: true`, `touchTapOk: true` |
-| **Axe WCAG 2.0 AA (Dark & Light)** | `0 violations (0 serious/critical)` across `/`, `/projects/`, `/projects/algostack/` |
-| **No-JavaScript SSR Fallback** | `Ridhaant Thackur`, `3` Chapter 2 beats, `6` FAQs visible |
-| **Throttled 4G Mobile Web Vitals** | `LCP 2,820 ms · CLS 0` (`1.6 Mbps`, `150 ms` RTT, `4x` CPU slowdown) |
+- **Type Checking & Build (`npm run check && npm run build`):** `0` errors across `42` checked files; `11` static routes built with sitemap (`sitemap-index.xml`).
+- **Assets & Skinned GLB:** Valid `public/models/ridhaant-avatar.glb` (`524.6 KB`, `4` `SkinnedMesh`, `19` `Bone`s, `6` `AnimationClip`s).
+- **Responsive Overflow & Architecture Legibility:** `0` horizontal overflow across `390x844`, `768x1024`, and `1440x900`; `StepThroughArchitecture` switches cleanly from horizontal 3-column flow on desktop to vertical stack on `390px` mobile without overlapping connectors.
+- **Bidirectional Scroll & Non-Blocking Stage:** Forward & reverse scroll verified (`over_shoulder` -> `presenting` -> `contact` -> reverse `workshop`); `pointer-events: none` verified on canvas; mobile sticky 3D cinema framing remains visible across scroll.
+- **Live Apps, Reduced Motion & Fallbacks:** Verified interactive state + reset on KhetSetu (`KS-...` receipt), Gem-Vault (`Gemstone3D` drag + weight recalculation), and Electronics CRM (`overdue` -> `paid`); reduced motion toggle, WebGL-disabled static fallback, No-JS SSR (`8` cards, `6` FAQs), and **Axe WCAG 2.0 AA `0 serious/critical violations`** in Dark and Light modes across `/`, `/projects/`, `/projects/algostack/`.
 
 ---
 
-## Local Run, Asset Generation & Verification
+## Local Run & Build Commands
 
 ```bash
-# 1. Install dependencies & start dev server
 npm ci
-npm run dev
-
-# 2. Regenerate rigged likeness GLB asset & demo video captures (optional)
-node scripts/generate-avatar-glb.mjs
-node scripts/capture-demo-videos.mjs
-
-# 3. Verify types, build production static bundle & run full Playwright/Axe suite
-npm run check
-npm run build
-npm test
+npm run dev       # Local Astro dev server
+npm run check     # astro check && tsc --noEmit
+npm run build     # Build static output -> dist/
+npm test          # Run Playwright + Axe verification suite (scripts/verify-site.mjs)
 ```
 
-> **Configuration Note for Résumé PDF:** Set `RESUME_URL` in [`src/config/site.ts`](src/config/site.ts) (e.g. `'/resume.pdf'` after copying your chosen public PDF into `public/resume.pdf`). Until set, the first viewport and Chapter 4 contact hub provide a clean **Print / Save Dossier PDF** button styled by [`src/styles/print.css`](src/styles/print.css).
+> **Configuration Note for Résumé PDF:** Set `RESUME_URL` in [`src/config/site.ts`](src/config/site.ts) (e.g. `'/resume.pdf'` after adding `public/resume.pdf`). Until supplied, Chapter 1 and Chapter 4 offer a styled **Print / Save PDF** dossier action via [`src/styles/print.css`](src/styles/print.css).

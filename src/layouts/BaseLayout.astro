@@ -249,6 +249,20 @@ const searchProjects: SearchProjectEntry[] = allProjects.map(({ data }) => ({
     </script>
 
     <style>
+      #main-content,
+      .site-footer {
+        position: relative;
+        z-index: 2;
+      }
+
+      @media (min-width: 1024px) {
+        body:has(#persistent-story-stage) .site-footer .footer-inner {
+          max-width: min(740px, 59vw);
+          margin-right: auto;
+          margin-left: 0;
+        }
+      }
+
       .site-header {
         position: sticky;
         top: 0;

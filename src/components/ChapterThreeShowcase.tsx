@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { buildUtmUrl } from '../config/site';
 import AlgoStackSimulation from './AlgoStackSimulation';
 import MediaGallery, { type GalleryImageItem } from './MediaGallery';
-import ProjectVideoPlayer from './ProjectVideoPlayer';
+import KhetSetuLivePanel from './apps/KhetSetuLivePanel';
+import GemVaultLivePanel from './apps/GemVaultLivePanel';
+import ElectronicsCrmLivePanel from './apps/ElectronicsCrmLivePanel';
 import {
-  GemVaultMaskSimulator,
   NexusSimulator,
   SentinelVaultSimulator,
   SentiTradeSimulator,
@@ -44,8 +45,8 @@ export interface ChapterThreeProject {
 const FILTERS = [
   'All 8 Projects',
   'Role Match: Python & Systems',
+  'Live Interactive Apps',
   'IPC & Compute',
-  'Full-Stack & Security',
 ] as const;
 
 export default function ChapterThreeShowcase({
@@ -77,14 +78,14 @@ export default function ChapterThreeShowcase({
   const visible = projects.filter((p) => {
     if (filter === 'Role Match: Python & Systems' && !p.roleMatch) return false;
     if (
-      filter === 'IPC & Compute' &&
-      !p.categories.some((c) => c === 'IPC & Data' || c === 'Vectorized Compute' || c === 'Real-Time Systems')
+      filter === 'Live Interactive Apps' &&
+      !['khetsetu', 'gem-vault', 'electronics-crm', 'algostack'].includes(p.slug)
     ) {
       return false;
     }
     if (
-      filter === 'Full-Stack & Security' &&
-      !p.categories.some((c) => c === 'Full-Stack Apps' || c === 'NLP & Security')
+      filter === 'IPC & Compute' &&
+      !p.categories.some((c) => c === 'IPC & Data' || c === 'Vectorized Compute' || c === 'Real-Time Systems')
     ) {
       return false;
     }
@@ -100,7 +101,7 @@ export default function ChapterThreeShowcase({
   return (
     <div className="c3-shell">
       <div className="c3-toolbar dir-filters">
-        <div className="c3-filter-tabs" role="group" aria-label="Filter Chapter 3 projects">
+        <div className="c3-filter-tabs" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -116,14 +117,14 @@ export default function ChapterThreeShowcase({
 
         <div className="c3-search-wrap">
           <label htmlFor="c3-search-input" className="sr-only">
-            Filter project demos
+            Filter project showcase
           </label>
           <input
             id="c3-search-input"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter projects, tech, or protocol..."
+            placeholder="Filter systems or stack..."
             className="c3-search-input mono-code"
           />
         </div>
@@ -132,7 +133,7 @@ export default function ChapterThreeShowcase({
       {visible.length === 0 ? (
         <div className="status-banner is-error" role="alert">
           <span>
-            No projects match <code>{search}</code> under {filter}.
+            No systems match <code>{search}</code> under {filter}.
           </span>
           <button
             type="button"
@@ -149,20 +150,22 @@ export default function ChapterThreeShowcase({
         <div className="c3-stack">
           {visible.map((p) => {
             const isFlagship = p.slug === 'algostack';
+            const repoHref = buildUtmUrl(p.repoUrl, `c3_github_${p.slug}`, utmEnabled);
+            const demoHref = p.demoUrl ? buildUtmUrl(p.demoUrl, `c3_demo_${p.slug}`, utmEnabled) : undefined;
+
             return (
               <article
                 key={p.slug}
                 id={`project-${p.slug}`}
                 className={`c3-card project-card surface-card ${isFlagship ? 'c3-card-flagship' : ''}`}
               >
-                {/* Header Metadata */}
                 <div className="c3-card-head">
                   <div>
                     <div className="c3-badges">
-                      {p.roleMatch && <span className="tag-chip tag-mint">Target Role Match</span>}
+                      {isFlagship && <span className="tag-chip tag-mint">Flagship System</span>}
+                      {!isFlagship && p.roleMatch && <span className="tag-chip tag-mint">Python &amp; Systems</span>}
                       <span className="tag-chip">{p.primaryLanguage}</span>
-                      <span className="tag-chip">{p.license === 'MIT' ? 'MIT License' : 'Source Verified'}</span>
-                      <span className="tag-chip mono-code">Updated {p.updatedAt}</span>
+                      <span className="tag-chip mono-code">{p.evidenceMetric}</span>
                     </div>
                     <h3 className="c3-title">
                       <a href={caseStudyHref(p.slug)}>{p.title}</a>
@@ -172,170 +175,68 @@ export default function ChapterThreeShowcase({
 
                   <div className="c3-cta-group">
                     <a
-                      href={buildUtmUrl(p.repoUrl, `c3_github_${p.slug}`, utmEnabled)}
+                      href={repoHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-primary"
                     >
-                      GitHub Repository ↗
+                      Source on GitHub ↗
                     </a>
-                    {p.demoUrl && (
-                      <a
-                        href={buildUtmUrl(p.demoUrl, `c3_demo_${p.slug}`, utmEnabled)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary"
-                      >
-                        Live Site ↗
-                      </a>
-                    )}
                     <a href={caseStudyHref(p.slug)} className="btn-ghost">
-                      Full Case Study -&gt;
+                      Case Study -&gt;
                     </a>
                   </div>
                 </div>
 
-                {/* 3 Questions At-A-Glance */}
-                <dl className="c3-three-q">
-                  <div>
-                    <dt className="mono-label">1. Problem Solved</dt>
-                    <dd>{p.problemQuestion}</dd>
-                  </div>
-                  <div>
-                    <dt className="mono-label">2. Built &amp; Decided</dt>
-                    <dd>{p.builtQuestion}</dd>
-                  </div>
-                  <div>
-                    <dt className="mono-label">3. Result in Action</dt>
-                    <dd>{p.resultQuestion}</dd>
-                  </div>
-                </dl>
-
-                {/* Primary Interactive Product Demo (Precedence: Simulation -> Recorded Video -> Multi-Screenshot Gallery) */}
+                {/* Primary Embedded Working Application or Interactive System Runner */}
                 <div className="c3-demo-stage">
                   {p.slug === 'algostack' && (
-                    <div className="c3-flagship-split">
+                    <div className="c3-algostack-split">
+                      <AlgoStackSimulation embedded />
                       <MediaGallery
                         title={p.title}
                         items={p.gallery}
                         basePath={cleanBase}
                         credit={p.assetCredit}
                       />
-                      <AlgoStackSimulation embedded />
-                    </div>
-                  )}
-
-                  {p.slug === 'nexus-price-bus' && (
-                    <div className="c3-sim-grid">
-                      <NexusSimulator />
-                      {p.gallery.length > 0 && (
-                        <MediaGallery
-                          title={p.title}
-                          items={p.gallery}
-                          basePath={cleanBase}
-                          credit={p.assetCredit}
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  {p.slug === 'vectorsweep' && (
-                    <div className="c3-sim-grid">
-                      <VectorSweepSimulator />
-                      {p.gallery.length > 0 && (
-                        <MediaGallery
-                          title={p.title}
-                          items={p.gallery}
-                          basePath={cleanBase}
-                          credit={p.assetCredit}
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  {p.slug === 'sentitrade' && (
-                    <div className="c3-sim-grid">
-                      <SentiTradeSimulator />
-                      {p.gallery.length > 0 && (
-                        <MediaGallery
-                          title={p.title}
-                          items={p.gallery}
-                          basePath={cleanBase}
-                          credit={p.assetCredit}
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  {p.slug === 'sentinelvault' && (
-                    <div className="c3-sim-grid">
-                      <SentinelVaultSimulator />
-                      {p.gallery.length > 0 && (
-                        <MediaGallery
-                          title={p.title}
-                          items={p.gallery}
-                          basePath={cleanBase}
-                          credit={p.assetCredit}
-                        />
-                      )}
                     </div>
                   )}
 
                   {p.slug === 'khetsetu' && (
-                    <div className="c3-sim-grid">
-                      <ProjectVideoPlayer
-                        id="khetsetu"
-                        title={p.title}
-                        mp4Src="/videos/khetsetu-walkthrough.mp4"
-                        webmSrc="/videos/khetsetu-walkthrough.webm"
-                        vttSrc="/videos/khetsetu-walkthrough.vtt"
-                        posterSrc="/images/khetsetu-catalogue.webp"
-                        basePath={cleanBase}
-                      />
-                    </div>
+                    <KhetSetuLivePanel repoUrl={repoHref} demoUrl={demoHref} />
                   )}
 
                   {p.slug === 'gem-vault' && (
-                    <div className="c3-flagship-split">
-                      <ProjectVideoPlayer
-                        id="gem-vault"
-                        title={p.title}
-                        mp4Src="/videos/gem-vault-walkthrough.mp4"
-                        webmSrc="/videos/gem-vault-walkthrough.webm"
-                        vttSrc="/videos/gem-vault-walkthrough.vtt"
-                        posterSrc="/images/gemvault-inventory.webp"
-                        basePath={cleanBase}
-                      />
-                      <GemVaultMaskSimulator basePath={cleanBase} />
-                    </div>
+                    <GemVaultLivePanel repoUrl={repoHref} demoUrl={demoHref} />
                   )}
 
                   {p.slug === 'electronics-crm' && (
-                    <div className="c3-sim-grid">
-                      <ProjectVideoPlayer
-                        id="electronics-crm"
-                        title={p.title}
-                        mp4Src="/videos/electronics-crm-walkthrough.mp4"
-                        webmSrc="/videos/electronics-crm-walkthrough.webm"
-                        vttSrc="/videos/electronics-crm-walkthrough.vtt"
-                        posterSrc="/images/electronics-crm-dashboard.webp"
-                        basePath={cleanBase}
-                      />
-                    </div>
+                    <ElectronicsCrmLivePanel repoUrl={repoHref} demoUrl={demoHref} />
                   )}
+
+                  {p.slug === 'nexus-price-bus' && <NexusSimulator />}
+                  {p.slug === 'vectorsweep' && <VectorSweepSimulator />}
+                  {p.slug === 'sentitrade' && <SentiTradeSimulator />}
+                  {p.slug === 'sentinelvault' && <SentinelVaultSimulator />}
                 </div>
 
-                {/* Key Technologies & Verified Evidence Footer */}
-                <div className="c3-foot">
-                  <div className="c3-tech-tags">
-                    {p.skillsDemonstrated.map((sk) => (
-                      <span key={sk} className="tag-chip">
-                        {sk}
-                      </span>
-                    ))}
+                {/* Expandable Technical Tradeoffs & Stack Notes (keeps viewport concise) */}
+                <details className="c3-details">
+                  <summary className="mono-code c3-details-summary">
+                    Implementation notes &amp; stack ({p.skillsDemonstrated.slice(0, 4).join(' · ')})
+                  </summary>
+                  <div className="c3-details-body">
+                    <p>
+                      <strong>Problem:</strong> {p.problemQuestion}
+                    </p>
+                    <p>
+                      <strong>Decision:</strong> {p.builtQuestion}
+                    </p>
+                    <p>
+                      <strong>Outcome:</strong> {p.resultQuestion}
+                    </p>
                   </div>
-                  <div className="mono-code c3-evidence-pill">Evidence: {p.evidenceMetric}</div>
-                </div>
+                </details>
               </article>
             );
           })}
@@ -348,25 +249,25 @@ export default function ChapterThreeShowcase({
           flex-wrap: wrap;
           align-items: center;
           justify-content: space-between;
-          gap: 0.85rem 1.25rem;
-          margin-bottom: 1.5rem;
+          gap: 0.75rem 1rem;
+          margin-bottom: 1.25rem;
         }
         .c3-filter-tabs {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.45rem;
         }
         .filter-btn {
-          min-height: 40px;
-          padding: 0.42rem 0.9rem;
+          min-height: 36px;
+          padding: 0.35rem 0.8rem;
           border-radius: var(--radius-sm);
           background: var(--bg-surface);
           border: 1px solid var(--border-subtle);
           color: var(--text-secondary);
           font-family: var(--font-mono);
-          font-size: 0.78rem;
+          font-size: 0.76rem;
           cursor: pointer;
-          transition: all 160ms ease;
+          transition: all 150ms ease;
         }
         .filter-btn:hover {
           border-color: var(--accent-mint);
@@ -379,29 +280,29 @@ export default function ChapterThreeShowcase({
           font-weight: 600;
         }
         .c3-search-wrap {
-          flex: 1 1 240px;
-          max-width: 340px;
+          flex: 1 1 210px;
+          max-width: 280px;
         }
         .c3-search-input {
           width: 100%;
-          min-height: 40px;
-          padding: 0.45rem 0.85rem;
+          min-height: 36px;
+          padding: 0.38rem 0.8rem;
           border-radius: var(--radius-sm);
           border: 1px solid var(--border-strong);
           background: var(--bg-surface);
           color: var(--text-primary);
-          font-size: 0.82rem;
+          font-size: 0.8rem;
         }
         .c3-stack {
           display: flex;
           flex-direction: column;
-          gap: 2rem;
+          gap: 1.35rem;
         }
         .c3-card {
-          padding: clamp(1.25rem, 2.8vw, 1.85rem);
+          padding: clamp(1rem, 2.2vw, 1.45rem);
           display: flex;
           flex-direction: column;
-          gap: 1.35rem;
+          gap: 0.9rem;
         }
         .c3-card-flagship {
           border-color: var(--accent-mint-border);
@@ -411,99 +312,71 @@ export default function ChapterThreeShowcase({
           flex-wrap: wrap;
           justify-content: space-between;
           align-items: flex-start;
-          gap: 1rem 1.5rem;
+          gap: 0.8rem;
         }
         .c3-badges {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.45rem;
-          margin-bottom: 0.55rem;
-        }
-        .tag-mint {
-          border-color: var(--accent-mint-border);
-          background: var(--accent-mint-dim);
-          color: var(--accent-mint);
-          font-weight: 600;
+          gap: 0.4rem;
+          margin-bottom: 0.4rem;
         }
         .c3-title {
-          margin: 0 0 0.4rem;
-          font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+          margin: 0;
+          font-size: clamp(1.18rem, 2vw, 1.45rem);
+          letter-spacing: -0.02em;
         }
         .c3-title a {
           text-decoration: none;
-          color: var(--text-primary);
         }
         .c3-title a:hover {
           color: var(--accent-mint);
         }
         .c3-summary {
-          margin: 0;
-          max-width: 68ch;
+          margin: 0.28rem 0 0;
           color: var(--text-secondary);
-          font-size: 0.96rem;
+          font-size: 0.92rem;
+          max-width: 62ch;
         }
         .c3-cta-group {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.6rem;
+          gap: 0.48rem;
           align-items: center;
         }
-        .c3-three-q {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1rem;
-          margin: 0;
-          padding: 1rem 1.15rem;
-          border-radius: var(--radius-md);
-          background: var(--bg-elevated);
-          border: 1px solid var(--border-subtle);
-        }
-        .c3-three-q dt {
-          margin-bottom: 0.35rem;
-          font-size: 0.72rem;
-        }
-        .c3-three-q dd {
-          margin: 0;
-          color: var(--text-secondary);
-          font-size: 0.89rem;
-          line-height: 1.5;
-        }
-        .c3-flagship-split {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          gap: 1.25rem;
-          align-items: start;
-        }
-        .c3-sim-grid {
+        .c3-algostack-split {
           display: flex;
           flex-direction: column;
-          gap: 1rem;
-        }
-        .c3-foot {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          justify-content: space-between;
           gap: 0.85rem;
-          padding-top: 0.9rem;
+        }
+        .c3-details {
           border-top: 1px solid var(--border-subtle);
+          padding-top: 0.65rem;
         }
-        .c3-tech-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.45rem;
-        }
-        .c3-evidence-pill {
+        .c3-details-summary {
+          cursor: pointer;
           font-size: 0.76rem;
+          color: var(--text-muted);
+          list-style-position: inside;
+        }
+        .c3-details-summary:hover {
           color: var(--accent-mint);
         }
+        .c3-details-body {
+          margin-top: 0.6rem;
+          display: grid;
+          gap: 0.4rem;
+          font-size: 0.84rem;
+          color: var(--text-secondary);
+        }
+        .c3-details-body p {
+          margin: 0;
+        }
 
-        /* Shared inner simulator styling */
         :global(.psim-box) {
           display: flex;
           flex-direction: column;
-          gap: 0.85rem;
-          padding: 1rem;
+          gap: 0.8rem;
+          padding: 0.9rem;
           border-radius: var(--radius-md);
           background: var(--bg-elevated);
           border: 1px solid var(--border-subtle);
@@ -512,37 +385,37 @@ export default function ChapterThreeShowcase({
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: 0.55rem;
+          gap: 0.5rem;
         }
         :global(.psim-btn) {
-          min-height: 38px;
-          padding: 0.42rem 0.9rem;
-          font-size: 0.78rem;
+          min-height: 36px;
+          padding: 0.36rem 0.82rem;
+          font-size: 0.76rem;
         }
         :global(.psim-chip) {
           margin-left: auto;
-          font-size: 0.78rem;
+          font-size: 0.76rem;
           color: var(--accent-mint);
         }
         :global(.psim-grid-4) {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 0.6rem;
+          gap: 0.5rem;
         }
         :global(.psim-chain-row) {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0.65rem;
+          gap: 0.55rem;
         }
         :global(.psim-cell) {
-          padding: 0.65rem 0.75rem;
+          padding: 0.58rem 0.68rem;
           border-radius: var(--radius-sm);
           background: var(--bg-surface);
           border: 1px solid var(--border-subtle);
           display: flex;
           flex-direction: column;
-          gap: 0.2rem;
-          font-size: 0.74rem;
+          gap: 0.18rem;
+          font-size: 0.72rem;
         }
         :global(.psim-cell.is-hit) {
           border-color: var(--accent-mint);
@@ -552,18 +425,7 @@ export default function ChapterThreeShowcase({
           border-color: var(--accent-danger);
           background: var(--accent-danger-dim);
         }
-        :global(.psim-preview-img) {
-          width: 100%;
-          height: auto;
-          border-radius: var(--radius-sm);
-          border: 1px solid var(--border-subtle);
-        }
-
-        @media (max-width: 980px) {
-          .c3-three-q,
-          .c3-flagship-split {
-            grid-template-columns: minmax(0, 1fr);
-          }
+        @media (max-width: 720px) {
           :global(.psim-grid-4) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }

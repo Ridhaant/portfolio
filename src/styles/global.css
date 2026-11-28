@@ -110,6 +110,18 @@ code {
   padding-inline: var(--gutter);
 }
 
+section[id],
+article[id] {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 1023px) {
+  body:has(#persistent-story-stage) section[id],
+  body:has(#persistent-story-stage) article[id] {
+    scroll-margin-top: 320px;
+  }
+}
+
 .grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
