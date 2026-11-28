@@ -2,177 +2,119 @@
 
 <img src="docs/assets/portfolio-3d-hero.svg" alt="Ridhaant Thackur System Trace 3D Architecture Hero" width="100%" />
 
-# Ridhaant Thackur — Developer Portfolio (`System Trace`)
+# Ridhaant Thackur — Interactive 3D Engineering Portfolio
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-ridhaant.github.io%2Fportfolio-68F0C4?style=for-the-badge&logo=githubpages&logoColor=070B10&labelColor=0E151F)](https://ridhaant.github.io/portfolio/)
-[![Astro](https://img.shields.io/badge/Astro-v7.4-BC52EE?style=for-the-badge&logo=astro&logoColor=white&labelColor=0E151F)](https://astro.build/)
-[![React](https://img.shields.io/badge/React-v19.3%20Islands-61DAFB?style=for-the-badge&logo=react&logoColor=white&labelColor=0E151F)](https://react.dev/)
+[![Three.js + GLB](https://img.shields.io/badge/Three.js-Rigged%20GLB%20v2-38BDF8?style=for-the-badge&labelColor=0E151F)](#avatar-rig--3d-architecture)
+[![Astro + React](https://img.shields.io/badge/Astro%207-React%2019%20Islands-BC52EE?style=for-the-badge&labelColor=0E151F)](https://astro.build/)
 [![WCAG AA](https://img.shields.io/badge/Axe%20WCAG%20AA-0%20Violations%20(Dark%20%26%20Light)-22C55E?style=for-the-badge&labelColor=0E151F)](#-verified-qa--performance-telemetry)
-[![Throttled Mobile LCP](https://img.shields.io/badge/Mobile%20LCP%20(4G)-1.87s%20%7C%20CLS%200.0-38BDF8?style=for-the-badge&labelColor=0E151F)](#-verified-qa--performance-telemetry)
 
-Editorial, evidence-driven developer portfolio built for engineering hiring managers, technical recruiters, and systems engineers. Leads with the **AlgoStack** multi-market platform alongside **8 schema-validated technical case studies**, **27 compressed multi-angle WebP visuals**, architectural SVGs, and **20 interactive UI capabilities**.
+Four-chapter interactive 3D engineering story built for hiring managers, recruiters, and technical teams: **Meet me → See how I think → Watch my projects work → Get in touch**. Grounded strictly in verified repository commits, automated test runs, live UI captures, and real demo recordings.
 
-**[View Live Portfolio](https://ridhaant.github.io/portfolio/) · [Projects Directory](https://ridhaant.github.io/portfolio/projects/) · [AlgoStack Case Study](https://ridhaant.github.io/portfolio/projects/algostack/)**
+**[Launch Live 3D Portfolio](https://ridhaant.github.io/portfolio/) · [Projects Directory](https://ridhaant.github.io/portfolio/projects/) · [AlgoStack Case Study](https://ridhaant.github.io/portfolio/projects/algostack/)**
 
 </div>
 
 ---
 
-## Visual Showcase (Desktop, Light/Dark Polarity & Mobile)
+## Four-Chapter Narrative Showcase
 
 <table>
   <tr>
     <td width="50%">
-      <strong>System Trace Dark Mode (Default)</strong><br />
-      <img src="docs/screenshots/hero-dark.webp" alt="Portfolio Hero in System Trace Dark Mode" width="100%" />
+      <strong>Chapter 1 — Meet Me (Dark Polarity Workshop)</strong><br />
+      <img src="docs/screenshots/hero-dark.webp" alt="Chapter 1 3D Workshop in Dark Mode with rigged likeness avatar and AlgoStack screens" width="100%" />
     </td>
     <td width="50%">
-      <strong>Editorial Light Mode Polarity</strong><br />
-      <img src="docs/screenshots/hero-light.webp" alt="Portfolio Hero in Editorial Light Mode" width="100%" />
+      <strong>Chapter 1 — Editorial Light Polarity</strong><br />
+      <img src="docs/screenshots/hero-light.webp" alt="Chapter 1 Workshop in Editorial Light Mode" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <strong>Live AlgoStack Multi-Desk Showcase &amp; Lightbox</strong><br />
-      <img src="docs/screenshots/live-gallery-showcase.webp" alt="Live NSE Session and Multi-Desk Visual Gallery" width="100%" />
+      <strong>Chapter 2 — Scroll-Driven 3D Pipeline Assembly</strong><br />
+      <img src="docs/screenshots/ch2-assembly-3d.webp" alt="Chapter 2 standing avatar assembling ZMQ pipeline and VectorSweep test grid" width="100%" />
     </td>
     <td width="50%">
-      <strong>Interactive Repository Cards &amp; Slide Switchers</strong><br />
-      <img src="docs/screenshots/directory-multi-cards.webp" alt="Multi-picture project cards with domain filters" width="100%" />
+      <strong>Chapter 3 — Live Product Simulators (SentinelVault / AlgoStack)</strong><br />
+      <img src="docs/screenshots/ch3-projects-sims.webp" alt="Chapter 3 interactive SHA-256 tamper simulation and posture captures" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <strong>Access Boundary Lab (Password Toggle &amp; States)</strong><br />
-      <img src="docs/screenshots/security-access-lab.webp" alt="Interactive credential verification playground with Password Toggle and Toast alerts" width="100%" />
+      <strong>Chapter 3 — Recorded Walkthroughs + Captions (KhetSetu / CRM)</strong><br />
+      <img src="docs/screenshots/ch3-video-player.webp" alt="Chapter 3 real recorded walkthrough video player with WebVTT captions and accessible controls" width="100%" />
     </td>
-    <td width="50%" align="center">
-      <strong>390px Responsive Mobile View</strong><br />
-      <img src="docs/screenshots/mobile-responsive.webp" alt="Mobile Hero Layout at 390px viewport" width="240" />
+    <td width="50%">
+      <strong>Chapter 4 — Closing Gesture &amp; Contact Hub</strong><br />
+      <img src="docs/screenshots/ch4-closing-3d.webp" alt="Chapter 4 waving 3D avatar beside direct Email, GitHub, LinkedIn, and WhatsApp links" width="100%" />
     </td>
   </tr>
 </table>
 
----
-
-## System Architecture Pipeline
-
-<div align="center">
-  <img src="docs/assets/architecture-system-trace-3d.svg" alt="Zod Content Layer -> Astro SSR Shell -> React 19 Islands -> Playwright + Axe QA Pipeline" width="100%" />
-</div>
-
-- **Build-Time Data Integrity ([`src/content.config.ts`](src/content.config.ts)):** All 8 project case studies under `src/content/projects/*.json` are Zod-validated against exact GitHub metadata (`src/data/github-inventory.json`), commit permalinks, test metrics, updated dates, and explicit multi-image `gallery` entries. Zero unverified live API scraping runs at runtime.
-- **Zero-JS First Paint + Progressive Islands:** Core HTML, navigation, typographic hierarchy, engineering evidence bars, FAQ accordions, and case-study prose render cleanly in static Astro HTML (`No-JS` verified across 4 story chapters, 8 projects, and 6 FAQ entries) while React 19 islands hydrate interactive labs on demand.
-- **Self-Hosted Typography & Print Support:** `Geist` (`400..700`) and `IBM Plex Mono` (`400..600`) ship locally via `@fontsource` (zero third-party font fetches), backed by a dedicated [`src/styles/print.css`](src/styles/print.css) A4 white-paper stylesheet.
+<p align="center">
+  <img src="docs/screenshots/mobile-responsive.webp" alt="390px mobile responsive 3D chapter view" width="240" />
+</p>
 
 ---
 
-## Implemented 20 Website Capabilities
+## Avatar Rig & 3D Architecture
 
-Every requested UX capability is implemented cleanly in modular TypeScript components and verified via automated Playwright end-to-end checks:
+- **Published Rigged Avatar ([`public/models/ridhaant-avatar.glb`](public/models/ridhaant-avatar.glb)):** Procedural sculpted humanoid GLB v2 (`420.6 KB`) generated by [`scripts/generate-avatar-glb.mjs`](scripts/generate-avatar-glb.mjs) from the owner's reference portrait (right-to-left side-swept dark crop, warm skin tone, no glasses, subtle stud earrings, white button-down pocket shirt, dark trousers) with standard node names (`Hips`, `Spine`, `Chest`, `Neck`, `Head`, `LeftEye`, `RightEye`, `EyelidTopL/R`, arms/forearms, and legs). Drop-in compatible with higher-poly Blender/ReadyPlayerMe human GLBs using matching node naming.
+- **Cursor Tracking & Touch Interactions ([`src/components/WorkshopStory3D.tsx`](src/components/WorkshopStory3D.tsx)):** `LeftEye`/`RightEye` track the cursor first, followed by damped `Head`/`Neck` and gentle `Chest` rotation inside ergonomic limits, easing back to typing idle + blinking when the pointer leaves. Touch devices receive autonomous screen-scan idle + tap acknowledgment impulses.
+- **Bidirectional Scroll Assembly (`#how-i-think`):** Scrolling down stands the avatar from the desk and assembles glowing 3D `PriceService → Nexus ZMQ PUB (:28081) → VectorSweep` modules with moving data orbs and illuminated vector sweep cells; scrolling up smoothly reverses every transform. Includes an explicit `Jump to Projects ↓` escape hatch and static fallbacks when `Reduce motion` or WebGL unavailability applies.
+- **One Active Heavy Animation / Video at a Time ([`src/utils/activeMediaLock.ts`](src/utils/activeMediaLock.ts)):** WebGL stages and Chapter 3 `<video>` walkthroughs share a single active slot coordinated with `IntersectionObserver` + `visibilitychange` pauses, while lazy-loading Three.js asynchronously via dynamic `import('three')`.
 
-| # | Feature | Implementation & File Link | Verification Coverage |
-| :--- | :--- | :--- | :--- |
-| 1 | **Site search** | `Ctrl+K` / Header trigger filtering projects, skills, and FAQs · [`SiteChrome.tsx`](src/components/SiteChrome.tsx) | Match query (`ZeroMQ`) + zero-match error state |
-| 2 | **Dark mode toggle** | Persistent System Trace Dark / Editorial Light polarity + anti-FOUC head script · [`tokens.css`](src/styles/tokens.css), [`BaseLayout.astro`](src/layouts/BaseLayout.astro) | Reload persistence + 0 Axe WCAG AA violations in both modes |
-| 3 | **Contact button** | Header, Hero, Mobile drawer, and Contact section modal with prefilled `mailto:` · [`SiteChrome.tsx`](src/components/SiteChrome.tsx) | Form validation error + valid draft confirmation |
-| 4 | **Loading animations** | Debounced search shimmer skeletons, image skeleton layer, directory filter transition · [`global.css`](src/styles/global.css), [`MediaGallery.tsx`](src/components/MediaGallery.tsx) | Respects `prefers-reduced-motion` & manual toggle |
-| 5 | **Sticky headers** | Frosted `backdrop-filter` sticky nav shrinking smoothly past `28px` scroll · [`BaseLayout.astro`](src/layouts/BaseLayout.astro) | `.is-scrolled` verified during scroll |
-| 6 | **Cookie banner** | Honest `localStorage` preference bar (no third-party ad cookies) + footer re-open trigger · [`SiteChrome.tsx`](src/components/SiteChrome.tsx) | Banner acceptance + reset restoration |
-| 7 | **Hover states** | Elevated `translateY(-4px)` surface cards, gallery zoom scale, rim highlights · [`global.css`](src/styles/global.css), [`ProjectDirectoryGrid.tsx`](src/components/ProjectDirectoryGrid.tsx) | Inspected in headless Chromium |
-| 8 | **Progress bars** | Fixed top scroll-progress bar (`--scroll-progress`), evidence coverage bars, chapter progress · [`global.css`](src/styles/global.css), [`index.astro`](src/pages/index.astro) | Scroll progress ratio + ARIA `role="progressbar"` |
-| 9 | **Password toggle** | Show/Hide secret toggle for `Gem-Vault`, `Electronics CRM`, and `SentinelVault` demo keys · [`DemoAccessPlayground.tsx`](src/components/DemoAccessPlayground.tsx) | `type="password"` <-> `type="text"` verified |
-| 10 | **Mobile menus** | Slide-over responsive navigation drawer below `960px` with keyboard `Esc` close · [`SiteChrome.tsx`](src/components/SiteChrome.tsx) | Verified open/close at `390px` viewport |
-| 11 | **Copy buttons** | Clipboard actions across JSON payload, Commit SHAs, demo passcodes, contact info, & image refs · [`clipboard.ts`](src/utils/clipboard.ts) | Inline state + toast feedback |
-| 12 | **FAQ sections** | Expandable native `<details>` architecture & verification Q&A linked to source lines · [`FaqAccordion.astro`](src/components/FaqAccordion.astro), [`faq.ts`](src/data/faq.ts) | Keyboard & click toggle verified |
-| 13 | **Back to top** | Floating pill CTA revealing beyond `420px` scroll with reduced-motion fallback · [`SiteChrome.tsx`](src/components/SiteChrome.tsx) | Visibility checked after scroll |
-| 14 | **Confirm modals** | Accessible confirmation dialog for preference reset & session re-lock · [`SiteChrome.tsx`](src/components/SiteChrome.tsx), [`DemoAccessPlayground.tsx`](src/components/DemoAccessPlayground.tsx) | Confirm Reset restores dark theme & banner |
-| 15 | **Updated dates** | Build-time `<time>` stamps derived from `github-inventory.json` metadata · [`site.ts`](src/config/site.ts) | Displayed across hero, cards, footer, & case studies |
-| 16 | **Print stylesheet** | Dedicated `@media print` A4 formatting hiding interactive overlays & expanding FAQs · [`print.css`](src/styles/print.css) | Bundled across all 11 static pages |
-| 17 | **Skip to content** | High-contrast keyboard skip link targeting `#main-content` · [`global.css`](src/styles/global.css) | WCAG bypass-blocks check passing |
-| 18 | **UTM tracking** | Consent-gated `?utm_source=ridhaant_portfolio` referral parameter builder · [`site.ts`](src/config/site.ts) | Verified toggleable via cookie banner |
-| 19 | **Error state** | Zero-match search/directory alerts, validation errors, wrong-key rejection, ZMQ bus outage state · [`DemoAccessPlayground.tsx`](src/components/DemoAccessPlayground.tsx) | Every error trigger tested via Playwright |
-| 20 | **Success state** | Live toast notifications, credential unlock verification, draft validation, preference confirmation · [`SiteChrome.tsx`](src/components/SiteChrome.tsx) | Verified across Toast + ARIA live regions |
+---
+
+## Chapter 3: Projects in Motion (All 8 Shipped Systems)
+
+Every system answers **Problem Solved**, **Built & Decided**, and **Result in Action**, linking to live GitHub source (`target="_blank"`), live demos when deployed, and deep case studies under `/portfolio/projects/<slug>/`:
+
+| Project | Motion Format | Verified Evidence & Links |
+| :--- | :--- | :--- |
+| **[AlgoStack](https://github.com/Ridhaant/AlgoStack)** *(Role Match)* | Interactive Multi-Bus Orchestrator Simulator + 5-View Live NSE/MCX/Crypto/AI Gallery | `autohealer.py`, `ipc_bus.py`, `unified_dash_v3.py` (75 modules, 30 routes) |
+| **[Nexus Price Bus](https://github.com/Ridhaant/Nexus-Price-Bus)** *(Role Match)* | `1e-9` Delta Filter & ZMQ / Atomic `os.replace()` Step Simulator + Loopback Chart | `109,241 msg/s` ZMQ loopback · `5/5` pytest passing |
+| **[VectorSweep](https://github.com/Ridhaant/VectorSweep)** *(Role Match)* | Decimal-28 Parameter Grid Broadcast Simulator + Scaling Chart | `31.34M evals/s` Numba JIT · `11/11` pytest passing |
+| **[SentiTrade](https://github.com/Ridhaant/SentiTrade)** *(Role Match)* | Headline RSS → SHA-256 10K FIFO Dedup → VADER + NSE Lexicon → ZMQ PUSH Runner | `17/17` pytest specs passing in `0.18s` |
+| **[SentinelVault](https://github.com/Ridhaant/SentinelVault)** *(Role Match)* | 1-Byte SHA-256 Audit Chain Tamper Simulator + 4 Dashboard Captures | `19/19` Core Auth & Crypto tests passing |
+| **[KhetSetu](https://github.com/Ridhaant/khetsetu)** | Recorded Playwright Walkthrough Video (`.webm`/`.mp4` + `.vtt` captions) + [Live Site](https://ridhaant.github.io/khetsetu/) | `63/63` multi-workspace tests passing |
+| **[Gem-Vault](https://github.com/Ridhaant/Gem-Vault)** | Recorded Walkthrough Video + PIN `2014` Cost-Mask Toggle + [Live Site](https://ridhaant.github.io/Gem-Vault/) | `6/6` SQLite WAL & SPA verification tests passing |
+| **[Electronics CRM](https://github.com/Ridhaant/Electronics-Crm-)** | Recorded Owner Session Walkthrough Video + `.vtt` Captions + [Live Site](https://ridhaant.github.io/Electronics-Crm-/) | `6/6` backend settlement & 18% GST pytest checks passing |
 
 ---
 
 ## Verified QA & Performance Telemetry
 
-Measured automatically by running [`scripts/verify-site.mjs`](scripts/verify-site.mjs) against the static production preview served under `/portfolio/`:
+Checked automatically by running [`scripts/verify-site.mjs`](scripts/verify-site.mjs):
 
-| Verification Check | Observed Result | Notes |
-| :--- | :--- | :--- |
-| **TypeScript & Astro Diagnostics** | `0 errors · 0 warnings · 0 hints` | `astro check && tsc --noEmit` across 21 source files |
-| **Static Build & Sitemap** | `11 routes HTTP 200` | `/`, `/projects/`, 8 case-study pages, custom `/404.html`, `sitemap-index.xml` |
-| **Responsive Layout Audit** | `0 horizontal overflows` | Checked at `390x844`, `768x1024`, and `1440x900` |
-| **Axe Accessibility (Dark Mode)** | `0 violations (0 serious/critical)` | WCAG 2.0 Level A + AA on `/`, `/projects/`, `/projects/algostack/` |
-| **Axe Accessibility (Light Mode)** | `0 violations (0 serious/critical)` | WCAG 2.0 Level A + AA after toggling `#theme-toggle-btn` |
-| **No-JavaScript SSR Fallback** | `4 chapters · 8 project cards · 6 FAQs` | Verified with `javaScriptEnabled: false` |
-| **Throttled Mobile Web Vitals** | `LCP 1,868 ms · CLS 0` | `1.6 Mbps` down, `750 Kbps` up, `150 ms` RTT, `4x` CPU slowdown (`390x844`) |
-
----
-
-## Audited Systems Catalogued
-
-| System | Domain Focus | Source & Visuals |
-| :--- | :--- | :--- |
-| **[AlgoStack](https://github.com/Ridhaant/AlgoStack)** | Multi-market NSE/MCX/Binance supervision & 30-route Dash terminal | Live NSE Session, MCX Commodity, Binance Crypto, AI Assistant, Standby views |
-| **[Nexus Price Bus](https://github.com/Ridhaant/Nexus-Price-Bus)** | ZeroMQ PUB/SUB topic routing (`109K msg/s` loopback) + atomic `os.replace()` fallback | Loopback telemetry capture + data-path schematic SVG |
-| **[VectorSweep](https://github.com/Ridhaant/VectorSweep)** | Decimal-28 parameter grid (`31.34M evals/s` Numba JIT / CuPy CUDA / NumPy) | Numba scaling capture + array-broadcasting schematic SVG |
-| **[SentiTrade](https://github.com/Ridhaant/SentiTrade)** | Financial RSS deduplication + VADER NSE lexicon sentiment -> ZeroMQ PUSH | `/intel/` terminal capture + document pipeline SVG |
-| **[SentinelVault](https://github.com/Ridhaant/SentinelVault)** | Argon2id, RFC 6238 TOTP MFA, AES-256-GCM AEAD, Shamir SSS, SHA-256 audit log | Overview, AES-256-GCM, Shamir, & Audit Chain captures + RBAC matrix SVG |
-| **[KhetSetu](https://github.com/Ridhaant/khetsetu)** | Bilingual B2B produce marketplace (`89` crops), `FOR UPDATE` Postgres locking, HMAC webhooks | Directory, Hero, Hindi Devanagari, Receipt, & Coordinator Ops captures |
-| **[Gem-Vault](https://github.com/Ridhaant/Gem-Vault)** | Air-gapped gemstone packet ledger with QR codes & staff PIN (`2014`) cost masking | 3D Unlock, Inventory, Masked/Revealed Cost, Sales, & Profit Waterfall captures |
-| **[Electronics CRM](https://github.com/Ridhaant/Electronics-Crm-)** | Multi-tranche dealer invoicing, SKU stock control, and 18% GST ITC reconciliation | Overview, Dealer Sales, SKU Stock, & Monthly GST/P&L captures |
+| Verification Check | Observed Result |
+| :--- | :--- |
+| **TypeScript & Astro Check** | `0 errors · 0 warnings · 0 hints` (`28` files) |
+| **Static Build & Sitemap** | `11` HTML routes `HTTP 200`, custom `/404.html`, valid `ridhaant-avatar.glb` & walkthrough `.mp4`/`.webm` |
+| **Responsive Layout** | `0` horizontal overflow at `390x844`, `768x1024`, and `1440x900` |
+| **3D Narrative & Video Tests** | `ch1Canvas: true`, `ch2ForwardReverseOk: 0% -> 100% -> 0%`, `8` projects, `ch3VideoPlaybackOk: true`, `ch4ClosingCanvas: true`, `touchTapOk: true` |
+| **Axe WCAG 2.0 AA (Dark & Light)** | `0 violations (0 serious/critical)` across `/`, `/projects/`, `/projects/algostack/` |
+| **No-JavaScript SSR Fallback** | `Ridhaant Thackur`, `3` Chapter 2 beats, `6` FAQs visible |
+| **Throttled 4G Mobile Web Vitals** | `LCP 2,820 ms · CLS 0` (`1.6 Mbps`, `150 ms` RTT, `4x` CPU slowdown) |
 
 ---
 
-## Program Structure
-
-```text
-portfolio/
-├── .github/workflows/deploy.yml          # CI build + verification + GitHub Pages deploy
-├── astro.config.mjs                      # Single base/site config ('/portfolio') + sitemap
-├── docs/
-│   ├── assets/                           # Animated 3D isometric SVGs rendered above
-│   └── screenshots/                      # Compressed WebP previews for documentation
-├── public/
-│   ├── favicon.svg
-│   ├── og-image.png                      # 1200x630 Open Graph banner
-│   └── images/*.webp                     # 27 compressed multi-project WebP visuals
-├── scripts/
-│   ├── refresh-repos.mjs                 # Paginates /users/Ridhaant/repos into inventory JSON
-│   └── verify-site.mjs                   # Full Playwright, Axe Dark/Light, & Web Vitals suite
-└── src/
-    ├── components/                       # SiteChrome, MediaGallery, DemoAccessPlayground,
-    │                                     # ProjectDirectoryGrid, HeroTopology, AlgoStackScrollStory,
-    │                                     # AlgoStackSimulation, FaqAccordion, ProjectDiagram
-    ├── config/site.ts                    # Constants, updated date, buildUtmUrl()
-    ├── content.config.ts                 # Zod schema enforcing gallery & citation fields
-    ├── content/projects/*.json           # 8 audited repository entries
-    ├── data/                             # github-inventory.json & faq.ts
-    ├── layouts/BaseLayout.astro          # Self-hosted fonts, sticky header, FOUC guards
-    ├── pages/                            # index.astro, projects/index.astro, [slug].astro, 404.astro
-    ├── styles/                           # tokens.css (Dark/Light), global.css, print.css
-    └── utils/clipboard.ts                # Reusable copy helper + toast event emitter
-```
-
----
-
-## Local Setup, Verification & Updates
+## Local Run, Asset Generation & Verification
 
 ```bash
-# 1. Install dependencies & run local dev server
+# 1. Install dependencies & start dev server
 npm ci
 npm run dev
 
-# 2. Run static typechecks, Astro diagnostics, production build & full Playwright/Axe QA
+# 2. Regenerate rigged likeness GLB asset & demo video captures (optional)
+node scripts/generate-avatar-glb.mjs
+node scripts/capture-demo-videos.mjs
+
+# 3. Verify types, build production static bundle & run full Playwright/Axe suite
 npm run check
 npm run build
 npm test
-
-# 3. Refresh GitHub repository inventory snapshot from /users/Ridhaant/repos
-npm run refresh:repos
 ```
 
-Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically and publish the verified build to `https://ridhaant.github.io/portfolio/`. Third-party library and typeface attributions remain documented in [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md).
+> **Configuration Note for Résumé PDF:** Set `RESUME_URL` in [`src/config/site.ts`](src/config/site.ts) (e.g. `'/resume.pdf'` after copying your chosen public PDF into `public/resume.pdf`). Until set, the first viewport and Chapter 4 contact hub provide a clean **Print / Save Dossier PDF** button styled by [`src/styles/print.css`](src/styles/print.css).

@@ -554,20 +554,20 @@ export default function SiteChrome({ basePath, projects }: SiteChromeProps) {
               </button>
             </div>
             <nav className="mobile-nav-list" aria-label="Mobile menu links">
-              <a href={`${cleanBase}/#featured`} onClick={() => setMobileOpen(false)}>
-                01. AlgoStack Trace
+              <a href={`${cleanBase}/#meet-me`} onClick={() => setMobileOpen(false)}>
+                01. Meet Me (Workshop)
+              </a>
+              <a href={`${cleanBase}/#how-i-think`} onClick={() => setMobileOpen(false)}>
+                02. See How I Think (3D)
+              </a>
+              <a href={`${cleanBase}/#projects`} onClick={() => setMobileOpen(false)}>
+                03. Watch Projects Work
+              </a>
+              <a href={`${cleanBase}/#contact`} onClick={() => setMobileOpen(false)}>
+                04. Get in Touch
               </a>
               <a href={`${cleanBase}/projects/`} onClick={() => setMobileOpen(false)}>
-                02. All Projects Directory
-              </a>
-              <a href={`${cleanBase}/#engineering`} onClick={() => setMobileOpen(false)}>
-                03. Source Evidence Matrix
-              </a>
-              <a href={`${cleanBase}/#security-lab`} onClick={() => setMobileOpen(false)}>
-                04. Access Boundary Lab
-              </a>
-              <a href={`${cleanBase}/#faq`} onClick={() => setMobileOpen(false)}>
-                05. Engineering FAQ
+                All Case Studies Directory
               </a>
             </nav>
             <div className="mobile-drawer-tools">

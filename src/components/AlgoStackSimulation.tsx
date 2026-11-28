@@ -45,7 +45,7 @@ const FIXTURES: TickFixture[] = [
   },
 ];
 
-export default function AlgoStackSimulation() {
+export default function AlgoStackSimulation({ embedded = false }: { embedded?: boolean } = {}) {
   const [tickIdx, setTickIdx] = useState(0);
   const [seq, setSeq] = useState(1);
   const [busOutage, setBusOutage] = useState(false);
@@ -93,10 +93,8 @@ export default function AlgoStackSimulation() {
     setLiveStatus('Simulation reset to initial ZeroMQ PUB/SUB state.');
   };
 
-  return (
-    <section id="simulation" className="sim-section" aria-labelledby="sim-heading">
-      <div className="container">
-        <div className={`sim-shell ${busOutage ? 'sim-shell-fallback' : ''}`}>
+  const inner = (
+    <div className={`sim-shell ${busOutage ? 'sim-shell-fallback' : ''}`}>
           <div className="sim-header">
             <div>
               <div className="sim-badge-row">
@@ -209,13 +207,17 @@ export default function AlgoStackSimulation() {
                   Copy JSON
                 </button>
               </div>
-              <pre className="sim-json">
+              <pre className="sim-json" tabIndex={0} aria-label="Simulated JSON event payload">
                 <code>{JSON.stringify(payload, null, 2)}</code>
               </pre>
             </div>
           </div>
         </div>
-      </div>
+  );
+
+  return (
+    <section id="simulation" className="sim-section" aria-labelledby="sim-heading">
+      {embedded ? inner : <div className="container">{inner}</div>}
 
       <style>{`
         .sim-section {
