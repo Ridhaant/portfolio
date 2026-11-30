@@ -2,92 +2,76 @@
 
 <img src="docs/assets/portfolio-3d-hero.svg" alt="Ridhaant Thackur System Trace 3D Architecture Hero" width="100%" />
 
-# Ridhaant Thackur — Interactive 3D Engineering Portfolio
+# Ridhaant Ajoy Thackur — Interactive 3D Engineering Portfolio
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-ridhaant.github.io%2Fportfolio-4FD1A5?style=for-the-badge&logo=githubpages&logoColor=0C1016&labelColor=141A22)](https://ridhaant.github.io/portfolio/)
-[![Three.js + Skinned GLB](https://img.shields.io/badge/Three.js-Skinned%20GLB%20v2-38BDF8?style=for-the-badge&labelColor=141A22)](#continuous-3d-narrative--skinned-rig)
-[![Astro + React](https://img.shields.io/badge/Astro%207-React%2019%20Islands-BC52EE?style=for-the-badge&labelColor=141A22)](https://astro.build/)
+[![Three.js + GLSL + Raycaster](https://img.shields.io/badge/Three.js-GLSL%20%2B%20Raycaster-38BDF8?style=for-the-badge&labelColor=141A22)](#continuous-3d-spatial-stage--cursor-identification)
+[![Astro + React](https://img.shields.io/badge/Astro%207-React%2019%20Islands-059669?style=for-the-badge&labelColor=141A22)](https://astro.build/)
 [![WCAG AA](https://img.shields.io/badge/Axe%20WCAG%20AA-0%20Violations%20(Dark%20%26%20Light)-22C55E?style=for-the-badge&labelColor=141A22)](#-verified-qa--playwright-audit)
 
-A continuous, single-character interactive 3D engineering portfolio: **Terminal Intro -> Meet Me -> How I Think -> Live Software in Action -> Get in Touch**. Built around verified code excerpts, step-through systems architecture, and live working full-stack application panels.
+A scroll-choreographed 3D systems engineering portfolio showcasing **10 audited projects**, **9 real-time execution walkthrough videos**, **live interactive application islands**, **custom GLSL terrain + `THREE.Raycaster` CAD cursor identification**, and candid **What It Does / What It Does Not Do** engineering disclosures.
 
-**[Launch Live 3D Portfolio](https://ridhaant.github.io/portfolio/) · [Projects Directory](https://ridhaant.github.io/portfolio/projects/) · [AlgoStack Case Study](https://ridhaant.github.io/portfolio/projects/algostack/)**
+**[Launch Live Portfolio](https://ridhaant.github.io/portfolio/) · [Projects Directory](https://ridhaant.github.io/portfolio/projects/) · [AlgoStack Case Study](https://ridhaant.github.io/portfolio/projects/algostack/)**
 
 </div>
 
 ---
 
-## Continuous 3D Narrative & Embedded Live Software
+## Live 3D Choreography & Embedded Systems Preview
 
 <table>
   <tr>
     <td width="50%">
-      <strong>Chapter 1 — Terminal Pull-Back &amp; Dark Workshop</strong><br />
-      <img src="docs/screenshots/story-ch1-dark.png" alt="Chapter 1 3D Workshop pulling back from the desk terminal with skinned avatar" width="100%" />
+      <strong>Chapter 1 — GLSL Terrain, Telemetry Rack &amp; Dark Theme</strong><br />
+      <img src="docs/screenshots/story-ch1-dark.png" alt="Chapter 1 3D telemetry workstation and ZMQ optical splines on dark GLSL terrain" width="100%" />
     </td>
     <td width="50%">
-      <strong>Chapter 1 — Crisp Light Editorial Polarity</strong><br />
-      <img src="docs/screenshots/story-ch1-light.png" alt="Chapter 1 Workshop in Light editorial mode with transparent contact shadow floor" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <strong>Chapter 2 — 3/4 Over-the-Shoulder Code &amp; Step Diagrams</strong><br />
-      <img src="docs/screenshots/story-ch2-overshoulder.png" alt="Chapter 2 3/4 over-the-shoulder angle with step-through AlgoStack architecture" width="100%" />
-    </td>
-    <td width="50%">
-      <strong>Chapter 3 — Standing Presenter &amp; Interactive Software</strong><br />
-      <img src="docs/screenshots/story-ch3-presenting.png" alt="Chapter 3 persistent skinned character standing and pointing toward live software panels" width="100%" />
+      <strong>Chapter 1 — Architectural Light Theme Polarity</strong><br />
+      <img src="docs/screenshots/story-ch1-light.png" alt="Chapter 1 3D engineering stage in light architectural drafting theme" width="100%" />
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <strong>Live Embedded KhetSetu (89-Crop Bilingual RFQ Store)</strong><br />
-      <img src="docs/screenshots/app-khetsetu-live.png" alt="Embedded live KhetSetu market UI in Hindi generating validated KS receipt" width="100%" />
+      <strong>Chapter 2 — VectorSweep Parametric Manifold &amp; CAD Target Lock</strong><br />
+      <img src="docs/screenshots/story-ch2-overshoulder.png" alt="Chapter 2 VectorSweep 3D parametric manifold with live Raycaster CAD target lock" width="100%" />
     </td>
     <td width="50%">
-      <strong>Live Embedded Gem-Vault (Interactive Gemstone3D + PIN)</strong><br />
-      <img src="docs/screenshots/app-gemvault-live.png" alt="Embedded dark jewelry studio Gem-Vault panel with rotatable 3D Ruby and packet valuation" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <strong>Live Embedded Electronics CRM (Invoice Settlement Engine)</strong><br />
-      <img src="docs/screenshots/app-crm-live.png" alt="Embedded light ledger Electronics CRM showing overdue to paid payment recalculation" width="100%" />
-    </td>
-    <td width="50%">
-      <strong>Chapter 4 — Closing Contact Framing</strong><br />
-      <img src="docs/screenshots/story-ch4-contact.png" alt="Chapter 4 persistent character in calm resting framing beside Contact actions" width="100%" />
+      <strong>Chapter 3 — Cipher Gyro, Gem Core &amp; Real-Time App Demos</strong><br />
+      <img src="docs/screenshots/story-ch3-presenting.png" alt="Chapter 3 showcase with 10 audited systems and 9 live video players" width="100%" />
     </td>
   </tr>
 </table>
 
-<p align="center">
-  <img src="docs/screenshots/story-mobile-cinema.png" alt="390px mobile responsive sticky 3D cinema framing" width="240" />
-</p>
+---
+
+## Continuous 3D Spatial Stage & Cursor Identification
+
+- **Procedural Three.js + GLSL Engine ([`src/components/PersistentStoryStage.tsx`](src/components/PersistentStoryStage.tsx)):** Renders a custom **GLSL topographic contour shader grid** reacting live to normalized pointer coordinates (`uPointer`), scroll progress (`uScroll`), and Dark/Light theme (`uThemeMix`).
+- **Four Scroll-Choreographed 3D Assemblies:**
+  1. **AlgoStack Telemetry Workstation:** Machined obsidian chassis, `InstancedMesh` heatsink fin array, and live `CanvasTexture` metrics console.
+  2. **Nexus ZeroMQ Optical Bus:** Dual `CatmullRomCurve3` `TubeGeometry` data paths carrying `InstancedMesh` flowing tick packets.
+  3. **VectorSweep Parametric Manifold:** Dynamic `BufferGeometry` 3D wave surface with procedural per-vertex heatmap shading and wireframe lattice.
+  4. **SentinelVault Cipher Gyro &amp; Gem-Vault Faceted Core:** Counter-rotating cryptographic gimbal rings housing a faceted `OctahedronGeometry` jewel core.
+- **True `THREE.Raycaster` CAD Target Lock + Non-Blocking Pass-Through:** Passive window pointer tracking casts 3D rays against tagged meshes, projects the 3D hit point to viewport coordinates for a hardware-accelerated SVG CAD reticle overlay (`XYZ`, file, verified metric), displays active `[data-cursor-id]` DOM section telemetry + NDC coords in the top-right HUD, and provides an opt-in **Inspect 3D Free** orbit toggle (`Esc` exits) without ever blocking page text selection or clicks.
 
 ---
 
-## Continuous 3D Narrative & Skinned Rig
+## Audited Software Portfolio & Honest Scope Disclosures
 
-- **Terminal-First Continuous Shot ([`src/components/PersistentStoryStage.tsx`](src/components/PersistentStoryStage.tsx)):** Opens zoomed onto the 3D desk monitor running a live `CanvasTexture` shell (`npm run build` + `autohealer` + `ipc_bus :28081` telemetry), then pulls smoothly back in one continuous camera move over ~3.15s to reveal Ridhaant typing at his desk (with an immediate **Skip Intro** button and settled view under `prefers-reduced-motion`). Hero `View Projects`, `Contact Me`, and repository links remain interactive from frame 1.
-- **Skinned Likeness GLB & 6 Embedded Animation Clips ([`public/models/ridhaant-avatar.glb`](public/models/ridhaant-avatar.glb)):** Generated cleanly via [`scripts/generate-avatar-glb.mjs`](scripts/generate-avatar-glb.mjs) (`524.6 KB`, `4` `SkinnedMesh` groups across oxford shirt, skin limbs, charcoal trousers, shoes; `19` `THREE.Bone` nodes; sculpted portrait geometry matching warm complexion, right-to-left side-swept dark hair, ear studs, and white pocket shirt without glasses) driving `typing`, `looking_up`, `standing`, `walking`, `pointing`, and `resting` `AnimationClip`s inside `THREE.AnimationMixer`.
-- **Whole-Page Eye-First Cursor Tracking ([`src/utils/avatarRig.ts`](src/utils/avatarRig.ts)):** Passive `window` pointer listener guides `LeftEye`/`RightEye` first, followed by damped `Neck`/`Head` and `Chest` additively over the active mixer clip—even over text, embedded app canvases, and the footer—while `#persistent-story-stage` keeps `pointer-events: none` so clicks, scrolling, text selection, and keyboard Tab navigation are never blocked.
+Every system entry documents both verified capabilities **and** real observed limits, test failures, or missing dependencies:
 
----
-
-## Embedded Working Applications & Systems Architecture
-
-| Project | Interactive Module Inside Portfolio | Reused / Verified Source Modules |
+| System | Real-Time Demo Media | Observed Verification & Honest Scope |
 | :--- | :--- | :--- |
-| **[AlgoStack](https://github.com/Ridhaant/AlgoStack)** *(Flagship)* | Multi-Bus Orchestrator Simulator + 5-View Capture Gallery | `autohealer.py`, `ipc_bus.py`, `unified_dash_v3.py` |
-| **[KhetSetu](https://github.com/Ridhaant/khetsetu)** | Bright Market Panel (`KhetSetuLivePanel.tsx`): EN/HI toggle, 89-crop search/group filters, quote form issuing `KS-...` receipts & reset | [`khetsetuCatalog.mjs`](src/lib/reused/khetsetuCatalog.mjs), [`khetsetuDomain.mjs`](src/lib/reused/khetsetuDomain.mjs), [`khetsetuPilotStore.mjs`](src/lib/reused/khetsetuPilotStore.mjs) (isolated under `portfolio.demo.khetsetu.*`) |
-| **[Gem-Vault](https://github.com/Ridhaant/Gem-Vault)** | Dark Jewelry Studio (`GemVaultLivePanel.tsx`): real draggable `Gemstone3D` canvas (`emerald`/`diamond`/`ruby`/`sapphire`), packet weight & piece recalculation, PIN `2014` mask toggle | [`Gemstone3D.tsx`](src/lib/reused/Gemstone3D.tsx), [`gemVaultCalc.ts`](src/lib/reused/gemVaultCalc.ts) |
-| **[Electronics CRM](https://github.com/Ridhaant/Electronics-Crm-)** | Light Invoice Ledger (`ElectronicsCrmLivePanel.tsx`): distinct `paid`/`partial`/`overdue` states with live partial/clearing payment recalculation (`Before` -> `After`) & reset | [`electronicsCrmLedger.ts`](src/lib/reused/electronicsCrmLedger.ts) (`serialize_order` translation from `backend/server.py`) |
-| **[Nexus Price Bus](https://github.com/Ridhaant/Nexus-Price-Bus)** | `1e-9` Delta Filter & ZMQ / Atomic `os.replace()` Step Runner + Step-Through Diagram | `nexus_price_bus.py` (`5/5` pytest loopback suite) |
-| **[VectorSweep](https://github.com/Ridhaant/VectorSweep)** | Decimal-28 Parameter Sweep Grid Simulator + Step-Through Architecture Trace | `vectorsweep.py`, `sweep_core.py` (`11/11` pytest passing) |
-| **[SentiTrade](https://github.com/Ridhaant/SentiTrade)** | Financial RSS -> SHA-256 FIFO -> VADER + NSE Lexicon -> ZMQ PUSH Runner | `sentiment_analyzer.py`, `sentitrade.py` (`17/17` specs) |
-| **[SentinelVault](https://github.com/Ridhaant/SentinelVault)** | 1-Byte SHA-256 Audit Chain Tamper Detector + Security Credential Lab | `enterprise_auth.py`, `sentinel_vault.py` (`19/19` core classes) |
+| **[AlgoStack](https://github.com/Ridhaant/AlgoStack)** | `algostack-walkthrough.mp4/.webm` (`12.3s`) + 5 `1440×900` views | `62,987` Python LOC (`root + AlgoStack/`); `unified_dash_v3.py` HTTP `200` locally. Paper/simulated ledgers with flat modelled ₹20 brokerage (no live exchange API routing); companion `AlgoStack-Public` contains `0`-byte stubs. |
+| **[Nexus-Price-Bus](https://github.com/Ridhaant/Nexus-Price-Bus)** | `nexus-price-bus-walkthrough.mp4/.webm` (`4.4s`) | `5/5` pytest (`1.25s`); `1,994/2,000` ZMQ loopback ticks (`1,976 msg/s`); `0.86 ms/op` atomic `os.replace()`. No UI or historical tick DB. |
+| **[VectorSweep](https://github.com/Ridhaant/VectorSweep)** | `vectorsweep-walkthrough.mp4/.webm` (`3.6s`) | `11/11` pytest (`2.91s`); `47.48M evals/s` peak (`10K×390`) and `285.64 ms` min (`32K×390`) on NumPy fallback. `win_rate=0.0` stubbed in `SweepResult`; GPU requires CUDA Toolkit + `cupy`. |
+| **[SentiTrade](https://github.com/Ridhaant/SentiTrade)** | `sentitrade-walkthrough.mp4/.webm` (`5.2s`) | WSGI `/intel/` live RSS (`Nifty 25,946.2`, `+0.35 BULLISH`). Unmodified pytest runs `16/17` (`TestAnalyseText::test_bullish_keywords` returns `'NEUTRAL'` instead of `'BULLISH'`). |
+| **[SentinelVault](https://github.com/Ridhaant/SentinelVault)** | `sentinelvault-walkthrough.mp4/.webm` (`43.7s`) + 5 views | Live Dash UI across `/overview`, `/crypto`, `/wallet`, `/shamir`, `/audit` (`✓ INTACT`). Unmodified pytest catches `ShamirSecretSharing` `PRIME=257` `bytearray` overflow & `ThreatDetectionEngine.check_rate_limit()` non-reentrant `self._lock` deadlock (`sentinel_vault.py:1075`). |
+| **[KhetSetu](https://github.com/Ridhaant/khetsetu)** | `khetsetu-walkthrough.mp4/.webm` (`16.8s`) + 5 views + live island | `54/54` tests passing (`12` Web + `22` API + `20` Worker Pilot), `89` local WebP crops, EN/HI toggle. `/api/v1/auth/otp` fails closed (`503 SMS_NOT_CONFIGURED`); static demo uses LocalStorage. |
+| **[Gem-Vault](https://github.com/Ridhaant/Gem-Vault)** | `gem-vault-walkthrough.mp4/.webm` (`6.4s`) + live 3D island | `12/12` FastAPI SQLite WAL pytest passing (`4.35s`), `Gemstone3D` canvas shader, PIN `2014` unlock. Clean DB starts at `0` boxes; `+ Create Box` in static IndexedDB fallback throws a `null.forEach` React runtime error. |
+| **[Electronics CRM](https://github.com/Ridhaant/Electronics-Crm-)** | `electronics-crm-walkthrough.mp4/.webm` (`7.6s`) + live ledger | `6/6` pure unit logic tests pass (`test_server_logic.py`); static SPA (`41` invoices, `₹25.6L`, `60` units) via `handleMockApi`. `test_soneja_api.py` (`4 failed, 18 errors`) requires MongoDB + live backend host. |
+| **[Om's Dehlii Darbar POS](https://github.com/omsdehliidarbarmithaiwala/Billing)** | `billing-pos-walkthrough.mp4/.webm` (`6.8s`) + active UI | Production client counter POS (`billing.js`, `1,002` lines); verified `21 Modak Box ₹500 + 500g Malai Modak ₹400 + Box ₹50 = ₹950.00`, 80mm slip & WhatsApp formatter. Client-side browser state only (no backend DB/payment gateway). |
+| **[Job-Automator](https://github.com/Ridhaant/Job-Automator)** | Architecture schematic (`blueprintOnly: true`) | Explicitly disclosed as documentation-only (`README.md`, `.gitignore`, 2 SVGs in `docs/assets/`, `0` committed runnable source files). |
 
 ---
 
@@ -95,11 +79,10 @@ A continuous, single-character interactive 3D engineering portfolio: **Terminal 
 
 Checked automatically against the built static distribution (`dist/`) via [`scripts/verify-site.mjs`](scripts/verify-site.mjs):
 
-- **Type Checking & Build (`npm run check && npm run build`):** `0` errors across `42` checked files; `11` static routes built with sitemap (`sitemap-index.xml`).
-- **Assets & Skinned GLB:** Valid `public/models/ridhaant-avatar.glb` (`524.6 KB`, `4` `SkinnedMesh`, `19` `Bone`s, `6` `AnimationClip`s).
-- **Responsive Overflow & Architecture Legibility:** `0` horizontal overflow across `390x844`, `768x1024`, and `1440x900`; `StepThroughArchitecture` switches cleanly from horizontal 3-column flow on desktop to vertical stack on `390px` mobile without overlapping connectors.
-- **Bidirectional Scroll & Non-Blocking Stage:** Forward & reverse scroll verified (`over_shoulder` -> `presenting` -> `contact` -> reverse `workshop`); `pointer-events: none` verified on canvas; mobile sticky 3D cinema framing remains visible across scroll.
-- **Live Apps, Reduced Motion & Fallbacks:** Verified interactive state + reset on KhetSetu (`KS-...` receipt), Gem-Vault (`Gemstone3D` drag + weight recalculation), and Electronics CRM (`overdue` -> `paid`); reduced motion toggle, WebGL-disabled static fallback, No-JS SSR (`8` cards, `6` FAQs), and **Axe WCAG 2.0 AA `0 serious/critical violations`** in Dark and Light modes across `/`, `/projects/`, `/projects/algostack/`.
+- **Type Checking & Build (`npm run check && npm run build`):** `0` errors across `38` checked files; `13` static routes built with sitemap (`sitemap-index.xml`).
+- **Media & Streams:** Verified all `10` project routes and all `9` project walkthrough videos (`.mp4`, `.webm`, `.vtt`) plus `1440×900` high-DPI WebP screenshots.
+- **Responsive Layout & Choreography:** `0` horizontal overflow across `390×844`, `768×1024`, and `1440×900`; forward/reverse scroll beats (`over_shoulder -> presenting -> contact -> workshop`), cursor telemetry updates, and non-blocking pointer pass-through verified.
+- **Accessibility & Fallbacks:** **Axe WCAG 2.0 AA `0 serious/critical violations`** in Dark and Light modes across `/`, `/projects/`, `/projects/algostack/`; verified Reduced Motion fallback, WebGL-disabled static fallback, and No-JS SSR (`10` cards, `6` FAQs).
 
 ---
 
