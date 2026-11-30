@@ -54,41 +54,59 @@
   ],
   "benchmarks": [
     {
-      "label": "ZeroMQ loopback fan-out",
-      "value": "2,000 / 2,000 ticks in 18.31 ms (109,241 msg/s)",
-      "backend": "PyZMQ PUB/SUB over 127.0.0.1 loopback",
-      "hardware": "Windows host, Python 3.13",
-      "workload": "Source-reported loopback benchmark recorded in repo README",
-      "sourceNote": "Loopback IPC measurement; excludes upstream exchange network latency."
+      "label": "ZeroMQ loopback burst & unit suite",
+      "value": "1,994 / 2,000 ticks delivered (1,976 msg/s) · 5/5 pytest (1.25s)",
+      "backend": "PyZMQ PUB/SUB (SNDHWM=2, LINGER=0) over 127.0.0.1",
+      "hardware": "Windows host, Python 3.13.3",
+      "workload": "2,000-tick burst loopback (6 dropped under RCVTIMEO) + test_nexus_price_bus.py",
+      "sourceNote": "Measured directly in local loopback run (2026-11-30)."
     },
     {
       "label": "Atomic JSON snapshot flush",
-      "value": "200 snapshots in 375.21 ms (1.88 ms/op)",
+      "value": "200 snapshots in 171.56 ms (0.86 ms/op)",
       "backend": "_AtomicJsonWriter (threading.Lock + os.replace)",
-      "hardware": "Windows local NTFS storage, Python 3.13",
-      "workload": "Source-reported benchmark + 50-thread stress test in test_nexus_price_bus.py (5/5 passing)",
-      "sourceNote": "Standalone pytest run passed 5/5 in 1.99s after fixing module import fallback."
+      "hardware": "Windows local NTFS storage, Python 3.13.3",
+      "workload": "200 sequential temp-file swaps verifying zero torn reads",
+      "sourceNote": "Measured directly (2026-11-30)."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Multiplexes NSE equity, crypto WebSocket, and custom callable feeds onto ZeroMQ PUB/SUB topic frames (`equity`, `crypto`, `all`).",
+    "Drops flat prices within 1e-9 tolerance, passes 5/5 pytest specs (1.25s), and flushes crash-safe snapshots at 0.86 ms/op via os.replace()."
+  ],
+  "whatItDoesNotDo": [
+    "Does NOT provide a web UI or historical time-series database — stores latest state snapshot only.",
+    "Live exchange ticks require internet access to Yahoo Finance or Binance WebSockets; slow subscribers intentionally drop queued frames under SNDHWM=2."
+  ],
+  "verificationSummary": "Pytest passed 5/5 in 1.25s; live local ZMQ loopback delivered 1,994/2,000 ticks at 1,976 msg/s and flushed 200 atomic snapshots at 0.86 ms/op (2026-11-30).",
+  "video": {
+    "mp4": "/videos/nexus-price-bus-walkthrough.mp4",
+    "webm": "/videos/nexus-price-bus-walkthrough.webm",
+    "vtt": "/videos/nexus-price-bus-walkthrough.vtt",
+    "poster": "/images/nexus-benchmark.webp",
+    "durationLabel": "4.4s",
+    "caption": "Real-time execution capture of ZeroMQ PUB/SUB loopback delivery, 1e-9 delta filter, and atomic os.replace() snapshot writes."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "diagram",
     "diagramType": "nexus-data-path",
     "src": "/images/nexus-benchmark.webp",
-    "width": 960,
-    "height": 429,
-    "alt": "Nexus Price Bus measured local transport verification card showing 2,000/2,000 ZeroMQ PUB/SUB tick delivery at 109,241 msg/s, 1.88 ms atomic JSON flush, and 5/5 pytest status",
-    "caption": "Dual-transport market data verification card + architectural ZMQ PUB/SUB and os.replace() snapshot path drawn from nexus_price_bus.py.",
+    "width": 1440,
+    "height": 900,
+    "alt": "Nexus Price Bus measured local transport verification card showing 1,994/2,000 ZeroMQ PUB/SUB tick delivery at 1,976 msg/s, 0.86 ms atomic JSON flush, and 5/5 pytest status",
+    "caption": "Dual-transport market data verification card + architectural ZMQ PUB/SUB and os.replace() snapshot path.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/nexus-benchmark.webp",
-      "width": 960,
-      "height": 429,
+      "width": 1440,
+      "height": 900,
       "label": "ZMQ Loopback Benchmark",
-      "alt": "Nexus Price Bus measured ZeroMQ PUB/SUB loopback benchmark showing 109,241 msg/s delivery and 1.88 ms/op atomic JSON write timings",
-      "caption": "Measured local ZeroMQ PUB/SUB loopback verification (2,000/2,000 messages in 18.31 ms) alongside _AtomicJsonWriter os.replace() timings."
+      "alt": "Nexus Price Bus measured ZeroMQ PUB/SUB loopback benchmark showing 1,976 msg/s delivery and 0.86 ms/op atomic JSON write timings",
+      "caption": "Measured local ZeroMQ PUB/SUB loopback verification (1,994/2,000 ticks at 1,976 msg/s) alongside 0.86 ms/op os.replace() timings."
     }
   ],
   "assetCredit": "Original SVG technical drawing derived directly from nexus_price_bus.py + verified local loopback telemetry capture."

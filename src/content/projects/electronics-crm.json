@@ -60,56 +60,74 @@
   ],
   "benchmarks": [
     {
-      "label": "Backend settlement & aging test suite",
-      "value": "6 / 6 pytest tests passing in 5.94s",
-      "backend": "pytest (test_server_logic.py)",
-      "hardware": "Windows local host & live GitHub Pages",
-      "workload": "GST ITC extraction, multi-tranche payment status, inventory balance; live SPA sign-in + tabs verified",
-      "sourceNote": "frontend/tests_crm_logic.mjs fails under bare Node on extensionless ./firebaseSync import without TS loader."
+      "label": "Backend pure-logic suite vs offline API suite",
+      "value": "6 / 6 unit logic tests pass (test_soneja_api.py requires MongoDB + live backend URL)",
+      "backend": "pytest (test_server_logic.py pass; test_soneja_api.py 4 failed, 18 errors offline)",
+      "hardware": "Windows local host & static docs/ SPA",
+      "workload": "GST ITC extraction, tranche status, stock deltas; Chromium verified 41 invoices (₹25.6L sales, 60 units)",
+      "sourceNote": "Static SPA handleMockApi verified live with owner@soneja.com / Soneja@123 (2026-11-30)."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Tracks SKU inventory deltas (opening + purchased - sold), staggered multi-tranche dealer settlements with overdue aging, and pre/post-18% GST Input Tax Credit profitability.",
+    "Passes 6/6 pure business-logic unit tests (`test_server_logic.py`) and runs a populated 41-invoice static SPA (`₹25.6L` sales, `60` units inventory, MoM analytics) via `handleMockApi`."
+  ],
+  "whatItDoesNotDo": [
+    "Integration test suite `test_soneja_api.py` (`4 failed, 18 errors`) cannot execute offline without a live MongoDB instance and active `EXPO_PUBLIC_BACKEND_URL` host (`sales-pulse-188.preview.emergentagent.com`).",
+    "Browser demo relies on static fixture state unless Firebase/FastAPI credentials are supplied."
+  ],
+  "verificationSummary": "Unit logic suite test_server_logic.py passed 6/6; test_soneja_api.py failed offline without MongoDB (4 failed, 18 errors); static SPA signed in and navigated Sales (41 invoices, ₹25.6L), Inventory (60 units), and Reports (2026-11-30).",
+  "video": {
+    "mp4": "/videos/electronics-crm-walkthrough.mp4",
+    "webm": "/videos/electronics-crm-walkthrough.webm",
+    "vtt": "/videos/electronics-crm-walkthrough.vtt",
+    "poster": "/images/electronics-crm-dashboard.webp",
+    "durationLabel": "7.6s",
+    "caption": "Real-time Chromium walkthrough logging in as owner@soneja.com and navigating Overview (₹25.6L), Sales Ledger, Inventory (60 units), and Monthly GST Reports."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "screenshot",
     "src": "/images/electronics-crm-dashboard.webp",
-    "width": 960,
-    "height": 600,
-    "alt": "Electronics CRM executive dashboard displaying total sales, receivables, payables, and 18% GST Input Tax Credit metrics",
-    "caption": "Verified live static SPA capture of Electronics CRM logged in as owner@soneja.com.",
+    "width": 1440,
+    "height": 900,
+    "alt": "Electronics CRM executive dashboard displaying ₹25.6L total sales, receivables, payables, and 18% GST Input Tax Credit metrics",
+    "caption": "High-DPI capture of Electronics CRM logged in as owner@soneja.com.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/electronics-crm-dashboard.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Executive Overview",
-      "alt": "Electronics CRM executive dashboard showing Rs 25.3L total sales, net profit pre/post GST, receivables, payables, and ITC carry-forward",
-      "caption": "Executive Overview displaying net profit before/after 18% GST, ITC credit balance, receivables, and low-stock deficit warnings."
+      "alt": "Electronics CRM executive dashboard showing Rs 25.6L total sales, net profit pre/post GST, receivables, payables, and ITC carry-forward",
+      "caption": "Executive Overview displaying net profit before/after 18% GST, ITC credit balance, and stock metrics."
     },
     {
       "src": "/images/electronics-crm-sales.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Dealer Sales Ledger",
-      "alt": "Electronics CRM multi-tranche dealer sales ledger with payment settlement tracking",
-      "caption": "Multi-tranche dealer sales desk tracking partial payments, aging receivables, and invoice settlement status."
+      "alt": "Electronics CRM 41-invoice dealer sales ledger with payment settlement tracking",
+      "caption": "Multi-tranche dealer sales ledger tracking 41 invoices, partial tranches, and settlement status."
     },
     {
       "src": "/images/electronics-crm-inventory.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "SKU Stock Control",
-      "alt": "Electronics CRM appliance inventory table with live unit stock and deficit alerts",
-      "caption": "Appliance SKU stock table reconciling cumulative purchased quantities minus fulfilled dealer deliveries."
+      "alt": "Electronics CRM 60-unit appliance inventory table with live unit stock",
+      "caption": "Appliance SKU stock table reconciling purchased quantities minus fulfilled dealer deliveries."
     },
     {
       "src": "/images/electronics-crm-pnl.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Monthly GST & P&L",
       "alt": "Electronics CRM monthly GST settlement and net profitability breakdown report",
-      "caption": "Monthly 18% GST reconciliation and pre/post-tax profitability ledger isolating input tax credit offsets."
+      "caption": "Monthly 18% GST reconciliation and pre/post-tax profitability ledger."
     }
   ],
   "assetCredit": "Screenshots captured from Ridhaant/Electronics-Crm- static build under Playwright verification."

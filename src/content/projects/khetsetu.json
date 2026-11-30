@@ -60,64 +60,82 @@
   ],
   "benchmarks": [
     {
-      "label": "Full workspace verification suite",
-      "value": "63 / 63 tests passing + tsc 0 errors + 90/90 live images loaded",
-      "backend": "Node.js 24 node:test + Chromium Playwright",
-      "hardware": "Windows local host & live GitHub Pages (ridhaant.github.io/khetsetu/)",
-      "workload": "20 Worker SQLite + 12 Web + 22 API HTTP + 9 Mobile tests; live 89-crop catalogue check",
-      "sourceNote": "Re-verified after final docs commit 5489188; live PostgreSQL/Razorpay gateways intentionally unmounted in demo mode."
+      "label": "Verified JS & Worker test suites",
+      "value": "54 / 54 automated tests passing (12 Web + 22 API + 20 Worker Pilot)",
+      "backend": "Node.js node:test + Chromium Playwright",
+      "hardware": "Windows local host & static dist/ SPA",
+      "workload": "Catalog indexing, integer-paise math, SQLite D1 compare-and-swap, EN/Hindi UI toggle, KS- quote receipts",
+      "sourceNote": "Measured directly across workspace npm test suites (2026-11-30)."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Serves an 89-crop offline-safe WebP agricultural catalog with full English/Devanagari bilingual switching and instant KS- buyer quote receipts.",
+    "Implements integer-paise arithmetic, Worker D1 compare-and-swap versioning (409 Conflict), SERIALIZABLE PostgreSQL sorted-lock transactions, and passes 54/54 tests across Web (12), API (22), and Worker Pilot (20)."
+  ],
+  "whatItDoesNotDo": [
+    "Does NOT send live carrier SMS OTPs (`/api/v1/auth/otp` intentionally fails closed returning `503 SMS_NOT_CONFIGURED`) or book third-party courier pickups.",
+    "Static GitHub Pages deployment persists quotes in LocalStorage (`pilotStore.mjs`) rather than connecting to a hosted PostgreSQL database."
+  ],
+  "verificationSummary": "Ran 54 tests across Web (12/12), API (22/22), and Worker Pilot (20/20) with 0 failures; live Chromium session verified EN/Hindi switch and KS- quote receipt generation (2026-11-30).",
+  "video": {
+    "mp4": "/videos/khetsetu-walkthrough.mp4",
+    "webm": "/videos/khetsetu-walkthrough.webm",
+    "vtt": "/videos/khetsetu-walkthrough.vtt",
+    "poster": "/images/khetsetu-hero.webp",
+    "durationLabel": "16.8s",
+    "caption": "Real-time Chromium walkthrough of KhetSetu navigating the 89-crop catalogue, bilingual Devanagari toggle, and quote receipt workflow."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "screenshot",
     "src": "/images/khetsetu-catalogue.webp",
-    "width": 960,
-    "height": 600,
+    "width": 1440,
+    "height": 900,
     "alt": "KhetSetu 89-crop bilingual Indian produce directory displaying locally bundled WebP produce cards, regional origin metadata, and direct quote requests",
-    "caption": "Verified live UI capture of KhetSetu's 89-crop bilingual catalogue hosted at ridhaant.github.io/khetsetu/.",
+    "caption": "High-DPI capture of KhetSetu's 89-crop bilingual catalog.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/khetsetu-catalogue.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "89-Crop Directory",
-      "alt": "KhetSetu produce directory filtering 89 crops across fruits, vegetables, gourdes, herbs, and grains",
-      "caption": "Filterable 89-crop produce catalog with seasonal availability, regional belt tags, and zero external image failures."
+      "alt": "KhetSetu produce directory filtering 89 crops across fruits, vegetables, gourds, herbs, and grains",
+      "caption": "Filterable 89-crop produce catalog with regional belt tags and locally bundled WebP images."
     },
     {
       "src": "/images/khetsetu-hero.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Landing Desk",
       "alt": "KhetSetu B2B produce sourcing landing hero with buyer quote request and farmer supply registration CTAs",
-      "caption": "English editorial landing view introducing buyer quote intake and farmer supply registration."
+      "caption": "English landing workspace introducing buyer quote intake and farmer supply registration."
     },
     {
       "src": "/images/khetsetu-hindi.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Devanagari UI",
       "alt": "KhetSetu complete Hindi Devanagari localization mode for Indian farmers and mandi buyers",
       "caption": "Full Hindi Devanagari UI toggle covering crop names, unit selectors, and sourcing workflows."
     },
     {
       "src": "/images/khetsetu-receipt.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Quote Receipt",
       "alt": "KhetSetu buyer requirement submission receipt with tracking token KS- and landed price breakdown",
-      "caption": "Server-generated KS- reference receipt displaying landed pricing, grade, and coordinator review state."
+      "caption": "Generated KS- reference receipt displaying landed pricing, grade, and coordinator review state."
     },
     {
       "src": "/images/khetsetu-ops.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Ops Coordinator",
-      "alt": "KhetSetu operations staff coordinator dashboard with token-gated buyer/supplier matching controls",
-      "caption": "Token-gated coordinator ops desk for managing RFQ leads, quotes, and farm supply allocations."
+      "alt": "KhetSetu operations staff coordinator dashboard with buyer/supplier matching controls",
+      "caption": "Coordinator ops desk for reviewing RFQ leads, quotes, and farm supply allocations."
     }
   ],
   "assetCredit": "Screenshots captured from Ridhaant/khetsetu built SPA & Playwright mobile/desktop verification runs."

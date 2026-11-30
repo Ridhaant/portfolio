@@ -54,41 +54,59 @@
   ],
   "benchmarks": [
     {
-      "label": "Peak sweep throughput (10,000 variants)",
-      "value": "31.34M variant-tick evals/s (124.46 ms total)",
-      "backend": "Numba @njit(parallel=True, fastmath=True) CPU JIT",
+      "label": "Peak vectorized throughput (10,000 variants)",
+      "value": "47.48M variant-tick evals/s (82.15 ms min / 88.11 ms mean)",
+      "backend": "VectorSweep NumPy SoA fallback (CUDA/Numba unmounted in venv)",
       "hardware": "Windows local CPU, Python 3.13.3",
-      "workload": "10,000 strategy variants x 390 session ticks = 3.90M evaluations",
-      "sourceNote": "Source-reported benchmark in VectorSweep README. CuPy CUDA path was not hardware-measured without local NVIDIA GPU."
+      "workload": "10,000 strategy variants x 390 ticks = 3.90M evaluations",
+      "sourceNote": "Observed directly on active NUMPY backend (2026-11-30)."
     },
     {
-      "label": "Sustained wide sweep (32,000 variants)",
-      "value": "24.69M variant-tick evals/s (505.46 ms total)",
-      "backend": "Numba CPU JIT",
+      "label": "Sustained wide sweep (32,000 variants) & pytest",
+      "value": "285.64 ms min / 301.88 ms mean · 11/11 pytest pass (2.91s)",
+      "backend": "NumPy SoA + pytest (1 CUDA-absent warning)",
       "hardware": "Windows local CPU, Python 3.13.3",
-      "workload": "32,000 strategy variants x 390 ticks = 12.48M evaluations; standalone pytest 11/11 passing",
-      "sourceNote": "Measured via vectorsweep.SweepEngine; verified 11/11 pytest pass in 3.85s."
+      "workload": "32,000 strategy variants x 390 ticks = 12.48M evaluations; test_vectorsweep.py",
+      "sourceNote": "Observed directly (2026-11-30). win_rate field returns stubbed 0.0 per current SweepResult code."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Generates exact 28-digit Decimal X-deviation parameter grids and Structure-of-Arrays (SoA) buy/sell/SL/target buffers.",
+    "Evaluates 32,000 strategy variants x 390 ticks (12.48M ops) in 285.64 ms min (47.48M evals/s peak on 10K) and passes all 11 pytest specs cleanly with auto fallback."
+  ],
+  "whatItDoesNotDo": [
+    "Does NOT include a graphical UI — operates strictly as a headless compute library / CLI engine.",
+    "Skips per-trade win/loss accounting (`win_rate=0.0` stubbed in `SweepResult` construction); GPU path requires NVIDIA CUDA Toolkit + `cupy`."
+  ],
+  "verificationSummary": "pytest passed 11/11 in 2.91s (with expected no-CUDA fallback warning); live Python 3.13 benchmark reached 47.48M evals/s on NumPy backend and 301.88 ms mean across 32K x 390 (2026-11-30).",
+  "video": {
+    "mp4": "/videos/vectorsweep-walkthrough.mp4",
+    "webm": "/videos/vectorsweep-walkthrough.webm",
+    "vtt": "/videos/vectorsweep-walkthrough.vtt",
+    "poster": "/images/vectorsweep-benchmark.webp",
+    "durationLabel": "3.6s",
+    "caption": "Real-time execution capture of VectorSweep processing 1K, 5K, and 10K x 390-tick parameter grids on Python 3.13."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "diagram",
     "diagramType": "vectorsweep-grid",
     "src": "/images/vectorsweep-benchmark.webp",
-    "width": 960,
-    "height": 480,
-    "alt": "VectorSweep measured Numba CPU JIT execution benchmark showing 31.34M variant-tick evals/sec peak throughput, 505.5 ms for 32,000 variants x 390 ticks, and 11/11 pytest pass",
-    "caption": "Measured VectorSweep Numba JIT throughput scaling from 1K to 32K parameter variants + vectorized broadcasting grid diagram.",
+    "width": 1440,
+    "height": 900,
+    "alt": "VectorSweep measured NumPy SoA execution benchmark showing 47.48M variant-tick evals/sec peak throughput, 301.9 ms mean for 32,000 variants x 390 ticks, and 11/11 pytest pass",
+    "caption": "Measured VectorSweep throughput scaling across 1K-32K variants + SoA vectorized grid diagram.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/vectorsweep-benchmark.webp",
-      "width": 960,
-      "height": 480,
-      "label": "Numba JIT Scaling",
-      "alt": "VectorSweep throughput benchmark bars across 1,000 to 32,000 variants x 390 ticks peaking at 31.34M evals/s",
-      "caption": "Direct execution telemetry from vectorsweep.SweepEngine (Python 3.13 Numba JIT, 11/11 pytest assertions passing)."
+      "width": 1440,
+      "height": 900,
+      "label": "VectorSweep Live Benchmark",
+      "alt": "VectorSweep throughput benchmark bars across 1,000 to 32,000 variants x 390 ticks peaking at 47.48M evals/s",
+      "caption": "Direct execution telemetry from vectorsweep.SweepEngine (Python 3.13, 11/11 pytest pass)."
     }
   ],
   "assetCredit": "Original SVG technical diagram + direct SweepEngine benchmark capture from vectorsweep.py and gpu_sweep.py."

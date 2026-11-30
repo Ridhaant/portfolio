@@ -20,7 +20,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const SHOT_DIR =
-  'C:\\Users\\redan\\.gemini\\antigravity\\brain\\44ca71ba-ba1d-49a9-afdf-2aaf9f879933\\scratch\\portfolio-qa-shots';
+  'C:\\Users\\redan\\.gemini\\antigravity\\brain\\6c24727e-21f5-4c15-bc0b-a8b2fce6bec6\\scratch\\portfolio-qa-shots';
 await fs.mkdir(SHOT_DIR, { recursive: true });
 
 const SLUGS = [
@@ -32,6 +32,20 @@ const SLUGS = [
   'khetsetu',
   'gem-vault',
   'electronics-crm',
+  'om-dehlii-darbar-pos',
+  'job-automator',
+];
+
+const VIDEO_SLUGS = [
+  'algostack',
+  'nexus-price-bus',
+  'vectorsweep',
+  'sentitrade',
+  'sentinelvault',
+  'khetsetu',
+  'gem-vault',
+  'electronics-crm',
+  'billing-pos',
 ];
 
 const MIME_MAP = {
@@ -114,19 +128,23 @@ const summary = {
 };
 
 try {
-  // 1. Sitemap + Skinned GLB check
+  // 1. Sitemap + 9 Live Walkthrough Videos check
   const sm0Xml = await (await fetch(`${BASE}/sitemap-0.xml`)).text();
   for (const s of SLUGS) {
     if (!sm0Xml.includes(`/portfolio/projects/${s}/`)) {
       throw new Error(`Sitemap missing /portfolio/projects/${s}/`);
     }
   }
-  const glbRes = await fetch(`${BASE}/models/ridhaant-avatar.glb`);
-  const glbLen = (await glbRes.arrayBuffer()).byteLength;
-  if (glbRes.status !== 200 || glbLen < 50000) {
-    throw new Error(`Invalid ridhaant-avatar.glb (${glbRes.status}, ${glbLen}B)`);
+  for (const vs of VIDEO_SLUGS) {
+    for (const ext of ['mp4', 'webm', 'vtt']) {
+      const vRes = await fetch(`${BASE}/videos/${vs}-walkthrough.${ext}`);
+      const vLen = (await vRes.arrayBuffer()).byteLength;
+      if (vRes.status !== 200 || vLen < 120) {
+        throw new Error(`Missing or empty video asset /videos/${vs}-walkthrough.${ext} (${vRes.status}, ${vLen}B)`);
+      }
+    }
   }
-  console.log(`ASSETS_OK: ridhaant-avatar.glb (${(glbLen / 1024).toFixed(1)} KB) & sitemap verified`);
+  console.log(`ASSETS_OK: All ${SLUGS.length} sitemap routes & ${VIDEO_SLUGS.length}x3 video/caption streams verified`);
 
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -179,7 +197,7 @@ try {
   if (!canvasBox || canvasBox.width < 400 || canvasBox.height < 400) {
     throw new Error(`Persistent 3D canvas invalid: ${JSON.stringify(canvasBox)}`);
   }
-  const viewHref = await page.locator('#meet-me a:has-text("View Projects")').getAttribute('href');
+  const viewHref = await page.locator('#meet-me a:has-text("Explore Systems")').getAttribute('href');
   const contactHref = await page.locator('#meet-me a:has-text("Contact Me")').getAttribute('href');
   if (viewHref !== '#projects' || contactHref !== '#contact') {
     throw new Error(`Hero immediate links missing: view=${viewHref}, contact=${contactHref}`);
@@ -232,10 +250,23 @@ try {
   }
   summary.nonBlockingPointer = true;
 
-  // Move pointer across hero, panels, and footer
+  // Move pointer across hero, right 3D corridor, and panels -> verify Cursor Identification telemetry + Inspect 3D toggle
   await page.mouse.move(320, 260, { steps: 5 });
-  await page.mouse.move(980, 720, { steps: 5 });
+  await page.waitForTimeout(160);
+  const hudHeroCoords = await page.locator('.stage-hud-pill .hud-coords').innerText();
+  await page.mouse.move(1120, 420, { steps: 8 });
   await page.waitForTimeout(220);
+  const hud3dCoords = await page.locator('.stage-hud-pill .hud-coords').innerText();
+  if (hudHeroCoords === hud3dCoords) {
+    throw new Error(`Cursor identification telemetry did not update on pointer move (${hudHeroCoords})`);
+  }
+  await page.locator('#inspect-3d-btn').click();
+  const isInspecting = await page.locator('#persistent-story-stage.is-inspecting').count();
+  if (isInspecting !== 1) throw new Error('Inspect 3D Free toggle did not activate .is-inspecting');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(150);
+  await page.mouse.move(980, 720, { steps: 5 });
+  await page.waitForTimeout(180);
 
   // Scroll forward through Chapter 2 -> Chapter 3 -> Chapter 4 and verify camera beats
   await page.locator('#step-architecture').scrollIntoViewIfNeeded();
@@ -342,11 +373,15 @@ try {
   if (resetCrmStatus !== 'overdue') throw new Error('CRM reset did not restore overdue state');
   summary.crmLive = true;
 
-  // 5d. Verify remaining simulator buttons & GitHub link destinations
+  // 5d. Verify remaining project cards, 9 live <video> elements, What Does / Doesn't panels, and source links
   const projCount = await page.locator('#projects .c3-card').count();
-  if (projCount !== 8) throw new Error(`Expected 8 project cards, got ${projCount}`);
-  const ghCount = await page.locator('#projects a[href*="github.com/Ridhaant/"]').count();
-  if (ghCount < 8) throw new Error(`Missing GitHub links on cards: ${ghCount}`);
+  if (projCount !== 10) throw new Error(`Expected 10 project cards, got ${projCount}`);
+  const videoCount = await page.locator('#projects video').count();
+  if (videoCount !== 9) throw new Error(`Expected 9 real-time project videos, got ${videoCount}`);
+  const scopeCount = await page.locator('#projects .c3-scope-grid').count();
+  if (scopeCount !== 10) throw new Error(`Expected 10 What-It-Does / Does-Not-Do panels, got ${scopeCount}`);
+  const ghCount = await page.locator('#projects a[href*="github.com/"]').count();
+  if (ghCount < 10) throw new Error(`Missing GitHub links on cards: ${ghCount}`);
 
   // 6. Axe WCAG AA Light + Dark
   await page.locator('#theme-toggle-btn').click();
@@ -447,7 +482,7 @@ try {
     cards: document.querySelectorAll('.project-card').length,
     faqs: document.querySelectorAll('.faq-item').length,
   }));
-  if (!summary.noJs.h1 || summary.noJs.cards !== 8) {
+  if (!summary.noJs.h1 || summary.noJs.cards !== 10) {
     throw new Error(`No-JS check failed: ${JSON.stringify(summary.noJs)}`);
   }
   await noJsCtx.close();

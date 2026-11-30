@@ -54,57 +54,91 @@
   ],
   "benchmarks": [
     {
-      "label": "Core cryptography, auth & audit test classes",
-      "value": "19 / 19 passing in 3.51s",
-      "backend": "pytest (TestAuditLog, TestPasswordManager, TestAESVault, TestTOTP, TestJWT)",
-      "hardware": "Windows local host, Python 3.13",
-      "workload": "Hash-chain tamper detection, Argon2id/PBKDF2 hashes, AEAD verification, TOTP windows, JWT verification",
-      "sourceNote": "Observed directly; in full 41-test run, TestCryptoWallet passed 10/10 and TestShamir passed 4/5 (test_2of5_wrong triggers PRIME=257 value 256 in bytearray)."
+      "label": "Live Dash security workbench verification",
+      "value": "5 active UI views verified (/overview, /crypto, /wallet, /shamir, /audit)",
+      "backend": "Dash + dash_bootstrap_components + cryptography + argon2-cffi",
+      "hardware": "Windows local host, Python 3.13.3",
+      "workload": "AES-256-GCM AEAD encryption, 3-of-5 Shamir reconstruction UI, SHA-256 audit chain append (✓ INTACT)",
+      "sourceNote": "Verified directly in live Chromium session (2026-11-30)."
+    },
+    {
+      "label": "Full test_sentinel.py defect disclosure",
+      "value": "Core crypto/auth/audit & wallet tests pass; 2 upstream bugs caught",
+      "backend": "pytest on unmodified commit a87ae3a",
+      "hardware": "Windows local host, Python 3.13.3",
+      "workload": "Shamir PRIME=257 bytearray overflow & ThreatDetectionEngine.check_rate_limit self._lock deadlock",
+      "sourceNote": "ThreatDetectionEngine.check_rate_limit() (sentinel_vault.py:1075) holds non-reentrant self._lock while calling _record_threat() (:1081 -> :1240)."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Implements AES-256-GCM AEAD vault encryption, Argon2id/PBKDF2 hashing, RFC 6238 TOTP 2FA, BIP-39/44 key derivation helpers, multi-tenant RBAC, and SHA-256 hash-chained audit logs.",
+    "Renders an interactive 8-route Dash security workbench verified live across Overview, AES-256-GCM Crypto, Wallet, Shamir 3-of-5, and Audit Chain Integrity (`✓ INTACT`)."
+  ],
+  "whatItDoesNotDo": [
+    "Contains a thread deadlock bug in unmodified upstream `ThreatDetectionEngine.check_rate_limit()` (`sentinel_vault.py:1075`): acquires non-reentrant `self._lock` and calls `_record_threat()` (`:1081 -> :1240`), timing out `test_rate_limit_exceeded`.",
+    "`ShamirSecretSharing` modulo `PRIME=257` arithmetic overflows 8-bit `bytearray` on share value `256` (`test_different_share_subsets` & `test_2of5_wrong` fail), and UI requires `dash_bootstrap_components`."
+  ],
+  "verificationSummary": "Live Dash workbench verified across /overview, /crypto, /wallet, /shamir, and /audit; unmodified pytest audit caught Shamir PRIME=257 overflow and check_rate_limit() self._lock deadlock (2026-11-30).",
+  "video": {
+    "mp4": "/videos/sentinelvault-walkthrough.mp4",
+    "webm": "/videos/sentinelvault-walkthrough.webm",
+    "vtt": "/videos/sentinelvault-walkthrough.vtt",
+    "poster": "/images/sentinelvault-overview.webp",
+    "durationLabel": "43.7s",
+    "caption": "Full real-time walkthrough exercising SentinelVault Overview, AES-256-GCM AEAD encryption, HD Wallet derivation, 3-of-5 Shamir split/reconstruct, and SHA-256 audit log verification."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "diagram",
     "diagramType": "sentinelvault-matrix",
     "src": "/images/sentinelvault-overview.webp",
-    "width": 960,
-    "height": 600,
+    "width": 1440,
+    "height": 900,
     "alt": "SentinelVault Security Posture Dashboard displaying subsystem checks across cryptography, argon2-cffi, pyotp, PyJWT, and audit chain integrity",
-    "caption": "SentinelVault Security Posture UI + RBAC/tenant isolation matrix derived from enterprise_auth.py and sentinel_vault.py.",
+    "caption": "SentinelVault Security Posture UI + RBAC/tenant isolation matrix.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/sentinelvault-overview.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Posture Overview",
       "alt": "SentinelVault Security Posture Dashboard showing subsystem status checks, threat summary, security standards, and architecture stack",
       "caption": "Security Posture Overview verifying AES-256-GCM, Argon2id, RFC 6238 TOTP, PyJWT, and SHA-256 audit log integrity."
     },
     {
       "src": "/images/sentinelvault-aes.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "AES-256-GCM Crypto",
       "alt": "SentinelVault interactive AES-256-GCM AEAD encryption, nonce, and ciphertext workbench",
-      "caption": "Interactive cryptographic workbench demonstrating AES-256-GCM AEAD authenticated encryption with random 96-bit nonces."
+      "caption": "Interactive cryptographic workbench demonstrating AES-256-GCM AEAD encryption with 96-bit nonces."
+    },
+    {
+      "src": "/images/sentinelvault-wallet.webp",
+      "width": 1440,
+      "height": 900,
+      "label": "HD Wallet Workbench",
+      "alt": "SentinelVault BIP-39 mnemonic and EIP-55 EVM wallet derivation console",
+      "caption": "Live BIP-39 mnemonic generation and EIP-55 checksummed EVM address derivation console."
     },
     {
       "src": "/images/sentinelvault-shamir.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Shamir Key Sharing",
-      "alt": "SentinelVault Shamir Secret Sharing k-of-n finite field split and reconstruct module",
-      "caption": "Threshold key recovery console implementing k-of-n Shamir secret splitting across independent key shares."
+      "alt": "SentinelVault Shamir Secret Sharing 3-of-5 split and reconstruct module",
+      "caption": "Threshold key recovery console demonstrating 3-of-5 Shamir secret splitting (with PRIME=257 boundary disclosed)."
     },
     {
       "src": "/images/sentinelvault-audit.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Audit Hash Chain",
       "alt": "SentinelVault tamper-evident SHA-256 hash-linked audit trail verification console",
-      "caption": "Append-only SHA-256 hash-chained audit verification view flagging any tampered record in the event log."
+      "caption": "Append-only SHA-256 hash-chained audit verification view returning ✓ INTACT."
     }
   ],
   "assetCredit": "Security UI captures rendered directly from SentinelVault Dash terminal + original RBAC/tenant matrix SVG."

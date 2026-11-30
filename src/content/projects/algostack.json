@@ -60,65 +60,83 @@
   ],
   "benchmarks": [
     {
-      "label": "Codebase scope (root + AlgoStack/ package)",
-      "value": "75 Python modules (62,987 LOC), 30 Dash routes",
+      "label": "Codebase scope & live Dash execution",
+      "value": "75 Python modules (62,987 LOC), 30 Dash routes (HTTP 200)",
       "backend": "Python 3.13 + Plotly Dash v3 + ZeroMQ",
-      "hardware": "Repository static audit (commit 7e8a640)",
-      "workload": "Verified file inventory and router navigation map in unified_dash_v3.py",
-      "sourceNote": "Measured directly from committed source tree; standalone extracted libraries carry unit tests."
+      "hardware": "Local Windows runtime & commit 7e8a640 audit",
+      "workload": "Booted unified_dash_v3.py showing 29-day MCX P&L history and offline KB AI Assistant",
+      "sourceNote": "Measured directly from committed tree & local Desk capture; companion AlgoStack-Public (615a180) holds 0-byte stubs."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Coordinates NSE equity, MCX commodity, and Binance crypto ingestion pipelines alongside 9 parallel parameter scanners via dependency-ordered autohealer.py supervision.",
+    "Publishes ticks over ZeroMQ PUB/SUB with atomic os.replace() JSON fallback, TradeRiskController drawdown gates, and a 30-route Dash v3 terminal (verified HTTP 200 with 29-day MCX P&L history and offline KB AI Help)."
+  ],
+  "whatItDoesNotDo": [
+    "Does NOT place live real-money broker orders on NSE, MCX, or Binance — Algofinal.py and best_x_trader*.py run paper/simulated trade ledgers with modelled flat ₹20/round-trip brokerage.",
+    "Offline AI Help falls back to a built-in knowledge base when no Gemini API key is configured; companion repo Ridhaant/AlgoStack-Public contains 0-byte placeholder files only."
+  ],
+  "verificationSummary": "Static LOC audit verified 62,987 lines across root + AlgoStack/; unified_dash_v3.py booted locally at HTTP 200 across Equity, MCX Commodity, Binance Crypto, and AI Assistant views (2026-11-30).",
+  "video": {
+    "mp4": "/videos/algostack-walkthrough.mp4",
+    "webm": "/videos/algostack-walkthrough.webm",
+    "vtt": "/videos/algostack-walkthrough.vtt",
+    "poster": "/images/algostack-live-nse.webp",
+    "durationLabel": "12.3s",
+    "caption": "Real-time Chromium walkthrough navigating AlgoStack v10.7/v10.9 MCX Commodity, Binance Crypto, 29-day historical P&L, and AI Assistant routes."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "screenshot",
     "diagramType": "algostack",
     "src": "/images/algostack-live-nse.webp",
-    "width": 960,
-    "height": 520,
-    "alt": "AlgoStack v10.7 live NSE Equity Trading Dash interface running at 127.0.0.1:8055 showing NSE Live feed status across 38 tracked stocks, NIFTY/BANKNIFTY/BTC tickers, green scanner bars, and live PIDILITIND and INDIGO positions",
-    "caption": "User-captured live local Equity desk session of unified_dash_v3.py showing NSE Live status, 38 tracked stocks, active S1-S3 scanners, and open positions.",
+    "width": 1440,
+    "height": 900,
+    "alt": "AlgoStack v10.7 live NSE Equity Trading Dash interface showing NSE Live feed status across 38 tracked stocks, scanner bars, and open positions",
+    "caption": "High-DPI capture of AlgoStack unified_dash_v3.py live Equity desk session.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/algostack-live-nse.webp",
-      "width": 960,
-      "height": 520,
+      "width": 1440,
+      "height": 900,
       "label": "Live NSE Session",
-      "alt": "AlgoStack live NSE equity session displaying 38 active stocks, live scanner bars, day P&L metrics, and open PIDILITIND/INDIGO positions",
-      "caption": "Live NSE Equity Trading view (unified_dash_v3.py) showing live 38-stock feed heartbeat, scanner bars S1-S3, and real-time P&L."
+      "alt": "AlgoStack live NSE equity session displaying 38 active stocks, live scanner bars, day P&L metrics, and open positions",
+      "caption": "Live NSE Equity Trading view (unified_dash_v3.py) showing live 38-stock feed heartbeat and scanner telemetry."
     },
     {
       "src": "/images/algostack-commodity.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "MCX Commodity",
       "alt": "AlgoStack MCX Commodity Trading view covering Gold, Silver, Crude, NatGas, and Copper desks",
-      "caption": "MCX Commodity Trading desk tracking Gold, Silver, Crude, Natural Gas, and Copper futures with session status telemetry."
+      "caption": "MCX Commodity Trading desk with 29-day historical session P&L and instrument status."
     },
     {
       "src": "/images/algostack-crypto.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Binance Crypto",
       "alt": "AlgoStack 24/7 Binance Crypto desk view for BTC, ETH, BNB, SOL, and ADA perpetuals",
-      "caption": "24/7 Binance Crypto desk tracking startup BTC anchors, active X multiplier, and perpetual levels."
+      "caption": "24/7 Binance Crypto desk tracking startup anchors, X multiplier, and perpetual levels."
     },
     {
       "src": "/images/algostack-ai.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "AI Assistant",
-      "alt": "AlgoStack embedded AI Assistant interface explaining X multiplier calculations, scanner states, and performance metrics",
-      "caption": "Embedded AlgoStack operator assistant (/ai) with quick diagnostics for X multiplier, scanners, and weekend exit behavior."
+      "alt": "AlgoStack embedded AI Assistant interface explaining X multiplier calculations and scanner states in offline KB mode",
+      "caption": "Embedded operator assistant (/ai) serving offline knowledge-base diagnostics when Gemini credentials are unset."
     },
     {
       "src": "/images/algostack-equity.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Standby / Offline",
       "alt": "AlgoStack Equity desk standby telemetry state when engine feeds are offline between sessions",
-      "caption": "Pre-market / offline standby state displaying explicit stale-data guard indicators prior to NSE market open."
+      "caption": "Pre-market / offline standby state displaying explicit stale-data guard indicators."
     }
   ],
   "assetCredit": "Live NSE capture cropped from owner-supplied local v10.8 session; standalone multi-desk views captured directly from Ridhaant/AlgoStack unified_dash_v3.py in headless Chromium."

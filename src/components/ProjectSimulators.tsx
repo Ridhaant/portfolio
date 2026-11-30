@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { copyToClipboard } from '../utils/clipboard';
 
 export function NexusSimulator() {
   const [lastPrice, setLastPrice] = useState(2948.6);
@@ -223,39 +222,6 @@ export function SentinelVaultSimulator() {
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-export function GemVaultMaskSimulator({ basePath }: { basePath: string }) {
-  const cleanBase = basePath.replace(/\/$/, '');
-  const [unlocked, setUnlocked] = useState(false);
-
-  return (
-    <div className="psim-box">
-      <div className="psim-row">
-        <button type="button" className="btn-primary psim-btn" onClick={() => setUnlocked((u) => !u)}>
-          {unlocked ? 'Re-Lock Showroom Cost Mask' : 'Enter Staff PIN (2014)'}
-        </button>
-        <button type="button" className="copy-btn" onClick={() => copyToClipboard('2014', 'demo PIN 2014')}>
-          Copy PIN 2014
-        </button>
-        <button type="button" className="btn-ghost" onClick={() => setUnlocked(false)}>
-          Reset
-        </button>
-      </div>
-      <img
-        src={`${cleanBase}/images/${unlocked ? 'gemvault-revealed.webp' : 'gemvault-masked.webp'}`}
-        alt={
-          unlocked
-            ? 'Gem-Vault unlocked state showing wholesale cost basis after entering PIN 2014'
-            : 'Gem-Vault masked showroom state hiding wholesale purchase prices'
-        }
-        width={960}
-        height={540}
-        loading="lazy"
-        className="psim-preview-img"
-      />
     </div>
   );
 }

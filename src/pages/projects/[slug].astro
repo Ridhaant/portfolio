@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectDiagram from '../../components/ProjectDiagram.astro';
 import MediaGallery from '../../components/MediaGallery';
+import ProjectVideoPlayer from '../../components/ProjectVideoPlayer';
 import { BASE_PATH, withBase } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -54,6 +55,7 @@ const { project, prev, next } = Astro.props;
             Copy SHA {project.commitSha.slice(0, 7)}
           </button>
           {project.archived && <span class="tag-chip tag-amber">Archived</span>}
+          {project.blueprintOnly && <span class="tag-chip tag-amber">Blueprint Only (0 Source Files)</span>}
         </div>
 
         <h1 class="cs-title">{project.title}</h1>
@@ -89,8 +91,30 @@ const { project, prev, next } = Astro.props;
         )}
       </header>
 
-      <!-- Multi-View Interactive Visual Artifact -->
+      <!-- Multi-View Interactive Visual Artifact & Real-Time Video -->
       <div class="cs-visual-wrap">
+        {project.video && (
+          <section id="demo-video" class="cs-video-sec surface-card" aria-labelledby="h-video">
+            <div class="cs-video-head">
+              <div>
+                <span class="mono-label">REAL-TIME EXECUTION WALKTHROUGH ({project.video.durationLabel})</span>
+                <h2 id="h-video">Live Program Recording</h2>
+              </div>
+              <span class="mono-code caption-credit">{project.video.caption}</span>
+            </div>
+            <ProjectVideoPlayer
+              id={`cs-${project.slug}`}
+              title={project.title}
+              mp4Src={project.video.mp4}
+              webmSrc={project.video.webm}
+              vttSrc={project.video.vtt}
+              posterSrc={project.video.poster}
+              basePath={BASE_PATH}
+              client:visible
+            />
+          </section>
+        )}
+
         {project.gallery && project.gallery.length > 0 ? (
           <MediaGallery
             title={project.title}
@@ -153,6 +177,26 @@ const { project, prev, next } = Astro.props;
       <!-- Problem, Contribution, Design & Tradeoff -->
       <div class="cs-body grid-12">
         <div class="cs-main">
+          <section class="scope-card surface-card" aria-labelledby="h-honest-scope">
+            <span class="mono-label">HONEST VERIFICATION SCOPE // AUDIT 2026-11-30</span>
+            <h2 id="h-honest-scope">What It Does vs. What It Does Not Do</h2>
+            <p class="mono-code scope-verdict">{project.verificationSummary}</p>
+            <div class="scope-two-col">
+              <div class="scope-box-does">
+                <h3 class="mono-label">WHAT IT DOES</h3>
+                <ul>
+                  {project.whatItDoes.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div class="scope-box-doesnt">
+                <h3 class="mono-label">WHAT IT DOES NOT DO / KNOWN LIMITS</h3>
+                <ul>
+                  {project.whatItDoesNotDo.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+
           <section aria-labelledby="h-problem">
             <h2 id="h-problem">Problem</h2>
             <p class="prose-measure">{project.problem}</p>
@@ -497,6 +541,68 @@ const { project, prev, next } = Astro.props;
   }
   .cs-schematic-follow {
     margin: 0 !important;
+  }
+  .cs-video-sec {
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .cs-video-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.5rem 1rem;
+  }
+  .cs-video-head h2 {
+    margin: 0.25rem 0 0;
+    font-size: 1.25rem;
+  }
+  .scope-card {
+    padding: 1.25rem;
+  }
+  .scope-verdict {
+    margin: 0.35rem 0 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  .scope-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .scope-box-does,
+  .scope-box-doesnt {
+    padding: 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-mint-border);
+  }
+  .scope-box-does h3 {
+    color: var(--accent-mint);
+    margin: 0 0 0.5rem;
+  }
+  .scope-box-doesnt {
+    border-color: var(--accent-amber-border);
+    background: var(--accent-amber-dim);
+  }
+  .scope-box-doesnt h3 {
+    color: var(--accent-amber-soft);
+    margin: 0 0 0.5rem;
+  }
+  .scope-two-col ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 720px) {
+    .scope-two-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (max-width: 900px) {

@@ -40,7 +40,8 @@ const projectSchema = z.object({
   repoUrl: z.url(),
   defaultBranch: z.string(),
   commitSha: z.string(),
-  updatedAt: z.string().default('2026-11-26'),
+  updatedAt: z.string().default('2026-11-30'),
+  blueprintOnly: z.boolean().default(false),
   demo: z
     .object({
       url: z.url(),
@@ -50,21 +51,49 @@ const projectSchema = z.object({
     })
     .optional(),
   categories: z.array(
-    z.enum(['Real-Time Systems', 'IPC & Data', 'Vectorized Compute', 'NLP & Security', 'Full-Stack Apps']),
+    z.enum([
+      'Real-Time Systems',
+      'IPC & Data',
+      'Vectorized Compute',
+      'NLP & Security',
+      'Full-Stack Apps',
+      'Client & Commercial',
+      'Architecture Blueprint',
+    ]),
   ),
   summary: z.string().min(20),
   problem: z.string().min(30),
   contribution: z.string().min(30),
   architecture: z.string().min(40),
   howItWorks: z.array(z.string()).min(3),
+  whatItDoes: z.array(z.string()).min(2),
+  whatItDoesNotDo: z.array(z.string()).min(2),
+  verificationSummary: z.string().min(20),
   tradeoff: z.string().min(30),
   skillsDemonstrated: z.array(z.string()).min(3),
   sourceLinks: z.array(sourceLinkSchema).min(2),
   benchmarks: z.array(benchmarkSchema).default([]),
+  video: z
+    .object({
+      mp4: z.string(),
+      webm: z.string(),
+      vtt: z.string(),
+      poster: z.string(),
+      durationLabel: z.string(),
+      caption: z.string(),
+    })
+    .optional(),
   visual: z.object({
     kind: z.enum(['screenshot', 'diagram']),
     diagramType: z
-      .enum(['algostack', 'nexus-data-path', 'vectorsweep-grid', 'sentitrade-pipeline', 'sentinelvault-matrix'])
+      .enum([
+        'algostack',
+        'nexus-data-path',
+        'vectorsweep-grid',
+        'sentitrade-pipeline',
+        'sentinelvault-matrix',
+        'job-automator-blueprint',
+      ])
       .optional(),
     src: z.string().optional(),
     width: z.number().int().optional(),

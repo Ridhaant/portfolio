@@ -3,7 +3,8 @@ export type DiagramKind =
   | 'nexus-data-path'
   | 'vectorsweep-grid'
   | 'sentitrade-pipeline'
-  | 'sentinelvault-matrix';
+  | 'sentinelvault-matrix'
+  | 'job-automator-blueprint';
 
 export function SchematicGraphic({ type, alt }: { type: DiagramKind; alt: string }) {
   const uid = `diag-${type}`;
@@ -111,11 +112,11 @@ export function SchematicGraphic({ type, alt }: { type: DiagramKind; alt: string
 
         <rect x="480" y="145" width="136" height="74" rx="8" fill="#15202D" stroke="#68F0C4" />
         <text x="548" y="173" textAnchor="middle" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="13" fontWeight="600">Numba @njit</text>
-        <text x="548" y="195" textAnchor="middle" fill="#68F0C4" fontFamily="IBM Plex Mono, monospace" fontSize="10">31.34M evals/s</text>
+        <text x="548" y="195" textAnchor="middle" fill="#68F0C4" fontFamily="IBM Plex Mono, monospace" fontSize="10">Parallel LLVM JIT</text>
 
         <rect x="480" y="234" width="136" height="74" rx="8" fill="#101822" stroke="#F5A623" />
-        <text x="548" y="262" textAnchor="middle" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="13" fontWeight="600">NumPy</text>
-        <text x="548" y="284" textAnchor="middle" fill="#FBBF24" fontFamily="IBM Plex Mono, monospace" fontSize="10">Baseline fallback</text>
+        <text x="548" y="262" textAnchor="middle" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="13" fontWeight="600">NumPy SoA</text>
+        <text x="548" y="284" textAnchor="middle" fill="#FBBF24" fontFamily="IBM Plex Mono, monospace" fontSize="10">47.48M evals/s peak</text>
         <text x="320" y="352" textAnchor="middle" fill="#93A7BC" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">vectorsweep.py // Parallel LLVM &amp; CUDA array kernels with NumPy fallback</text>
       </svg>
     );
@@ -166,7 +167,58 @@ export function SchematicGraphic({ type, alt }: { type: DiagramKind; alt: string
         <text x="46" y="313" fill="#68F0C4" fontFamily="IBM Plex Mono, monospace" fontSize="10">
           Signal {'{'} label: "BULLISH", sector: ["Banking"], impact: "HIGH" {'}'}
         </text>
-        <text x="320" y="358" textAnchor="middle" fill="#93A7BC" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">sentiment_analyzer.py &amp; sentitrade.py // 17/17 pytest specs passing</text>
+        <text x="320" y="358" textAnchor="middle" fill="#FBBF24" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">sentiment_analyzer.py &amp; sentitrade.py // 16/17 pytest pass (1 keyword rule fail)</text>
+      </svg>
+    );
+  }
+
+  if (type === 'job-automator-blueprint') {
+    return (
+      <svg
+        viewBox="0 0 640 380"
+        width="640"
+        height="380"
+        role="img"
+        aria-labelledby={`${uid}-t ${uid}-d`}
+        className="schematic-svg"
+      >
+        <title id={`${uid}-t`}>Job-Automator Intended Architecture Blueprint</title>
+        <desc id={`${uid}-d`}>{alt}</desc>
+        <rect width="640" height="380" rx="10" fill="#0D141D" stroke="#F5A623" strokeWidth="1.5" strokeDasharray="6 4" />
+        <text x="28" y="38" fill="#FBBF24" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600">
+          BLUEPRINT ONLY // README + SVG SPECS (0 RUNNABLE SOURCE FILES COMMITTED)
+        </text>
+
+        <rect x="28" y="64" width="176" height="120" rx="8" fill="#101822" stroke="#31465E" />
+        <text x="116" y="96" textAnchor="middle" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="13" fontWeight="600">LLM Key Pool</text>
+        <text x="116" y="122" textAnchor="middle" fill="#B8C7D6" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">OpenAI / Claude / Groq</text>
+        <text x="116" y="146" textAnchor="middle" fill="#93A7BC" fontFamily="Geist, sans-serif" fontSize="11">Cooldown failover spec</text>
+
+        <path d="M 204 124 L 232 124" stroke="#F5A623" strokeWidth="2" strokeDasharray="4 4" />
+
+        <rect x="232" y="64" width="176" height="120" rx="8" fill="#101822" stroke="#31465E" />
+        <text x="320" y="96" textAnchor="middle" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="13" fontWeight="600">ATS Semantic Match</text>
+        <text x="320" y="122" textAnchor="middle" fill="#B8C7D6" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">Role-fit scoring spec</text>
+        <text x="320" y="146" textAnchor="middle" fill="#93A7BC" fontFamily="Geist, sans-serif" fontSize="11">SQLite3 hash dedup</text>
+
+        <path d="M 408 124 L 436 124" stroke="#F5A623" strokeWidth="2" strokeDasharray="4 4" />
+
+        <rect x="436" y="64" width="176" height="120" rx="8" fill="#101822" stroke="#31465E" />
+        <text x="524" y="96" textAnchor="middle" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="13" fontWeight="600">Playwright Async</text>
+        <text x="524" y="122" textAnchor="middle" fill="#B8C7D6" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">Persistent sessions</text>
+        <text x="524" y="146" textAnchor="middle" fill="#93A7BC" fontFamily="Geist, sans-serif" fontSize="11">Paced action queue</text>
+
+        <rect x="28" y="216" width="584" height="106" rx="8" fill="#15202D" stroke="#F5A623" />
+        <text x="48" y="246" fill="#FBBF24" fontFamily="IBM Plex Mono, monospace" fontSize="11.5" fontWeight="600">
+          HONEST REPO VERIFICATION STATUS (commit b7b307f)
+        </text>
+        <text x="48" y="272" fill="#EAF0F6" fontFamily="Geist, sans-serif" fontSize="12">
+          Files present: README.md, .gitignore, docs/assets/job-automator-3d-hero.svg, agent-orchestration-3d.svg
+        </text>
+        <text x="48" y="296" fill="#B8C7D6" fontFamily="IBM Plex Mono, monospace" fontSize="11">
+          Executable Python/Playwright implementation files: 0 committed (blueprint only)
+        </text>
+        <text x="320" y="356" textAnchor="middle" fill="#93A7BC" fontFamily="IBM Plex Mono, monospace" fontSize="10.5">Ridhaant/Job-Automator // Disclosed honestly as unimplemented architecture spec</text>
       </svg>
     );
   }

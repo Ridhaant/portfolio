@@ -1,0 +1,74 @@
+{
+  "slug": "job-automator",
+  "title": "Job-Automator (Architecture Blueprint)",
+  "order": 10,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "None declared in GitHub metadata (MIT noted in README)",
+  "primaryLanguage": "Markdown / Architecture",
+  "repoName": "Job-Automator",
+  "repoUrl": "https://github.com/Ridhaant/Job-Automator",
+  "defaultBranch": "main",
+  "commitSha": "b7b307f595f27e92baccf7dc96ea071e0c68232e",
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": true,
+  "categories": ["Architecture Blueprint", "IPC & Data"],
+  "summary": "Public architecture specification & SVG topology repo designing an asynchronous Playwright task pool, multi-provider LLM key rotation, semantic ATS scoring, and SHA-256 SQLite deduplication — explicitly disclosed as documentation-only (0 executable files committed).",
+  "problem": "Automating high-volume multi-step browser workflows across rate-limited LLM APIs easily triggers duplicate submissions, dropped sessions, and quota lockouts unless key failover and idempotency keys are designed upfront.",
+  "contribution": "Published the public architectural design document (`README.md`, 51 lines) and two custom SVG orchestration diagrams (`docs/assets/job-automator-3d-hero.svg`, `agent-orchestration-3d.svg`), intentionally separated as a clean blueprint before source release.",
+  "architecture": "Specifies an asyncio worker topology combining multi-provider API key failover across OpenAI/Anthropic/Groq pools, vectorized role-fit scoring, persistent Chromium session contexts, and SQLite3 SHA-256 deduplication guards.",
+  "howItWorks": [
+    "Design spec outlines an API key pooling layer with cooldown tracking and content-hash prompt caching across LLM providers.",
+    "Planned semantic ATS relevance filter ranks portal listings before dispatching queued tasks to persistent Playwright contexts.",
+    "Intended SQLite3 state ledger hashes target listings with SHA-256 to guarantee idempotent retries without duplicate external writes.",
+    "Public repository commit b7b307f purposefully commits only architectural documentation and SVG assets — disclosed honestly rather than implied as shipped code."
+  ],
+  "whatItDoes": [
+    "Documents the multi-provider LLM pooling, Playwright asyncio concurrency model, semantic scoring concept, and SQLite3 hash-deduplication schema in README.md + 2 SVG architecture diagrams.",
+    "Provides clear setup targets and architectural separation for reviewing intended system boundaries."
+  ],
+  "whatItDoesNotDo": [
+    "Contains ZERO executable Python, TypeScript, Playwright, or SQLite source files in the public repository (only README.md, .gitignore, and 2 SVG files exist at commit b7b307f).",
+    "Cannot be installed, imported, benchmarked, or executed live from this repository — listed explicitly so hiring managers distinguish shipped code from architectural blueprints."
+  ],
+  "verificationSummary": "Cloned and audited commit b7b307f directly: verified 4 non-code repository files (README.md, .gitignore, 2 SVGs) and 0 runnable source modules (2026-11-30).",
+  "tradeoff": "Publishing an architecture-first public specification protects private scraping/automation adapters while transparently labeling the repository's scope for technical interviewers.",
+  "skillsDemonstrated": [
+    "Asyncio orchestrator design",
+    "Idempotency & SHA-256 state specs",
+    "Multi-LLM failover modeling",
+    "Transparent engineering scoping"
+  ],
+  "sourceLinks": [
+    {
+      "label": "README.md (Architecture specification & Honest Scope Note)",
+      "url": "https://github.com/Ridhaant/Job-Automator/blob/b7b307f595f27e92baccf7dc96ea071e0c68232e/README.md",
+      "kind": "readme"
+    },
+    {
+      "label": "docs/assets/agent-orchestration-3d.svg (Orchestration diagram)",
+      "url": "https://github.com/Ridhaant/Job-Automator/blob/b7b307f595f27e92baccf7dc96ea071e0c68232e/docs/assets/agent-orchestration-3d.svg",
+      "kind": "docs"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Repository file & execution audit",
+      "value": "4 files audited · 0 runnable source files (Blueprint Only)",
+      "backend": "Git tree inspection (commit b7b307f)",
+      "hardware": "Cloned repository audit",
+      "workload": "Inspected full file tree: .gitignore, README.md, job-automator-3d-hero.svg, agent-orchestration-3d.svg",
+      "sourceNote": "Audited directly on 2026-11-30; no benchmark claimed because no code exists in repo."
+    }
+  ],
+  "visual": {
+    "kind": "diagram",
+    "diagramType": "job-automator-blueprint",
+    "alt": "Job-Automator architecture blueprint showing LLM Key Pool, ATS Semantic Match, and Playwright Async stages explicitly flagged as docs-only",
+    "caption": "Verified architecture schematic of Ridhaant/Job-Automator (honestly flagged as Blueprint Only — 0 source files committed).",
+    "simulated": false
+  },
+  "gallery": [],
+  "assetCredit": "Original blueprint schematic derived from Ridhaant/Job-Automator commit b7b307f."
+}

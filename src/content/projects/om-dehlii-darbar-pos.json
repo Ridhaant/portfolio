@@ -1,0 +1,99 @@
+{
+  "slug": "om-dehlii-darbar-pos",
+  "title": "Om's Dehlii Darbar Counter POS",
+  "order": 9,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "Proprietary Client Production Deployment",
+  "primaryLanguage": "JavaScript",
+  "repoName": "Billing",
+  "repoUrl": "https://github.com/omsdehliidarbarmithaiwala/Billing",
+  "defaultBranch": "main",
+  "commitSha": "b25201d",
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
+  "categories": ["Client & Commercial", "Full-Stack Apps"],
+  "summary": "Zero-latency bilingual retail counter POS terminal engineered for Om's Dehlii Darbar Mithaiwala (Lower Parel, Mumbai) with gram-exact sweet weighing, 80mm ESC/POS thermal receipt layout, and 1-tap WhatsApp bill dispatch.",
+  "problem": "Peak festival queues at traditional mithai counters slow down when staff manually multiply per-kg rates by arbitrary 100g/250g/500g weights and re-type itemized bills into WhatsApp.",
+  "contribution": "Engineered the zero-dependency HTML/CSS/ES6 counter application (`index.html`, `assets/js/billing.js` 1,002 lines, `assets/js/products.js` 69 lines) with bilingual English/Devanagari search, custom box fees, thermal print styles, and customer/shop WhatsApp link builders.",
+  "architecture": "Pure client-side static POS running directly in Chrome on counter tablets and desktops without network latency: renders catalog grids from `products.js`, maintains reactive cart state in `billing.js`, calculates `(Rate / 1000) * grams`, and generates printable 80mm thermal DOM slips.",
+  "howItWorks": [
+    "Indexes sweets and pooja boxes across English and Hindi Devanagari names (`nameHi`) so cashiers filter items instantly while serving walk-in customers.",
+    "Computes proportional weight pricing `(rate / 1000) * grams` alongside per-box items, optional ₹50 Luxury Sweet Box fee, and percentage discounts.",
+    "Generates unique counter invoice numbers (`INV #ODD-YYYY-XXXX`) displaying registered GSTIN and FSSAI metadata plus formatted WhatsApp (`wa.me/91...`), SMS, and shop-backup dispatch links.",
+    "Prints compact 80mm thermal bills directly through dedicated `@media print` stylesheets without requiring external POS drivers."
+  ],
+  "whatItDoes": [
+    "Calculates exact gram, box, custom item, luxury box (+₹50), and percentage discount totals (`21 Modak Box ₹500 + Malai Modak 500g ₹400 + Box ₹50 = ₹950.00` verified live).",
+    "Formats itemized WhatsApp (`wa.me`), SMS, and 80mm ESC/POS printable counter receipts immediately with zero backend roundtrip latency."
+  ],
+  "whatItDoesNotDo": [
+    "Does NOT store historical invoices in a server database or sync across registers.",
+    "Does NOT include cashier login/RBAC, raw material kitchen inventory deduction, or integrated UPI/card payment gateway webhooks (strictly a client-side counter billing tool)."
+  ],
+  "verificationSummary": "Live Chromium POS interaction verified bilingual filtering, 500g weight calculation, Luxury Box add-on totaling ₹950.00, and invoice slip generation on commit b25201d (2026-11-30).",
+  "tradeoff": "Shipping a pure client-side vanilla JavaScript POS eliminates server downtime and Wi-Fi flakiness on busy shop counters, at the deliberate cost of omitting centralized database accounting and multi-counter inventory sync.",
+  "skillsDemonstrated": [
+    "Vanilla ES6+ DOM state architecture",
+    "Gram-proportional currency arithmetic",
+    "80mm ESC/POS @media print stylesheets",
+    "Bilingual EN/Devanagari UX",
+    "Zero-latency client deployment"
+  ],
+  "sourceLinks": [
+    {
+      "label": "assets/js/billing.js (1,002 lines POS state, INR formatting & WhatsApp bill)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Billing/blob/main/assets/js/billing.js",
+      "kind": "code"
+    },
+    {
+      "label": "index.html (Counter terminal layout & 80mm print view)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Billing/blob/main/index.html",
+      "kind": "code"
+    },
+    {
+      "label": "README.md (Shop specifications & POS features)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Billing/blob/main/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Live counter cart & billing arithmetic verification",
+      "value": "₹950.00 verified exact (₹500 box + 500g @ ₹800/kg + ₹50 packaging)",
+      "backend": "Vanilla ES6+ billing.js (1,002 lines) in Chromium",
+      "hardware": "Local static HTTP server, 1440x900 desktop",
+      "workload": "Catalog filter, multi-unit cart mutations, box surcharge toggle, WhatsApp link & receipt DOM checks",
+      "sourceNote": "Measured directly in headless Chromium interaction session (2026-11-30)."
+    }
+  ],
+  "video": {
+    "mp4": "/videos/billing-pos-walkthrough.mp4",
+    "webm": "/videos/billing-pos-walkthrough.webm",
+    "vtt": "/videos/billing-pos-walkthrough.vtt",
+    "poster": "/images/billing-pos-active.webp",
+    "durationLabel": "6.8s",
+    "caption": "Real-time Chromium walkthrough adding boxes and 500g weight-based sweets, toggling Luxury Sweet Box (+₹50), and computing a ₹950.00 counter bill."
+  },
+  "visual": {
+    "kind": "screenshot",
+    "src": "/images/billing-pos-active.webp",
+    "width": 1440,
+    "height": 900,
+    "alt": "Om's Dehlii Darbar Counter POS terminal displaying sweet cards in English and Hindi alongside an active ₹950.00 customer invoice",
+    "caption": "High-DPI live Chromium session of Om's Dehlii Darbar Counter POS totaling ₹950.00.",
+    "simulated": false
+  },
+  "gallery": [
+    {
+      "src": "/images/billing-pos-active.webp",
+      "width": 1440,
+      "height": 900,
+      "label": "Active ₹950 POS Bill",
+      "alt": "Om's Dehlii Darbar Counter POS showing 21 Modak Box, 500g Malai Modak, Luxury Sweet Box toggle, and WhatsApp/Print actions",
+      "caption": "Active counter POS bill combining box items, weighted 500g sweets, Luxury Box surcharge, and WhatsApp/Thermal slip actions."
+    }
+  ],
+  "assetCredit": "Captured live from omsdehliidarbarmithaiwala/Billing counter POS application built by Ridhaant Thackur."
+}

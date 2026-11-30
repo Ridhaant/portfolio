@@ -60,72 +60,66 @@
   ],
   "benchmarks": [
     {
-      "label": "Bare-shell SQLite & static frontend checks",
-      "value": "6 / 6 pytest checks passing in 4.48s",
-      "backend": "pytest (test_bare_shell_verification + test_frontend_serving)",
-      "hardware": "Windows local host & live GitHub Pages",
-      "workload": "Database initialization, 129 gemstone varieties check, staticSPA unlock flow to #/inventory",
-      "sourceNote": "Verified directly via pytest and headless Playwright login against ridhaant.github.io/Gem-Vault/."
+      "label": "FastAPI SQLite WAL backend suite",
+      "value": "12 / 12 pytest checks passing in 4.35s",
+      "backend": "pytest + FastAPI + SQLite WAL",
+      "hardware": "Windows local host & static docs/ SPA",
+      "workload": "Database initialization, millicarat splits, 129 gemstone varieties check, live Chromium UI interactions",
+      "sourceNote": "Measured directly (2026-11-30). Static fallback mode exhibits + Create Box null .forEach error."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Stores gemstone parcel inventory with 0.001 ct millicarat integer accuracy, switches between local FastAPI SQLite WAL and browser IndexedDB, and renders a pure-TypeScript 3D Euler/Phong gemstone viewer (`Ruby`/`Emerald`).",
+    "Passes 12/12 FastAPI backend pytest checks (4.35s), supports PIN `2014` wholesale cost-masking unlock, and handles `+ Add New Packet` flows."
+  ],
+  "whatItDoesNotDo": [
+    "Clean SQLite database & default static vault start at `0 Boxes`; clicking `+ Create Box` in the static IndexedDB browser fallback currently throws `TypeError: Cannot read properties of null (reading 'forEach')`.",
+    "On static hosting without a running `127.0.0.1:8000` FastAPI process, the initial login waits ~2.5s for localhost timeout before switching to IndexedDB."
+  ],
+  "verificationSummary": "Backend pytest suite passed 12/12 in 4.35s; Chromium walkthrough verified 3D Ruby/Emerald rotation, PIN 2014 unlock, and + Add New Packet while uncovering a static + Create Box null bug (2026-11-30).",
+  "video": {
+    "mp4": "/videos/gem-vault-walkthrough.mp4",
+    "webm": "/videos/gem-vault-walkthrough.webm",
+    "vtt": "/videos/gem-vault-walkthrough.vtt",
+    "poster": "/images/gemvault-3d-login.webp",
+    "durationLabel": "6.4s",
+    "caption": "Real-time Chromium walkthrough toggling the 3D Ruby shader, unlocking with PIN 2014, inspecting + Add New Packet, and viewing analytics."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "screenshot",
     "src": "/images/gemvault-inventory.webp",
-    "width": 960,
-    "height": 600,
-    "alt": "Gem-Vault gemstone inventory master desk showing box storage, packet carats, pieces, millimetre dimensions, and certificate labs",
-    "caption": "Verified live capture of Gem-Vault Packet & Box Inventory Master.",
+    "width": 1440,
+    "height": 900,
+    "alt": "Gem-Vault gemstone inventory master desk showing packet controls, 0.001 ct precision, and cost-price lock toggle",
+    "caption": "High-DPI capture of Gem-Vault Packet & Box Inventory Master.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/gemvault-3d-login.webp",
-      "width": 960,
-      "height": 600,
-      "label": "3D Vault Unlock",
-      "alt": "Gem-Vault air-gapped login screen with faceted 3D emerald shader and local vault passcode prompt",
-      "caption": "Air-gapped entry gate featuring a custom Emerald/Diamond/Ruby/Sapphire shader and local SQLite vault passcode unlock."
+      "width": 1440,
+      "height": 900,
+      "label": "3D Ruby Vault Unlock",
+      "alt": "Gem-Vault air-gapped login screen with custom Euler/Phong 3D gemstone viewer and vault passcode prompt",
+      "caption": "Air-gapped entry gate featuring custom Gemstone3D facet rotation and PIN 2014 vault unlock."
     },
     {
       "src": "/images/gemvault-inventory.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "Box & Packet Master",
-      "alt": "Gem-Vault Boxes and Gemstone Inventory Master with QR batch print and cost-price lock toggle",
-      "caption": "Box & Packet Master managing packet carats, piece counts, batch QR label printing, and encrypted cost-price toggle."
-    },
-    {
-      "src": "/images/gemvault-masked.webp",
-      "width": 960,
-      "height": 540,
-      "label": "Cost Mask Locked",
-      "alt": "Gem-Vault stock view with sensitive wholesale cost figures masked before PIN authorization",
-      "caption": "Customer-facing table mode hiding wholesale packet purchase prices behind the secondary cost-reveal PIN gate."
-    },
-    {
-      "src": "/images/gemvault-revealed.webp",
-      "width": 960,
-      "height": 540,
-      "label": "Cost Unlocked View",
-      "alt": "Gem-Vault stock view after PIN 2014 unlock revealing full unit cost basis and margin figures",
-      "caption": "Post-unlock inventory mode exposing unit cost basis and margin figures once staff enters PIN 2014."
-    },
-    {
-      "src": "/images/gemvault-sales.webp",
-      "width": 960,
-      "height": 600,
-      "label": "Sales & Invoices",
-      "alt": "Gem-Vault multi-currency sales and approval allocation invoicing screen",
-      "caption": "Multi-currency invoice and gemstone memo approval ledger with automatic carat allocation tracking."
+      "alt": "Gem-Vault Boxes and Gemstone Inventory Master with packet creation and cost-price lock controls",
+      "caption": "Box & Packet Master managing packet carats, QR batch printing, and cost-price masking."
     },
     {
       "src": "/images/gemvault-analytics.webp",
-      "width": 960,
-      "height": 600,
-      "label": "Profit Waterfall",
-      "alt": "Gem-Vault business intelligence analytics showing multi-company inventory valuation and net profit waterfall",
-      "caption": "Business intelligence analytics dashboard breaking down gross sales, lab certification costs, and net vault profit."
+      "width": 1440,
+      "height": 900,
+      "label": "Valuation Analytics",
+      "alt": "Gem-Vault business intelligence analytics view showing valuation summaries",
+      "caption": "Business intelligence analytics dashboard tracking stock valuation and profitability."
     }
   ],
   "assetCredit": "Screenshots captured directly from Ridhaant/Gem-Vault application under Playwright verification."

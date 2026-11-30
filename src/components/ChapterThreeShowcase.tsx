@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { buildUtmUrl } from '../config/site';
 import AlgoStackSimulation from './AlgoStackSimulation';
 import MediaGallery, { type GalleryImageItem } from './MediaGallery';
+import ProjectVideoPlayer from './ProjectVideoPlayer';
+import { SchematicGraphic, type DiagramKind } from './SchematicGraphic';
 import KhetSetuLivePanel from './apps/KhetSetuLivePanel';
 import GemVaultLivePanel from './apps/GemVaultLivePanel';
 import ElectronicsCrmLivePanel from './apps/ElectronicsCrmLivePanel';
@@ -17,10 +19,14 @@ export interface ChapterThreeProject {
   title: string;
   order: number;
   roleMatch: boolean;
+  blueprintOnly: boolean;
   summary: string;
   problemQuestion: string;
   builtQuestion: string;
   resultQuestion: string;
+  whatItDoes: string[];
+  whatItDoesNotDo: string[];
+  verificationSummary: string;
   evidenceMetric: string;
   categories: string[];
   primaryLanguage: string;
@@ -30,8 +36,17 @@ export interface ChapterThreeProject {
   demoUrl?: string;
   demoLabel?: string;
   skillsDemonstrated: string[];
+  video?: {
+    mp4: string;
+    webm: string;
+    vtt: string;
+    poster: string;
+    durationLabel: string;
+    caption: string;
+  };
   visual: {
     kind: 'screenshot' | 'diagram';
+    diagramType?: DiagramKind;
     src?: string;
     width?: number;
     height?: number;
@@ -43,10 +58,11 @@ export interface ChapterThreeProject {
 }
 
 const FILTERS = [
-  'All 8 Projects',
+  'All Systems',
   'Role Match: Python & Systems',
   'Live Interactive Apps',
   'IPC & Compute',
+  'Client & Commercial',
 ] as const;
 
 export default function ChapterThreeShowcase({
@@ -57,7 +73,7 @@ export default function ChapterThreeShowcase({
   basePath: string;
 }) {
   const cleanBase = basePath.replace(/\/$/, '');
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All 8 Projects');
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All Systems');
   const [search, setSearch] = useState('');
   const [utmEnabled, setUtmEnabled] = useState(true);
 
@@ -79,13 +95,19 @@ export default function ChapterThreeShowcase({
     if (filter === 'Role Match: Python & Systems' && !p.roleMatch) return false;
     if (
       filter === 'Live Interactive Apps' &&
-      !['khetsetu', 'gem-vault', 'electronics-crm', 'algostack'].includes(p.slug)
+      !['khetsetu', 'gem-vault', 'electronics-crm', 'algostack', 'om-dehlii-darbar-pos'].includes(p.slug)
     ) {
       return false;
     }
     if (
       filter === 'IPC & Compute' &&
       !p.categories.some((c) => c === 'IPC & Data' || c === 'Vectorized Compute' || c === 'Real-Time Systems')
+    ) {
+      return false;
+    }
+    if (
+      filter === 'Client & Commercial' &&
+      !['gem-vault', 'electronics-crm', 'khetsetu', 'om-dehlii-darbar-pos'].includes(p.slug)
     ) {
       return false;
     }
@@ -110,7 +132,7 @@ export default function ChapterThreeShowcase({
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
-              {f}
+              {f === 'All Systems' ? `All ${projects.length} Systems` : f}
             </button>
           ))}
         </div>
@@ -139,7 +161,7 @@ export default function ChapterThreeShowcase({
             type="button"
             className="btn-danger"
             onClick={() => {
-              setFilter('All 8 Projects');
+              setFilter('All Systems');
               setSearch('');
             }}
           >
@@ -157,13 +179,15 @@ export default function ChapterThreeShowcase({
               <article
                 key={p.slug}
                 id={`project-${p.slug}`}
-                className={`c3-card project-card surface-card ${isFlagship ? 'c3-card-flagship' : ''}`}
+                data-cursor-id={`System // ${p.title}`}
+                className={`c3-card project-card surface-card ${isFlagship ? 'c3-card-flagship' : ''} ${p.blueprintOnly ? 'c3-card-blueprint' : ''}`}
               >
                 <div className="c3-card-head">
                   <div>
                     <div className="c3-badges">
                       {isFlagship && <span className="tag-chip tag-mint">Flagship System</span>}
                       {!isFlagship && p.roleMatch && <span className="tag-chip tag-mint">Python &amp; Systems</span>}
+                      {p.blueprintOnly && <span className="tag-chip tag-amber-chip">Blueprint Only (0 Source Files)</span>}
                       <span className="tag-chip">{p.primaryLanguage}</span>
                       <span className="tag-chip mono-code">{p.evidenceMetric}</span>
                     </div>
@@ -190,42 +214,87 @@ export default function ChapterThreeShowcase({
 
                 {/* Primary Embedded Working Application or Interactive System Runner */}
                 <div className="c3-demo-stage">
-                  {p.slug === 'algostack' && (
-                    <div className="c3-algostack-split">
-                      <AlgoStackSimulation embedded />
-                      <MediaGallery
-                        title={p.title}
-                        items={p.gallery}
-                        basePath={cleanBase}
-                        credit={p.assetCredit}
-                      />
-                    </div>
-                  )}
-
-                  {p.slug === 'khetsetu' && (
-                    <KhetSetuLivePanel repoUrl={repoHref} demoUrl={demoHref} />
-                  )}
-
-                  {p.slug === 'gem-vault' && (
-                    <GemVaultLivePanel repoUrl={repoHref} demoUrl={demoHref} />
-                  )}
-
-                  {p.slug === 'electronics-crm' && (
-                    <ElectronicsCrmLivePanel repoUrl={repoHref} demoUrl={demoHref} />
-                  )}
-
+                  {p.slug === 'algostack' && <AlgoStackSimulation embedded />}
+                  {p.slug === 'khetsetu' && <KhetSetuLivePanel repoUrl={repoHref} demoUrl={demoHref} />}
+                  {p.slug === 'gem-vault' && <GemVaultLivePanel repoUrl={repoHref} demoUrl={demoHref} />}
+                  {p.slug === 'electronics-crm' && <ElectronicsCrmLivePanel repoUrl={repoHref} demoUrl={demoHref} />}
                   {p.slug === 'nexus-price-bus' && <NexusSimulator />}
                   {p.slug === 'vectorsweep' && <VectorSweepSimulator />}
                   {p.slug === 'sentitrade' && <SentiTradeSimulator />}
                   {p.slug === 'sentinelvault' && <SentinelVaultSimulator />}
+                  {p.blueprintOnly && p.visual.diagramType && (
+                    <SchematicGraphic type={p.visual.diagramType} alt={p.visual.alt} />
+                  )}
                 </div>
 
-                {/* Expandable Technical Tradeoffs & Stack Notes (keeps viewport concise) */}
+                {/* Real-Time Video Capture & High-DPI Gallery */}
+                {(p.video || p.gallery.length > 0) && (
+                  <div className="c3-media-block">
+                    {p.video && (
+                      <div className="c3-video-box">
+                        <div className="c3-media-header mono-code">
+                          <span className="c3-media-pill">REAL-TIME DEMO ({p.video.durationLabel})</span>
+                          <span>{p.video.caption}</span>
+                        </div>
+                        <ProjectVideoPlayer
+                          id={p.slug}
+                          title={p.title}
+                          mp4Src={p.video.mp4}
+                          webmSrc={p.video.webm}
+                          vttSrc={p.video.vtt}
+                          posterSrc={p.video.poster}
+                          basePath={cleanBase}
+                        />
+                      </div>
+                    )}
+
+                    {p.gallery.length > 0 && (
+                      <details className="c3-gallery-drawer" open={p.slug === 'algostack' || p.slug === 'om-dehlii-darbar-pos' || p.slug === 'sentinelvault'}>
+                        <summary className="mono-code c3-details-summary">
+                          Inspect {p.gallery.length} High-DPI 1440×900 Verification Screenshots ({p.gallery.map((g) => g.label).join(' · ')})
+                        </summary>
+                        <div className="c3-gallery-inner">
+                          <MediaGallery
+                            title={p.title}
+                            items={p.gallery}
+                            basePath={cleanBase}
+                            credit={p.assetCredit}
+                          />
+                        </div>
+                      </details>
+                    )}
+                  </div>
+                )}
+
+                {/* Brutally Honest Engineering Scope: What It Does vs What It Doesn't Do */}
+                <div className="c3-scope-grid">
+                  <div className="scope-col scope-does">
+                    <div className="mono-label scope-hdr-does">WHAT IT ACTUALLY DOES</div>
+                    <ul>
+                      {p.whatItDoes.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="scope-col scope-doesnt">
+                    <div className="mono-label scope-hdr-doesnt">WHAT IT DOESN&apos;T DO / LIMITS</div>
+                    <ul>
+                      {p.whatItDoesNotDo.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Verification verdict & implementation breakdown */}
                 <details className="c3-details">
                   <summary className="mono-code c3-details-summary">
-                    Implementation notes &amp; stack ({p.skillsDemonstrated.slice(0, 4).join(' · ')})
+                    Verification ledger &amp; stack ({p.skillsDemonstrated.slice(0, 4).join(' · ')})
                   </summary>
                   <div className="c3-details-body">
+                    <p>
+                      <strong>Audit result:</strong> {p.verificationSummary}
+                    </p>
                     <p>
                       <strong>Problem:</strong> {p.problemQuestion}
                     </p>
@@ -233,7 +302,7 @@ export default function ChapterThreeShowcase({
                       <strong>Decision:</strong> {p.builtQuestion}
                     </p>
                     <p>
-                      <strong>Outcome:</strong> {p.resultQuestion}
+                      <strong>Architecture:</strong> {p.resultQuestion}
                     </p>
                   </div>
                 </details>
@@ -347,6 +416,91 @@ export default function ChapterThreeShowcase({
           display: flex;
           flex-direction: column;
           gap: 0.85rem;
+        }
+        .c3-card-blueprint {
+          border-style: dashed;
+          border-color: var(--accent-amber-border);
+        }
+        .tag-amber-chip {
+          color: var(--accent-amber-soft);
+          border-color: var(--accent-amber-border);
+          background: var(--accent-amber-dim);
+        }
+        .c3-media-block {
+          display: flex;
+          flex-direction: column;
+          gap: 0.7rem;
+        }
+        .c3-video-box {
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+        }
+        .c3-media-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.74rem;
+          color: var(--text-secondary);
+        }
+        .c3-media-pill {
+          padding: 0.14rem 0.45rem;
+          border-radius: 4px;
+          background: var(--accent-mint-dim);
+          border: 1px solid var(--accent-mint-border);
+          color: var(--accent-mint);
+          font-weight: 600;
+          font-size: 0.68rem;
+        }
+        .c3-gallery-drawer {
+          border: 1px solid var(--border-subtle);
+          border-radius: var(--radius-sm);
+          padding: 0.55rem 0.75rem;
+          background: var(--bg-elevated);
+        }
+        .c3-gallery-inner {
+          margin-top: 0.65rem;
+        }
+        .c3-scope-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.7rem;
+        }
+        .scope-col {
+          padding: 0.75rem 0.85rem;
+          border-radius: var(--radius-sm);
+          background: var(--bg-elevated);
+          border: 1px solid var(--border-subtle);
+        }
+        .scope-does {
+          border-color: var(--accent-mint-border);
+        }
+        .scope-doesnt {
+          border-color: var(--accent-amber-border);
+          background: var(--accent-amber-dim);
+        }
+        .scope-hdr-does {
+          color: var(--accent-mint);
+          font-size: 0.68rem;
+        }
+        .scope-hdr-doesnt {
+          color: var(--accent-amber-soft);
+          font-size: 0.68rem;
+        }
+        .scope-col ul {
+          margin: 0.4rem 0 0;
+          padding-left: 1.05rem;
+          display: grid;
+          gap: 0.3rem;
+          font-size: 0.8rem;
+          line-height: 1.45;
+          color: var(--text-secondary);
+        }
+        @media (max-width: 720px) {
+          .c3-scope-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
         }
         .c3-details {
           border-top: 1px solid var(--border-subtle);

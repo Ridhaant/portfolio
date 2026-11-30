@@ -2,15 +2,15 @@ export const REPO_SLUG = 'portfolio';
 export const GITHUB_OWNER = 'Ridhaant';
 export const SITE_URL = 'https://ridhaant.github.io';
 export const BASE_PATH = `/${REPO_SLUG}`;
-export const PORTFOLIO_UPDATED_AT = '2026-11-28';
+export const PORTFOLIO_UPDATED_AT = '2026-11-30';
 /** Supply a public PDF under public/resume.pdf and set '/resume.pdf' here when approved for publication. */
 export const RESUME_URL: string | null = null;
 
 export const SITE_META = {
-  author: 'Ridhaant Thackur',
-  roleLine: 'I build real-time systems for market data and trading.',
-  education: 'B.Tech Computer Science & Engineering — LNMIIT Jaipur',
-  credential: 'JEE Mains 97.55 Percentile',
+  author: 'Ridhaant Ajoy Thackur',
+  roleLine: 'Multi-process Python infrastructure, vectorized compute, and commercial full-stack systems.',
+  education: 'B.Tech Computer Science & Engineering — LNMIIT (2022–2026)',
+  credential: 'SWAYAM NPTEL + NVIDIA/NSM AI · JEE Mains 97.55%ile',
   email: 'redantthakur@gmail.com',
   githubUrl: `https://github.com/${GITHUB_OWNER}`,
   linkedinUrl: 'https://linkedin.com/in/ridhaant',

@@ -42,7 +42,7 @@
       "kind": "code"
     },
     {
-      "label": "test_sentitrade.py (17/17 pytest specs)",
+      "label": "test_sentitrade.py (16/17 pytest pass; 1 bullish-keyword failure)",
       "url": "https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/test_sentitrade.py",
       "kind": "test"
     },
@@ -54,33 +54,59 @@
   ],
   "benchmarks": [
     {
-      "label": "Standalone NLP & pipeline test suite",
-      "value": "17 / 17 pytest specs passing in 0.18s",
+      "label": "Pytest verification on unmodified repo",
+      "value": "16 / 17 passed, 1 failed in 0.28s (verified with & without VADER)",
       "backend": "pytest + vaderSentiment 3.3.2",
-      "hardware": "Windows local host, Python 3.13",
-      "workload": "Polarity clamping, domain keywords, FIFO cache wraparound eviction, ZMQ callbacks",
-      "sourceNote": "Measured directly after fixing standalone module import fallback."
+      "hardware": "Windows local host, Python 3.13.3",
+      "workload": "TestAnalyseText::test_bullish_keywords fails ('NEUTRAL' vs expected 'BULLISH')",
+      "sourceNote": "Direct unmodified upstream pytest result (2026-11-30)."
+    },
+    {
+      "label": "Live RSS ingestion & WSGI /intel/ mount",
+      "value": "HTTP 200 (Nifty 25,946.2 · Sensex 84,593.71 · +0.35 BULLISH)",
+      "backend": "Werkzeug DispatcherMiddleware at /intel/ + live RSS feeds",
+      "hardware": "Windows host + headless Chromium",
+      "workload": "Live headlines fetched from Moneycontrol, ET Markets, US Fed, and CNBC World",
+      "sourceNote": "Requires mounting at /intel/ because requests_pathname_prefix='/intel/' is hardcoded."
     }
   ],
-  "updatedAt": "2026-11-26",
+  "whatItDoes": [
+    "Fetches live RSS financial feeds (Moneycontrol, ET Markets, US Fed, CNBC World), hashes URLs into a bounded 10K FIFO dedupe cache, and tags Indian market sectors.",
+    "Emits ZeroMQ PUSH sentiment signals and serves a dark macro & sector heatmap dashboard under `/intel/` (Nifty 25,946.2, Sensex 84,593.71, +0.35 BULLISH observed live)."
+  ],
+  "whatItDoesNotDo": [
+    "Unmodified pytest suite fails 1 of 17 tests (`TestAnalyseText::test_bullish_keywords` scores \"RBI announces rate cut, strong guidance for banking sector\" as `'NEUTRAL'` instead of `'BULLISH'`, even with `vaderSentiment==3.3.2`).",
+    "Running `news_dashboard.py` directly without a WSGI `DispatcherMiddleware` mount at `/intel/` stalls on `'Loading...'` in the browser due to `requests_pathname_prefix='/intel/'`."
+  ],
+  "verificationSummary": "Pytest returned 16 passed / 1 failed (`test_bullish_keywords`) in 0.28s; mounted via DispatcherMiddleware at /intel/, the live RSS & macro UI loaded cleanly (2026-11-30).",
+  "video": {
+    "mp4": "/videos/sentitrade-walkthrough.mp4",
+    "webm": "/videos/sentitrade-walkthrough.webm",
+    "vtt": "/videos/sentitrade-walkthrough.vtt",
+    "poster": "/images/sentitrade-dash.webp",
+    "durationLabel": "5.2s",
+    "caption": "Live Chromium capture of SentiTrade /intel/ mounted via DispatcherMiddleware streaming live RSS headlines and NSE sector heatmap."
+  },
+  "updatedAt": "2026-11-30",
+  "blueprintOnly": false,
   "visual": {
     "kind": "diagram",
     "diagramType": "sentitrade-pipeline",
     "src": "/images/sentitrade-dash.webp",
-    "width": 960,
-    "height": 600,
+    "width": 1440,
+    "height": 900,
     "alt": "SentiTrade /intel/ live web dashboard displaying macro index ribbons, retail social sentiment, sector news heatmap, and economic calendar",
-    "caption": "Live Dash sentiment terminal (/intel/) paired with annotated RSS -> SHA-256 -> VADER -> ZMQ PUSH pipeline diagram.",
+    "caption": "Live Dash sentiment terminal (/intel/) paired with RSS -> SHA-256 -> VADER -> ZMQ PUSH pipeline diagram.",
     "simulated": false
   },
   "gallery": [
     {
       "src": "/images/sentitrade-dash.webp",
-      "width": 960,
-      "height": 600,
+      "width": 1440,
+      "height": 900,
       "label": "/intel/ Terminal",
       "alt": "SentiTrade dark-mode /intel/ dashboard displaying macro indices, 11 sector sentiment heatmap tiles, and RSS news feed panels",
-      "caption": "Local Chromium capture of SentiTrade /intel/ dashboard monitoring NSE banking, IT, pharma, auto, and energy sentiment heatmaps."
+      "caption": "Local 1440x900 capture of SentiTrade /intel/ monitoring live Moneycontrol & ET Markets feeds and NSE sectors."
     }
   ],
   "assetCredit": "Original SVG pipeline diagram derived from sentiment_analyzer.py + verified /intel/ dashboard capture from SentiTrade."

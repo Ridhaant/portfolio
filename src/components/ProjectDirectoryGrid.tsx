@@ -19,6 +19,9 @@ export interface ProjectCardData {
   primaryLanguage: string;
   license: string;
   updatedAt?: string;
+  blueprintOnly?: boolean;
+  hasVideo?: boolean;
+  videoDuration?: string;
   repoUrl: string;
   demoUrl?: string;
   demoLabel?: string;
@@ -42,6 +45,8 @@ const CATEGORIES = [
   'Vectorized Compute',
   'NLP & Security',
   'Full-Stack Apps',
+  'Client & Commercial',
+  'Architecture Blueprint',
 ] as const;
 
 export default function ProjectDirectoryGrid({
@@ -244,10 +249,11 @@ export default function ProjectDirectoryGrid({
                 <div className="card-body">
                   <div className="card-top-meta mono-code">
                     <span>
-                      {p.primaryLanguage} · {p.license === 'MIT' ? 'MIT' : 'Repo'}
+                      {p.primaryLanguage} · {p.license === 'MIT' ? 'MIT' : p.blueprintOnly ? 'Blueprint' : 'Repo'}
+                      {p.hasVideo && p.videoDuration ? ` · ▶ ${p.videoDuration}` : ''}
                     </span>
                     <span className="card-updated">
-                      Updated {p.updatedAt || '2026-11-26'}
+                      Updated {p.updatedAt || '2026-11-30'}
                     </span>
                   </div>
 

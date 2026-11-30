@@ -1,7 +1,7 @@
 {
-  "audited_at": "2026-11-27T03:59:18.589Z",
+  "audited_at": "2026-11-30T08:54:31.060Z",
   "owner": "Ridhaant",
-  "total_owned_public_repos": 11,
+  "total_owned_public_repos": 12,
   "repositories": [
     {
       "name": "AlgoStack",
@@ -43,7 +43,7 @@
       "head_sha": "2e301399ec653705efb62468cd56cf6740abc924",
       "license": null,
       "pushed_at": "2026-11-26T15:55:18Z",
-      "stargazers_count": 0
+      "stargazers_count": 1
     },
     {
       "name": "Gem-Vault",
@@ -57,7 +57,7 @@
       "head_sha": "89298cdd8ce1c2f24483d82fc8702633e3543c32",
       "license": null,
       "pushed_at": "2026-11-26T15:55:00Z",
-      "stargazers_count": 0
+      "stargazers_count": 1
     },
     {
       "name": "Job-Automator",
@@ -71,7 +71,7 @@
       "head_sha": "b7b307f595f27e92baccf7dc96ea071e0c68232e",
       "license": null,
       "pushed_at": "2026-11-26T15:55:07Z",
-      "stargazers_count": 0
+      "stargazers_count": 1
     },
     {
       "name": "khetsetu",
@@ -85,7 +85,7 @@
       "head_sha": "548918842ff0654d9b7521387d48ce6d87ffeb94",
       "license": null,
       "pushed_at": "2026-11-26T15:54:45Z",
-      "stargazers_count": 0
+      "stargazers_count": 1
     },
     {
       "name": "Nexus-Price-Bus",
@@ -100,6 +100,20 @@
       "license": "MIT",
       "pushed_at": "2026-11-26T15:54:50Z",
       "stargazers_count": 1
+    },
+    {
+      "name": "portfolio",
+      "html_url": "https://github.com/Ridhaant/portfolio",
+      "description": "Ridhaant Thackur — Real-Time Market Data & Trading Systems Developer Portfolio",
+      "homepage": "",
+      "language": "TypeScript",
+      "fork": false,
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "555bf8d03c63bbf77e2e315f72a16ff6b9451892",
+      "license": null,
+      "pushed_at": "2026-11-30T08:36:14Z",
+      "stargazers_count": 0
     },
     {
       "name": "Ridhaant",
