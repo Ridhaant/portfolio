@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta
+      name="description"
+      content="Self-hosted identity, secrets and audit trails"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SentinelVault — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="Self-hosted identity, secrets and audit trails"
+    />
+    <title>SentinelVault — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/sentinelvault.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/sentinelvault.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">SentinelVault</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Application security</p>
+          <h1>SentinelVault<span>.</span></h1>
+          <p class="case-intro">
+            A security toolkit for self-hosted applications. It combines
+            tenant-scoped permissions, authenticator-based MFA, encrypted
+            storage and audit history that can be checked for tampering.
+          </p>
+          <p class="case-role">Author of the security layer for AlgoStack</p>
+          <ul class="tags" aria-label="Technology">
+            <li>Python</li>
+            <li>Flask-Login</li>
+            <li>TOTP</li>
+            <li>AES-GCM</li>
+            <li>SQLite</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/SentinelVault"
+              >View GitHub repository</a
+            >
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/sentinelvault-overview.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/sentinelvault-overview.webp"
+                alt="SentinelVault security posture dashboard and architecture summary"
+                loading="eager"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The self-hosted demo summarizes the
+              identity, audit and storage controls.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/sentinelvault-audit.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/sentinelvault-audit.webp"
+                alt="SentinelVault audit integrity and test-entry controls"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The audit demo includes an integrity check
+              and a form for adding sample entries.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/sentinelvault-aes.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/sentinelvault-aes.webp"
+                alt="SentinelVault authenticated encryption interface"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The encryption demo uses sample inputs to
+              illustrate the seal and open workflow.
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>Tenant access</h3>
+              <p>
+                Organization-scoped storage and role permissions support
+                administrator, analyst and read-only access.
+              </p>
+            </article>
+            <article>
+              <h3>Authentication and storage</h3>
+              <p>
+                TOTP enrollment, hashed recovery codes and authenticated
+                encryption support the sign-in and vault workflows.
+              </p>
+            </article>
+            <article>
+              <h3>Integrity checks</h3>
+              <p>
+                A hash-linked audit trail can detect changed entries. A separate
+                secret scanner supports checks before code is committed.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/enterprise_auth.py#L109-L441"
+              >Tenant-scoped authentication</a
+            ><a
+              href="https://github.com/Ridhaant/SentinelVault/blob/a87ae3a9dd53ab938ae16e922ab1c444bf9b7130/test_sentinel.py"
+              >Security test suite</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            Core access and audit flows are documented. The existing project
+            review records an unresolved threshold key-sharing edge case.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="algostack.html"
+            >Next case study · AlgoStack</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

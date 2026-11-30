@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta name="description" content="Bilingual wholesale produce sourcing" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KhetSetu — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="Bilingual wholesale produce sourcing"
+    />
+    <title>KhetSetu — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/khetsetu.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/khetsetu.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">KhetSetu</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Full-stack commerce</p>
+          <h1>KhetSetu<span>.</span></h1>
+          <p class="case-intro">
+            An assisted B2B sourcing app for Indian growers and wholesale
+            buyers. Its English and Hindi pilot supports crop discovery,
+            sourcing requests and quote receipts while a separate API handles
+            commerce logic.
+          </p>
+          <p class="case-role">Full-stack engineer</p>
+          <ul class="tags" aria-label="Technology">
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Cloudflare Workers</li>
+            <li>D1</li>
+            <li>Express</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/khetsetu"
+              >View GitHub repository</a
+            ><a class="button" href="https://ridhaant.github.io/khetsetu/"
+              >Open browser demo</a
+            ><a class="button" href="#walkthrough">Watch walkthrough</a>
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/khetsetu-fresh-catalogue.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/khetsetu-fresh-catalogue.webp"
+                alt="KhetSetu crop catalogue during a local browser run"
+                loading="eager"
+                decoding="async"
+                width="1280"
+                height="800"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The buyer catalogue displays crop, grade
+              and location information for the pilot.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/khetsetu-fresh-hindi.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/khetsetu-fresh-hindi.webp"
+                alt="KhetSetu crop catalogue in Hindi during a local run"
+                loading="lazy"
+                decoding="async"
+                width="1280"
+                height="800"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The same catalogue switches into Hindi in
+              the browser build.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/khetsetu-fresh-receipt.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/khetsetu-fresh-receipt.webp"
+                alt="KhetSetu confirmation panel for a sample sourcing request"
+                loading="lazy"
+                decoding="async"
+                width="1280"
+                height="800"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> Submitting a sample sourcing request
+              generates a receipt in the local pilot.
+            </figcaption>
+          </figure>
+        </div>
+        <section
+          class="walkthrough"
+          id="walkthrough"
+          aria-labelledby="video-title"
+        >
+          <p class="section-label">Recorded demo</p>
+          <h2 id="video-title">From crop discovery to a quote receipt</h2>
+          <p>A recording of the local pilot with sample request details.</p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="../assets/khetsetu-fresh-catalogue.webp"
+            aria-label="From crop discovery to a quote receipt"
+          >
+            <source src="../assets/khetsetu-walkthrough.mp4" type="video/mp4" />
+            <track
+              kind="captions"
+              src="../assets/khetsetu-walkthrough.vtt"
+              srclang="en"
+              label="English"
+              default
+            />
+            <a href="../assets/khetsetu-walkthrough.mp4"
+              >Open the walkthrough video</a
+            >
+          </video>
+          <details class="transcript">
+            <summary>Read the walkthrough</summary>
+            <p>
+              The walkthrough switches the catalogue to Hindi, filters for red
+              onion, opens a pre-filled sourcing request and submits it to
+              receive a local sample receipt.
+            </p>
+          </details>
+        </section>
+
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>Two pilot runtimes</h3>
+              <p>
+                The React client can use a Cloudflare Worker with D1 or the
+                browser store in the static demo. The browser build includes the
+                crop images.
+              </p>
+            </article>
+            <article>
+              <h3>Quote accuracy</h3>
+              <p>
+                Price, transport and packaging components are calculated in
+                integer paise. Version checks detect conflicting updates.
+              </p>
+            </article>
+            <article>
+              <h3>Concurrent inventory</h3>
+              <p>
+                The separate PostgreSQL commerce API sorts row-lock acquisition
+                and retries serialization conflicts to handle concurrent stock
+                reservations.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/apps/api/src/postgres-repository.ts#L16-L94"
+              >PostgreSQL repository</a
+            ><a
+              href="https://github.com/Ridhaant/khetsetu/blob/548918842ff0654d9b7521387d48ce6d87ffeb94/apps/web/src/pilotStore.mjs"
+              >Browser pilot store</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            The public pilot stores requests in the browser. Live payments and
+            native mobile releases sit outside the walkthrough.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="nexus-price-bus.html"
+            >Next case study · Nexus Price Bus</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

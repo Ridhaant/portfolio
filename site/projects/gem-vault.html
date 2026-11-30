@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta
+      name="description"
+      content="A local-first workspace for gemstone merchants"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GemVault — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="A local-first workspace for gemstone merchants"
+    />
+    <title>GemVault — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/gem-vault.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/gem-vault.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">GemVault</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Offline-first ERP</p>
+          <h1>GemVault<span>.</span></h1>
+          <p class="case-intro">
+            A gemstone ERP for packet inventory, valuation and sales. It models
+            carat weights as integers at 0.001 ct precision and gives merchants
+            a browser interface for tracking stock and printing QR labels.
+          </p>
+          <p class="case-role">Lead full-stack engineer</p>
+          <ul class="tags" aria-label="Technology">
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>FastAPI</li>
+            <li>SQLite</li>
+            <li>IndexedDB</li>
+            <li>Canvas</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/Gem-Vault"
+              >View GitHub repository</a
+            ><a class="button" href="https://ridhaant.github.io/Gem-Vault/"
+              >Open browser demo</a
+            ><a class="button" href="#walkthrough">Watch walkthrough</a>
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/gemvault-fresh-inventory.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/gemvault-fresh-inventory.webp"
+                alt="GemVault inventory showing the fictional sample emerald packet in a storage box"
+                loading="eager"
+                decoding="async"
+                width="1450"
+                height="820"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The local inventory demo shows one
+              fictional emerald packet with two stones totaling 4.75 carats. The
+              cost fields are locked.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/gemvault-sales.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/gemvault-sales.webp"
+                alt="GemVault sales, invoicing and approvals workspace"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Demo screenshot</b> The demo separates sales, invoicing, holds
+              and pending approvals.
+            </figcaption>
+          </figure>
+        </div>
+        <section
+          class="walkthrough"
+          id="walkthrough"
+          aria-labelledby="video-title"
+        >
+          <p class="section-label">Recorded demo</p>
+          <h2 id="video-title">
+            From inventory to sales and protected analytics
+          </h2>
+          <p>A recording of the browser demo with sample data.</p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="../assets/gemvault-fresh-inventory.webp"
+            aria-label="From inventory to sales and protected analytics"
+          >
+            <source
+              src="../assets/gem-vault-walkthrough.mp4"
+              type="video/mp4"
+            />
+            <track
+              kind="captions"
+              src="../assets/gem-vault-walkthrough.vtt"
+              srclang="en"
+              label="English"
+              default
+            />
+            <a href="../assets/gem-vault-walkthrough.mp4"
+              >Open the walkthrough video</a
+            >
+          </video>
+          <details class="transcript">
+            <summary>Read the walkthrough</summary>
+            <p>
+              The recorder opens the packet inventory, switches to sales and
+              invoicing, then opens the separate PIN gate for profit and
+              analytics.
+            </p>
+          </details>
+        </section>
+
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>Inventory precision</h3>
+              <p>
+                Integer millicarats preserve parcel weight through partial
+                splits. A TypeScript QR encoder produces printable packet
+                labels.
+              </p>
+            </article>
+            <article>
+              <h3>Offline persistence</h3>
+              <p>
+                The local API stores records in SQLite WAL. The standalone
+                browser build uses IndexedDB so it can demonstrate workflows
+                without the local server.
+              </p>
+            </article>
+            <article>
+              <h3>3D projection</h3>
+              <p>
+                A TypeScript Canvas renderer builds a faceted gem from rotated
+                vertices, projected surfaces, face normals and specular
+                highlights.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/Gem-Vault/blob/89298cdd8ce1c2f24483d82fc8702633e3543c32/frontend/src/Gemstone3D.tsx#L1-L60"
+              >3D gemstone renderer</a
+            ><a
+              href="https://github.com/Ridhaant/Gem-Vault/blob/89298cdd8ce1c2f24483d82fc8702633e3543c32/frontend/src/api.ts#L37-L95"
+              >Browser storage fallback</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            The local deployment uses FastAPI and SQLite. The browser demo uses
+            IndexedDB and keeps its records on the device.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="electronics-crm.html"
+            >Next case study · Soneja Electronics CRM</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta
+      name="description"
+      content="Turn Indian market headlines into structured signals"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SentiTrade — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="Turn Indian market headlines into structured signals"
+    />
+    <title>SentiTrade — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/sentitrade.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/sentitrade.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">SentiTrade</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Applied NLP</p>
+          <h1>SentiTrade<span>.</span></h1>
+          <p class="case-intro">
+            A financial news pipeline that polls RSS feeds, deduplicates
+            articles and scores headlines using VADER and an Indian markets
+            lexicon. It attaches sector tags and sends structured events to
+            downstream workers.
+          </p>
+          <p class="case-role">
+            Author of the standalone extraction from AlgoStack
+          </p>
+          <ul class="tags" aria-label="Technology">
+            <li>Python</li>
+            <li>RSS</li>
+            <li>VADER</li>
+            <li>ZeroMQ</li>
+            <li>pytest</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/SentiTrade"
+              >View GitHub repository</a
+            >
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/sentitrade-dash.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/sentitrade-dash.webp"
+                alt="Sentiment dashboard with pipeline output and market scores"
+                loading="eager"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Dashboard capture</b> The sentiment view surfaces scores and
+              sector tags for downstream inspection.
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>Bounded ingestion</h3>
+              <p>
+                A rolling cache of hashed article URLs suppresses repeated items
+                and caps memory use during continuous polling.
+              </p>
+            </article>
+            <article>
+              <h3>Domain vocabulary</h3>
+              <p>
+                Curated Indian financial terms adjust the initial VADER score
+                and tag sectors, making each output traceable to its matched
+                terms.
+              </p>
+            </article>
+            <article>
+              <h3>Signal delivery</h3>
+              <p>
+                A structured event carries its score, label and sector tags to
+                dashboards or other consumers through ZeroMQ PUSH/PULL.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/sentiment_analyzer.py#L29-L206"
+              >Headline sentiment scoring</a
+            ><a
+              href="https://github.com/Ridhaant/SentiTrade/blob/113cc5c18f820c093a9915e32cc9d3a55227602f/sentitrade.py#L110-L219"
+              >News ingestion pipeline</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            A rule-based sentiment and routing pipeline. Scores depend on
+            headline wording and feed freshness.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="sentinelvault.html"
+            >Next case study · SentinelVault</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

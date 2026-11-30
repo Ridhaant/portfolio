@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta
+      name="description"
+      content="Project evidence and engineering case studies by Ridhaant Thackur, a Mumbai-based software engineer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ridhaant Thackur — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Project evidence and engineering case studies by Ridhaant Thackur, a Mumbai-based software engineer."
+    />
+    <title>Ridhaant Thackur — Software Engineer</title>
+    <link rel="icon" href="assets/mark.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/orbit.js"></script>
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/">
+    <meta property="og:image" content="https://ridhaant.github.io/portfolio/assets/portfolio-preview.jpg">
+  </head>
+  <body class="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a class="wordmark" href="index.html" aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html#work">Work</a><a href="index.html#about">About</a
+          ><a href="resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="index.html#contact">Contact</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="section-label hero-label">
+              <span class="signal-dot"></span> Software engineer · Mumbai
+            </p>
+            <h1 id="hero-title">Ridhaant<br />Thackur<span>.</span></h1>
+            <p class="hero-intro">
+              I build real-time systems for market data and trading, and
+              full-stack software for businesses that depend on it every day.
+            </p>
+            <div class="buttons">
+              <a class="button primary" href="#work">Explore my work</a
+              ><a class="button" href="https://github.com/Ridhaant">GitHub</a>
+            </div>
+          </div>
+          <div class="stage" data-stage>
+            <div class="stage-header">
+              <span>INTERACTIVE 3D SYSTEM</span
+              ><span class="stage-live" data-stage-state>Model view</span>
+            </div>
+            <div class="stage-view">
+              <img
+                class="stage-poster"
+                src="assets/orbit-poster.webp"
+                alt="Three orbital rings around a central core"
+                width="900"
+                height="700"
+                fetchpriority="high"
+              />
+              <canvas
+                data-orbit
+                width="900"
+                height="700"
+                aria-hidden="true"
+              ></canvas>
+              <div class="stage-grid" aria-hidden="true"></div>
+              <div class="stage-axis" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="stage-reticle" aria-hidden="true" data-reticle></div>
+            </div>
+            <div class="stage-info">
+              <p class="stage-selection" data-selection aria-live="polite">
+                All components
+              </p>
+              <p class="stage-helper" data-helper>
+                Hover a ring to identify it. Drag to rotate.
+              </p>
+            </div>
+            <div class="stage-controls" aria-label="3D system components">
+              <button type="button" data-part="0" aria-pressed="true" disabled>
+                All</button
+              ><button
+                type="button"
+                data-part="1"
+                aria-pressed="false"
+                disabled
+              >
+                Ingest</button
+              ><button
+                type="button"
+                data-part="2"
+                aria-pressed="false"
+                disabled
+              >
+                Route</button
+              ><button
+                type="button"
+                data-part="3"
+                aria-pressed="false"
+                disabled
+              >
+                Compute</button
+              ><button
+                type="button"
+                data-part="4"
+                aria-pressed="false"
+                disabled
+              >
+                Core
+              </button>
+              <button
+                type="button"
+                class="motion-control"
+                data-motion
+                aria-pressed="false"
+                disabled
+              >
+                Pause motion
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Portfolio</p>
+              <h2 id="work-title">Selected work<span>.</span></h2>
+            </div>
+            <p>
+              Market infrastructure, business software, and the smaller tools I
+              built to solve problems inside those systems.
+            </p>
+          </div>
+          <div class="projects">
+            <article class="project-card" data-project="algostack">
+              <a class="card-link" href="projects/algostack.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/algostack-live-nse.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="520"
+                  /><span class="media-label">Dashboard capture</span
+                  ><span class="play-indicator" aria-label="Includes video"
+                    >▶</span
+                  >
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Distributed systems</p>
+                  <h3>AlgoStack</h3>
+                  <p>One supervisor for three market engines</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>Python</li>
+                    <li>ZeroMQ</li>
+                    <li>Plotly Dash</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="gem-vault">
+              <a class="card-link" href="projects/gem-vault.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/gemvault-fresh-inventory.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="1450"
+                    height="820"
+                  /><span class="media-label">Demo screenshot</span
+                  ><span class="play-indicator" aria-label="Includes video"
+                    >▶</span
+                  >
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Offline-first ERP</p>
+                  <h3>GemVault</h3>
+                  <p>A local-first workspace for gemstone merchants</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>TypeScript</li>
+                    <li>React</li>
+                    <li>FastAPI</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="electronics-crm">
+              <a class="card-link" href="projects/electronics-crm.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/electronics-crm-dashboard.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="600"
+                  /><span class="media-label">Demo screenshot</span
+                  ><span class="play-indicator" aria-label="Includes video"
+                    >▶</span
+                  >
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Distribution ERP</p>
+                  <h3>Soneja Electronics CRM</h3>
+                  <p>Stock, dealer credit and GST in one workspace</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Vite</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="khetsetu">
+              <a class="card-link" href="projects/khetsetu.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/khetsetu-fresh-catalogue.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="1280"
+                    height="800"
+                  /><span class="media-label">Demo screenshot</span
+                  ><span class="play-indicator" aria-label="Includes video"
+                    >▶</span
+                  >
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Full-stack commerce</p>
+                  <h3>KhetSetu</h3>
+                  <p>Bilingual wholesale produce sourcing</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Cloudflare Workers</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="nexus-price-bus">
+              <a class="card-link" href="projects/nexus-price-bus.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/nexus-benchmark.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="429"
+                  /><span class="media-label">Local verification graphic</span>
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Data infrastructure</p>
+                  <h3>Nexus Price Bus</h3>
+                  <p>A common data path for market ticks</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>Python</li>
+                    <li>ZeroMQ</li>
+                    <li>WebSockets</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="vectorsweep">
+              <a class="card-link" href="projects/vectorsweep.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/vectorsweep-benchmark.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="480"
+                  /><span class="media-label">Local benchmark graphic</span>
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Accelerated computing</p>
+                  <h3>VectorSweep</h3>
+                  <p>Search strategy parameters in parallel</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>Python</li>
+                    <li>NumPy</li>
+                    <li>Numba</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="sentitrade">
+              <a class="card-link" href="projects/sentitrade.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/sentitrade-dash.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="600"
+                  /><span class="media-label">Dashboard capture</span>
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Applied NLP</p>
+                  <h3>SentiTrade</h3>
+                  <p>Turn Indian market headlines into structured signals</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>Python</li>
+                    <li>RSS</li>
+                    <li>VADER</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+            <article class="project-card" data-project="sentinelvault">
+              <a class="card-link" href="projects/sentinelvault.html">
+                <div class="card-visual">
+                  <img
+                    src="assets/sentinelvault-overview.webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="600"
+                  /><span class="media-label">Demo screenshot</span>
+                </div>
+                <div class="card-text">
+                  <p class="section-label">Application security</p>
+                  <h3>SentinelVault</h3>
+                  <p>Self-hosted identity, secrets and audit trails</p>
+                  <ul class="tags" aria-label="Technology">
+                    <li>Python</li>
+                    <li>Flask-Login</li>
+                    <li>TOTP</li>
+                  </ul>
+                  <span class="case-link">Explore case study</span>
+                </div>
+              </a>
+            </article>
+          </div>
+          <details class="repository-note">
+            <summary>Additional GitHub repositories</summary>
+            <ul>
+              <li>
+                <a href="https://github.com/Ridhaant/AlgoStack-Public"
+                  >AlgoStack-Public</a
+                >
+                · White-label project structure
+              </li>
+              <li>
+                <a href="https://github.com/Ridhaant/Job-Automator"
+                  >Job-Automator</a
+                >
+                · Architecture and design diagrams
+              </li>
+              <li>
+                <a href="https://github.com/Ridhaant/Ridhaant"
+                  >Ridhaant/Ridhaant</a
+                >
+                · Profile README
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div>
+            <p class="section-label">About me</p>
+            <h2 id="about-title">I work across<br />the stack<span>.</span></h2>
+          </div>
+          <div>
+            <p class="about-intro">
+              I’m a software engineer based in Mumbai and a 2026 B.Tech graduate
+              in Computer Science and Engineering from LNMIIT. My work spans
+              market feeds, process supervision, accelerated research, and
+              offline-first business software.
+            </p>
+            <p>
+              For me, systems work means thinking through what happens when a
+              feed goes stale, a worker exits, or a shop loses connectivity.
+              Those decisions are what I document in the case studies.
+            </p>
+            <div class="buttons">
+              <a class="button" href="resume.html">Read my résumé</a
+              ><a class="button" href="https://linkedin.com/in/ridhaant"
+                >LinkedIn</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

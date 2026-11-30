@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta name="description" content="A common data path for market ticks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nexus Price Bus — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="A common data path for market ticks"
+    />
+    <title>Nexus Price Bus — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/nexus-price-bus.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/nexus-price-bus.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">Nexus Price Bus</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Data infrastructure</p>
+          <h1>Nexus Price Bus<span>.</span></h1>
+          <p class="case-intro">
+            A market-data service that normalizes incoming prices, filters
+            unchanged ticks and routes the stream to local consumers via ZeroMQ.
+            It maintains a snapshot for readers that need the latest available
+            state.
+          </p>
+          <p class="case-role">
+            Author of the standalone extraction from AlgoStack
+          </p>
+          <ul class="tags" aria-label="Technology">
+            <li>Python</li>
+            <li>ZeroMQ</li>
+            <li>WebSockets</li>
+            <li>yfinance</li>
+            <li>JSON</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/Nexus-Price-Bus"
+              >View GitHub repository</a
+            >
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/nexus-benchmark.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/nexus-benchmark.webp"
+                alt="Nexus graphic with local transport smoke-test results and log excerpts"
+                loading="eager"
+                decoding="async"
+                width="960"
+                height="429"
+            /></a>
+            <figcaption>
+              <b>Local verification graphic</b> A local transport verification
+              from the original portfolio. The measurements apply to that run’s
+              workload.
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>One ingestion layer</h3>
+              <p>
+                Feed adapters centralize equity polling and crypto subscriptions
+                so downstream scanners and dashboards can share normalized data.
+              </p>
+            </article>
+            <article>
+              <h3>Backpressure</h3>
+              <p>
+                Topic routing and bounded ZeroMQ queues keep slow consumers from
+                blocking the publisher.
+              </p>
+            </article>
+            <article>
+              <h3>Safe snapshot reads</h3>
+              <p>
+                The writer builds a complete JSON snapshot in a temporary file
+                and atomically replaces the previous file, so polling readers
+                see complete records.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/nexus_price_bus.py#L85-L218"
+              >Publish/subscribe transport</a
+            ><a
+              href="https://github.com/Ridhaant/Nexus-Price-Bus/blob/b9878c9a379e1b64382a8f6d73cd0d7c4f796019/price_service.py#L221-L254"
+              >Price snapshot service</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            Designed for current-state distribution. Historical tick capture
+            requires a separate append-only store.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="vectorsweep.html"
+            >Next case study · VectorSweep</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

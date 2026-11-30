@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:02.240
+Follow a synthetic price tick through the primary ZeroMQ route.
+
+00:02.240 --> 00:04.100
+Send a new fixture to the simulated crypto consumer.
+
+00:04.100 --> 00:05.660
+Trigger an outage to inspect the atomic JSON fallback.
+
+00:05.660 --> 00:07.640
+Route a sample equity tick through the fallback.
+
+00:07.640 --> 00:10.800
+Restore the primary route.

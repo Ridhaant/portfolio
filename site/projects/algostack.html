@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta
+      name="description"
+      content="One supervisor for three market engines"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AlgoStack — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="One supervisor for three market engines"
+    />
+    <title>AlgoStack — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/failover.css" />
+    <script defer src="../assets/failover.js"></script>
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/algostack.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/algostack.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">AlgoStack</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Distributed systems</p>
+          <h1>AlgoStack<span>.</span></h1>
+          <p class="case-intro">
+            A multi-market research and monitoring platform that coordinates NSE
+            equities, MCX commodities and Binance crypto. Independent workers
+            handle market data, strategy scans and monitoring while a Plotly
+            Dash terminal provides a shared operator view.
+          </p>
+          <p class="case-role">Sole author and systems architect</p>
+          <ul class="tags" aria-label="Technology">
+            <li>Python</li>
+            <li>ZeroMQ</li>
+            <li>Plotly Dash</li>
+            <li>SQLite</li>
+            <li>Docker</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/AlgoStack"
+              >View GitHub repository</a
+            ><a class="button" href="#walkthrough">Watch walkthrough</a
+            ><a class="button" href="#simulation">Try the simulation</a>
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/algostack-live-nse.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/algostack-live-nse.webp"
+                alt="AlgoStack equity dashboard with scanner activity and an open positions panel"
+                loading="eager"
+                decoding="async"
+                width="960"
+                height="520"
+            /></a>
+            <figcaption>
+              <b>Dashboard capture</b> NSE operator view from a recorded
+              application run, showing scanner activity, feed state and the
+              paper-trading monitor.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/algostack-commodity.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/algostack-commodity.webp"
+                alt="AlgoStack commodity market page showing exchange and scanner status"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Dashboard capture</b> The commodity engine has its own market
+              and scanner view.
+            </figcaption>
+          </figure>
+          <figure class="evidence-figure">
+            <a
+              href="../assets/algostack-crypto.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/algostack-crypto.webp"
+                alt="AlgoStack crypto dashboard for the Binance feed"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="600"
+            /></a>
+            <figcaption>
+              <b>Dashboard capture</b> The Binance view follows the same
+              operator layout for a different market.
+            </figcaption>
+          </figure>
+        </div>
+        <section
+          class="walkthrough"
+          id="walkthrough"
+          aria-labelledby="video-title"
+        >
+          <p class="section-label">Recorded demo</p>
+          <h2 id="video-title">
+            How the dashboard handles a feed interruption
+          </h2>
+          <p>
+            A screen recording of the portfolio simulator using synthetic ticks.
+          </p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="../assets/algostack-live-nse.webp"
+            aria-label="How the dashboard handles a feed interruption"
+          >
+            <source
+              src="../assets/algostack-walkthrough.mp4"
+              type="video/mp4"
+            />
+            <track
+              kind="captions"
+              src="../assets/algostack-walkthrough.vtt"
+              srclang="en"
+              label="English"
+              default
+            />
+            <a href="../assets/algostack-walkthrough.mp4"
+              >Open the walkthrough video</a
+            >
+          </video>
+          <details class="transcript">
+            <summary>Read the walkthrough</summary>
+            <p>
+              The recorder starts synthetic ticks, interrupts socket delivery,
+              observes the snapshot fallback and reconnects the stream.
+            </p>
+          </details>
+        </section>
+        <div id="simulation" data-failover></div>
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>Process supervision</h3>
+              <p>
+                The supervisor starts workers in dependency order, limits
+                restart frequency and applies exchange calendars so
+                venue-specific jobs run when they are needed.
+              </p>
+            </article>
+            <article>
+              <h3>Event distribution</h3>
+              <p>
+                Market engines and scanners consume topic-routed ZeroMQ ticks.
+                An atomic JSON snapshot gives local readers access to the latest
+                prices when socket delivery is unavailable.
+              </p>
+            </article>
+            <article>
+              <h3>Operational visibility</h3>
+              <p>
+                The Dash terminal presents market views, scanner activity, risk
+                state and system status in a single interface.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/autohealer.py#L75-L92"
+              >Process supervisor</a
+            ><a
+              href="https://github.com/Ridhaant/AlgoStack/blob/7e8a64009d06d14e5b64d8726a38b9487feeb54c/ipc_bus.py#L66-L100"
+              >ZeroMQ IPC</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            Covers market monitoring, strategy research and simulated execution.
+            The public portfolio documents broker execution as work in progress.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="gem-vault.html"
+            >Next case study · GemVault</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

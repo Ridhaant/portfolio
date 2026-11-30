@@ -1,3 +1,5 @@
+> GitHub Pages serves the [live portfolio](https://ridhaant.github.io/portfolio/) from [`site/`](site/). The sections below document the original Astro implementation.
+
 <div align="center">
 
 <img src="docs/assets/portfolio-3d-hero.svg" alt="Ridhaant Thackur System Trace 3D Architecture Hero" width="100%" />

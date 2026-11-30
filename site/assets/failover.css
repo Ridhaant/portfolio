@@ -1,0 +1,106 @@
+.failover {
+  margin-block: 2.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.failover-header,
+.failover-controls {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.failover-header {
+  justify-content: space-between;
+}
+
+.failover-label,
+.failover-badge,
+.failover-readings dt {
+  font: 400 0.83rem/1.5 var(--mono);
+}
+
+.failover-label,
+.failover-badge {
+  color: var(--accent);
+}
+
+.failover-header h2 {
+  margin-top: 0.32rem;
+  font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+}
+
+.failover-badge {
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 0.23rem 0.55rem;
+}
+
+.failover[data-state="interrupted"] .failover-badge {
+  color: var(--hot);
+}
+
+.failover-guide {
+  max-width: 42rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.failover-readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-block: 1.15rem;
+}
+
+.failover-readings > div {
+  min-width: 0;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--stage, var(--panel));
+}
+
+.failover:not([data-state="interrupted"]) [data-path="stream"] {
+  border-color: var(--accent);
+}
+
+.failover[data-state="interrupted"] [data-path="snapshot"] {
+  border-color: var(--hot);
+}
+
+.failover-readings dt,
+.failover-path-note {
+  color: var(--muted);
+}
+
+.failover-readings dd {
+  margin: 0.2rem 0 0;
+}
+
+.failover-path-note {
+  font-size: 0.85rem;
+}
+
+.failover-result {
+  color: var(--ink);
+}
+
+.failover-controls {
+  margin-top: 0.9rem;
+}
+
+.failover-controls button {
+  background: var(--stage, var(--panel));
+  cursor: pointer;
+}
+
+@media (max-width: 610px) {
+  .failover-readings {
+    grid-template-columns: 1fr;
+  }
+}

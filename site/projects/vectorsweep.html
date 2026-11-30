@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121220" />
+    <meta name="description" content="Search strategy parameters in parallel" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VectorSweep — Ridhaant Thackur" />
+    <meta
+      property="og:description"
+      content="Search strategy parameters in parallel"
+    />
+    <title>VectorSweep — Ridhaant Thackur</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/projects/vectorsweep.html">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/projects/vectorsweep.html">
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Ridhaant Thackur home"
+          ><span>R<span class="wordmark-dot">.</span>T</span
+          ><span class="wordmark-name">Ridhaant<br />Thackur</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#about">About</a
+          ><a href="../resume.html">Résumé</a>
+        </nav>
+        <a class="button header-contact" href="../index.html#contact"
+          >Contact</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="case wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html#work">Work</a><span>/</span
+          ><span aria-current="page">VectorSweep</span>
+        </nav>
+        <header class="case-head">
+          <p class="section-label">Accelerated computing</p>
+          <h1>VectorSweep<span>.</span></h1>
+          <p class="case-intro">
+            A parameter sweep engine that evaluates a grid of trading-strategy
+            settings against an intraday series. Array state and boolean masks
+            let many candidates advance together through each price tick.
+          </p>
+          <p class="case-role">
+            Author of the standalone extraction from AlgoStack
+          </p>
+          <ul class="tags" aria-label="Technology">
+            <li>Python</li>
+            <li>NumPy</li>
+            <li>Numba</li>
+            <li>CuPy</li>
+            <li>CUDA</li>
+          </ul>
+          <div class="buttons">
+            <a
+              class="button primary"
+              href="https://github.com/Ridhaant/VectorSweep"
+              >View GitHub repository</a
+            >
+          </div>
+        </header>
+        <div class="gallery" aria-label="Project visuals">
+          <figure class="evidence-figure">
+            <a
+              href="../assets/vectorsweep-benchmark.webp"
+              aria-label="View full-size image"
+              ><img
+                src="../assets/vectorsweep-benchmark.webp"
+                alt="VectorSweep benchmark with throughput bars and test status"
+                loading="eager"
+                decoding="async"
+                width="960"
+                height="480"
+            /></a>
+            <figcaption>
+              <b>Local benchmark graphic</b> A benchmark from the original
+              portfolio. Performance depends on the dataset, backend and
+              hardware.
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="built" aria-labelledby="built-title">
+          <p class="section-label">Implementation</p>
+          <h2 id="built-title">What I built</h2>
+          <div class="built-grid">
+            <article>
+              <h3>Candidate generation</h3>
+              <p>
+                Decimal increments build a stable threshold grid before
+                numerical arrays take over evaluation.
+              </p>
+            </article>
+            <article>
+              <h3>Vectorized state machine</h3>
+              <p>
+                Broadcast thresholds and Boolean masks update entries, exits and
+                risk state across all candidate variants per tick.
+              </p>
+            </article>
+            <article>
+              <h3>Backend selection</h3>
+              <p>
+                The engine can use CuPy on CUDA hardware, Numba JIT on CPUs or
+                NumPy as the baseline. Candidate rankings combine return, win
+                rate and drawdown.
+              </p>
+            </article>
+          </div>
+          <div class="source-highlights" aria-label="Source highlights">
+            <a
+              href="https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/vectorsweep.py#L52-L287"
+              >Vectorized sweep engine</a
+            ><a
+              href="https://github.com/Ridhaant/VectorSweep/blob/510c7866af4c98cedffc8d7b15b4ac36828f338c/gpu_sweep.py#L8-L250"
+              >GPU sweep implementation</a
+            >
+          </div>
+        </section>
+        <section class="case-scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Project scope</h2>
+          <p>
+            For backtesting and parameter research. CUDA execution requires
+            compatible hardware and software. CPU backends cover other systems.
+          </p>
+        </section>
+        <nav class="case-next" aria-label="More work">
+          <a class="button" href="../index.html#work">All projects</a
+          ><a class="button" href="sentitrade.html"
+            >Next case study · SentiTrade</a
+          >
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-main">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Let’s talk engineering.</h2>
+            <a class="email" href="mailto:redantthakur@gmail.com"
+              >redantthakur@gmail.com</a
+            >
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Ridhaant">GitHub</a
+            ><a href="https://linkedin.com/in/ridhaant">LinkedIn</a
+            ><a href="../resume.html">Résumé</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Ridhaant Thackur · Mumbai, India</span
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
