@@ -8,6 +8,7 @@
 - [React Bits ClickSpark](https://reactbits.dev/animations/click-spark) provides feedback on chapter and failover controls. The integration clamps the first animation frame’s elapsed time to zero or greater.
 - The startup replay adapts the MIT-licensed [Magic UI Terminal from 21st.dev](https://21st.dev/%40dillionverma/components/terminal). Its notice is included in the vendor directory.
 - [Clash Display](https://www.fontshare.com/fonts/clash-display) is served by Fontshare for project headlines. [Supahero](https://supahero.io/) informed the full-screen hero framing.
+- The POS and KhetSetu scenes use the product and produce photographs from their published application catalogues. [Darbar Billing](https://github.com/omsdehliidarbarmithaiwala/Billing) · [KhetSetu](https://github.com/Ridhaant/khetsetu)
 - Third-party notices for the homepage integrations are in [`public/assets/vendor`](public/assets/vendor/). The project models, materials, and shaders were created for this portfolio.
 
 This portfolio (`https://ridhaant.github.io/portfolio/`) uses the following packages, fonts, and project assets:

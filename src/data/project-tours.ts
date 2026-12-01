@@ -30,8 +30,8 @@ export const projectTours: ProjectTour[] = [
       },
       {
         label: 'Price', title: 'A tick changes the picture.', shot: .25, layer: 'price',
-        description: 'Follow a sequence of sample prices. Each event has a symbol, a price, and a sequence number. The chart advances with the scroll position.',
-        details: ['The quote path begins at a market adapter.', 'The walkthrough uses sample prices. AlgoStack’s execution ledger is simulated.'],
+        description: 'Follow a sample tick as it crosses Buy Above. AlgoStack detects the crossing and routes the alert to Telegram in the replay.',
+        details: ['Buy Above, Sell Below, and First Target each have a separate level on the chart.', 'Keep scrolling to reach the first target, or replay the crossing from the chart.'],
       },
       {
         label: 'Route', title: 'One format for every feed.', shot: .5,
@@ -80,9 +80,9 @@ export const projectTours: ProjectTour[] = [
         details: ['GemWorld is the visual tour of my GemVault project. The model introduces the workflow, and the later screens use a fictional inventory packet.'],
       },
       {
-        label: 'Facets', title: 'Inspect the facets.',
-        description: 'The renderer draws an actual faceted mesh. As the camera moves, the cut changes which surfaces reflect the light.',
-        details: ['The GemVault app also includes a TypeScript Canvas gemstone renderer, with projected faces and specular highlights.'],
+        label: 'Fold', title: 'Fold the paper around the stone.',
+        description: 'The same diamond moves down into an open paper packet. The folds close around it as you scroll.',
+        details: ['The folded packet keeps the loose stone enclosed before a label is applied.'],
       },
       {
         label: 'Label', title: 'Give the packet an identity.', layer: 'qr',
@@ -137,7 +137,7 @@ export const projectTours: ProjectTour[] = [
   },
   {
     id: 'darbar-pos', model: 'pos', name: 'Om’s Dehlii Darbar POS', field: 'Counter billing',
-    poster: '/assets/tour-pos-poster.webp', dashboard: '/images/billing-pos-active.webp',
+    poster: '/assets/tour-retail-pos-poster.webp', dashboard: '/images/billing-pos-active.webp',
     steps: [
       {
         label: 'Counter', title: 'A busy sweets counter.',
@@ -164,7 +164,7 @@ export const projectTours: ProjectTour[] = [
   },
   {
     id: 'khetsetu', model: 'khet', name: 'KhetSetu', field: 'Produce sourcing',
-    poster: '/assets/tour-khet-poster.webp', dashboard: '/images/khetsetu-catalogue.webp',
+    poster: '/assets/tour-retail-khet-poster.webp', dashboard: '/images/khetsetu-catalogue.webp',
     steps: [
       { label: 'Browse', title: 'Start at the produce market.', description: 'A wholesale buyer browses crops by variety and origin in English or Hindi.', details: ['The catalogue displays product, grade, and location information.'] },
       { label: 'Choose', title: 'Choose a crop and quantity.', description: 'A crop selection prefills a sourcing request so the buyer can specify needs without retyping product details.', details: ['Price, freight, and packaging can be kept as separate quote components.'] },
@@ -174,10 +174,10 @@ export const projectTours: ProjectTour[] = [
   },
   {
     id: 'job-automator', model: 'blueprint', name: 'Job-Automator', field: 'Architecture blueprint',
-    poster: '/assets/tour-blueprint-poster.webp',
+    poster: '/assets/tour-retail-blueprint-poster.webp',
     steps: [
       { label: 'Queue', title: 'Design the queue first.', description: 'This public architecture blueprint maps how structured tasks would enter a worker queue.', details: ['The public repository contains the documentation and diagrams.'] },
-      { label: 'Route', title: 'Map the worker boundaries.', description: 'The diagram separates matching, scheduling, and provider selection so that retry behavior can be reasoned about independently.', details: ['The public design describes provider fallback and deduplication.'] },
+      { label: 'Route', title: 'Split the work into routes.', description: 'Follow the branching diagram from the queue to matching, provider selection, deduplication, and a review step.', details: ['The blueprint shows how a fallback path can take over and where a duplicate would be held.'] },
       { label: 'Scope', title: 'Review the blueprint.', description: 'The case study documents the proposed architecture and the files a reviewer can inspect.', details: ['The public repository provides an architecture specification. Executable source is outside the published scope.'], links: [{ label: 'Read the architecture case study', href: '/projects/job-automator/' }] },
     ],
   },

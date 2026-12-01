@@ -90,11 +90,23 @@ const engineeringTraces = [
           ))}
         </div>
 
-        {project.model === 'algo' && <div class="tour-float tour-market" data-tour-layer="price">
-          <div class="tour-float-top"><span>Sample feed</span><span data-price-sequence>08340</span></div>
+        {project.model === 'algo' && <div class="tour-float tour-market" data-tour-layer="price" data-algostack-price>
+          <div class="tour-float-top">
+            <span>Sample tick <b data-price-sequence>08340</b></span>
+            <div class="market-actions"><button type="button" data-price-levels aria-pressed="true">Levels</button><button type="button" data-price-replay>Replay crossing</button></div>
+          </div>
           <div class="tour-market-value"><strong data-price-value>₹124.80</strong><span>DEMO</span></div>
-          <canvas width="690" height="315" data-price-trace aria-label="Chart of sample prices advancing as you scroll" role="img"></canvas>
-          <p>Each pulse represents a new sample tick.</p>
+          <ul class="market-levels" aria-label="Sample trigger levels">
+            <li><i data-market-level="buy"></i>Buy Above <strong>₹125.00</strong></li>
+            <li><i data-market-level="sell"></i>Sell Below <strong>₹124.72</strong></li>
+            <li><i data-market-level="target"></i>First Target <strong>₹125.24</strong></li>
+          </ul>
+          <canvas width="690" height="252" data-price-trace aria-label="Sample price line with Buy Above, Sell Below, and First Target levels" role="img"></canvas>
+          <div class="market-alert-route" aria-label="Sample alert path from the quote feed through AlgoStack to Telegram">
+            <span>Quote feed</span><i aria-hidden="true"></i><span>AlgoStack</span><i aria-hidden="true"></i><span>Telegram</span>
+          </div>
+          <p class="market-signal" data-price-signal role="status">Waiting for a crossing</p>
+          <p class="market-telegram" data-telegram-message hidden><b>Telegram replay</b> DEMO crossed Buy Above ₹125.00 at ₹125.02.</p>
         </div>}
 
         {project.model === 'algo' && <div class="tour-float tour-sweep" data-tour-layer="sweep">
@@ -122,6 +134,10 @@ const engineeringTraces = [
           <div class="tour-float-top"><span>QR resolved</span><span>Sample packet</span></div>
           <h3>DEMO-EM-001</h3>
           <dl><div><dt>Stone</dt><dd>Sample emerald</dd></div><div><dt>Weight</dt><dd>4.750 ct</dd></div><div><dt>Pieces</dt><dd>2</dd></div><div><dt>Storage</dt><dd>Demo Box</dd></div></dl>
+          <figure class="tour-packet-picture">
+            <img src={withBase('/images/gemworld-tour-inventory.webp')} width="1450" height="820" alt="GemVault interface showing the DEMO-EM-001 sample emerald packet in its storage box" loading="lazy">
+            <figcaption>Sample packet in GemVault</figcaption>
+          </figure>
           <a class="story-button" href={withBase('/sample-packet/')}>View sample record</a>
         </div>}
 

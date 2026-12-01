@@ -5,30 +5,31 @@ const mix = (a, b, ratio) => a + (b - a) * ratio;
 const ease = (x) => x * x * (3 - 2 * x);
 
 const POS_SHOTS = [
-  { eye: [3.4, 3.45, 6.1], look: [-0.56, 0.64, 0.3], shift: 0.29 },
-  { eye: [2.55, 2.35, 5.25], look: [0.12, 0.86, 0], shift: 0.28 },
+  { eye: [2.65, 3.26, 5.90], look: [-0.86, 0.99, 0.12], shift: 0.29 },
+  { eye: [2.66, 2.56, 5.43], look: [-0.31, 0.91, 0.05], shift: 0.28 },
   { eye: [4.42, 2.65, 4.55], look: [1.30, 0.76, 0.42], shift: 0.26 },
   { eye: [4.0, 3.28, 5.65], look: [0.87, 0.79, 0.29], shift: 0.29 },
 ];
 
 const KHET_SHOTS = [
-  { eye: [3.3, 3.65, 6.6], look: [-0.45, 0.66, 0.23], shift: 0.32 },
-  { eye: [2.30, 2.9, 5.52], look: [-0.04, 0.90, 0.18], shift: 0.31 },
+  { eye: [2.52, 3.30, 6.75], look: [-0.50, 0.92, 0.36], shift: 0.32 },
+  { eye: [2.25, 2.63, 5.84], look: [-0.13, 0.97, 0.26], shift: 0.31 },
   { eye: [3.25, 2.52, 4.7], look: [0.55, 1.03, 0.03], shift: 0.27 },
   { eye: [3.95, 2.85, 5.3], look: [1.03, 0.93, 0.46], shift: 0.29 },
 ];
 
 const BLUEPRINT_SHOTS = [
-  { eye: [3.25, 3.85, 6.9], look: [-0.98, 0.21, 0], shift: 0.29 },
-  { eye: [2.85, 4.6, 5.7], look: [-0.23, 0.37, 0], shift: 0.28 },
-  { eye: [4.28, 4.2, 5.9], look: [1.02, 0.37, 0], shift: 0.27 },
-  { eye: [4.02, 4.55, 6.35], look: [0.37, 0.31, 0], shift: 0.29 },
+  { eye: [3.2, 5.75, 9.35], look: [0.04, 0.28, 0.15], shift: 0.26 },
+  { eye: [3.25, 5.9, 7.7], look: [-0.43, 0.26, -0.30], shift: 0.28 },
+  { eye: [4.25, 5.8, 7.25], look: [0.82, 0.25, 0], shift: 0.27 },
+  { eye: [4.13, 5.75, 8.15], look: [0.77, 0.31, 0.15], shift: 0.29 },
 ];
 
-function visualKit(scene) {
+function visualKit(scene, ready) {
   const unitBox = new T.BoxGeometry(1, 1, 1);
   const unitSphere = new T.SphereGeometry(1, 18, 14);
   const textures = new Set();
+  let acceptsAssets = true;
 
   function solid(color, metalness = 0.24, roughness = 0.49) {
     return new T.MeshStandardMaterial({ color, metalness, roughness });
@@ -88,6 +89,21 @@ function visualKit(scene) {
     return object(parent, new T.PlaneGeometry(...dimensions), material, at);
   }
 
+  function photo(slug, load) {
+    const source = new URL(`../images/tour-retail-${slug}.webp`, import.meta.url);
+    new T.TextureLoader().load(source.href, (map) => {
+      if (!acceptsAssets) {
+        map.dispose();
+        return;
+      }
+      map.colorSpace = T.SRGBColorSpace;
+      map.anisotropy = 4;
+      textures.add(map);
+      load(map);
+      ready();
+    }, undefined, () => {});
+  }
+
   function line(ctx, value, x, y, size, color, weight = 600, family = 'system-ui, sans-serif') {
     ctx.fillStyle = color;
     ctx.font = `${weight} ${size}px ${family}`;
@@ -122,19 +138,20 @@ function visualKit(scene) {
     mesh.material.needsUpdate = true;
   }
 
-  return { solid, emissive, object, box, sphere, cylinder, slab, texture, panel, line, floor, moveTex, textures };
+  return { solid, emissive, object, box, sphere, cylinder, slab, texture, panel, photo, line, floor, moveTex, textures, stopAssets: () => { acceptsAssets = false; } };
 }
 
 function posScene(scene, k) {
-  const { solid, emissive, object, box, cylinder, slab, texture, panel, line, floor, moveTex } = k;
+  const { solid, emissive, object, box, cylinder, slab, texture, panel, photo, line, floor, moveTex } = k;
   const walnut = solid('#684132', 0.13, 0.67);
   const dark = solid('#1d1b21', 0.33, 0.51);
   const bronze = solid('#9d6041', 0.39, 0.42);
   const warm = solid('#d3a375', 0.52, 0.33);
   const steel = solid('#c7bdad', 0.72, 0.29);
-  const skin = solid('#e8a24f', 0.06, 0.58);
-  const fold = solid('#9e582b', 0.06, 0.55);
-  const syrup = solid('#f0c975', 0.05, 0.65);
+  const skin = solid('#f0dab1', 0.025, 0.66);
+  const syrup = solid('#edc787', 0.025, 0.64);
+  const silverLeaf = solid('#e6ddd7', 0.65, 0.47);
+  const pistachio = solid('#689047', 0.04, 0.56);
   const jade = emissive('#88f6b7');
   floor('#845f55', '#b8543e');
 
@@ -151,17 +168,56 @@ function posScene(scene, k) {
   cylinder(scale, 0.77, 0.81, 0.070, [0, 0.363, -0.08], warm);
   cylinder(scale, 0.69, 0.72, 0.049, [0, 0.407, -0.08], steel);
 
-  const modakGeometry = new T.LatheGeometry([[0, 0], [0.17, 0.012], [0.225, 0.08], [0.223, 0.15], [0.177, 0.229], [0.116, 0.31], [0.045, 0.38], [0, 0.426]].map(([x, y]) => new T.Vector2(x, y)), 24);
-  for (const [i, point] of [[-0.33, 0.43, -0.17], [0.09, 0.43, -0.30], [0.33, 0.43, 0.03], [-0.12, 0.43, 0.18]].entries()) {
-    object(scale, modakGeometry, i === 3 ? syrup : skin, point, [0.92, 0.85 + i * 0.045, 0.92]);
-    for (let ridge = 0; ridge < 10; ridge++) {
-      const a = ridge * Math.PI * 0.2 + i * 0.13;
-      const [x, y, z] = point;
-      const bead = k.sphere(scale, [0.017, 0.114, 0.018], [x + Math.cos(a) * 0.14, y + 0.18, z + Math.sin(a) * 0.14], fold);
-      bead.rotation.z = Math.cos(a) * 0.39;
-      bead.rotation.x = -Math.sin(a) * 0.39;
+  const grain = texture(192, 192, (ctx, w, h) => {
+    ctx.fillStyle = '#d3cab9'; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 3700; i++) {
+      ctx.fillStyle = i % 4 ? '#f5e7ca41' : '#91764836';
+      ctx.fillRect((i * 13627 % 6151) / 6151 * w, (i * 11197 % 4987) / 4987 * h, 1 + (i % 3) * 0.45, 1 + (i % 7) * 0.19);
     }
+  });
+  grain.wrapS = grain.wrapT = T.RepeatWrapping;
+  for (const material of [skin, syrup]) {
+    material.map = grain;
+    material.bumpMap = grain;
+    material.bumpScale = 0.032;
   }
+  const profile = [[0, 0], [0.13, 0.005], [0.185, 0.023], [0.217, 0.067], [0.229, 0.107], [0.225, 0.154], [0.206, 0.199], [0.173, 0.242], [0.13, 0.279], [0.095, 0.313], [0.069, 0.342], [0.054, 0.368], [0.036, 0.396], [0.023, 0.423], [0, 0.443]];
+  const modakGeometry = new T.LatheGeometry(profile.map(([x, y]) => new T.Vector2(x, y)), 84);
+  const points = modakGeometry.attributes.position;
+  for (let i = 0; i < points.count; i++) {
+    const y = points.getY(i), x = points.getX(i), z = points.getZ(i);
+    const angle = Math.atan2(x, z);
+    const contour = 1 + 0.078 * Math.pow(Math.max(0, Math.sin(Math.PI * y / 0.443)), 0.65) * Math.cos(14 * angle + y * 1.29);
+    points.setXYZ(i, x * contour, y, z * contour);
+  }
+  modakGeometry.computeVertexNormals();
+  const foilGeometry = new T.IcosahedronGeometry(1, 1);
+  for (const [i, point] of [[-0.33, 0.43, -0.17], [0.09, 0.43, -0.30], [0.33, 0.43, 0.03], [-0.12, 0.43, 0.18]].entries()) {
+    const factor = 0.85 + i * 0.045;
+    const [x, y, z] = point;
+    object(scale, modakGeometry, i === 3 ? syrup : skin, point, [0.92, factor, 0.92]).rotation.y = i * -0.37;
+    const garnish = k.sphere(scale, [0.066, 0.012, 0.025], [x, y + 0.441 * factor, z], pistachio);
+    garnish.rotation.set(0.36, i * 0.73, 0.18);
+    const fleck = object(scale, foilGeometry, silverLeaf, [x + 0.040, y + 0.33 * factor, z + 0.054], [0.039, 0.034, 0.012]);
+    fleck.rotation.set(0.24, i * 0.39, i * 0.21);
+  }
+
+  const catalog = new T.Group();
+  catalog.position.set(-2.02, 0.26, -0.91);
+  catalog.rotation.set(-0.07, 0.09, 0);
+  scene.add(catalog);
+  slab(catalog, 1.65, 0.61, 0.08, [0, 0.01, 0], dark);
+  box(catalog, [2.03, 1.96, 0.093], [0, 0.99, 0], bronze);
+  const samplePhoto = panel(catalog, [1.87, 1.60], [0, 1.13, 0.052], null);
+  samplePhoto.visible = false;
+  const productMaps = [null, null];
+  photo('malai-modak', (map) => { productMaps[0] = map; });
+  photo('modak-box', (map) => { productMaps[1] = map; });
+  const productLabel = texture(560, 90, (ctx, w, h) => {
+    ctx.fillStyle = '#30211b'; ctx.fillRect(0, 0, w, h);
+    line(ctx, 'DARBAR PRODUCT CATALOG', 28, 59, 35, '#f5cc91', 720, 'monospace');
+  });
+  panel(catalog, [1.87, 0.29], [0, 0.18, 0.055], productLabel);
 
   box(scale, [1.31, 0.30, 0.032], [0, 0.166, 0.884], bronze);
   const readoutMaps = ['Ready', '500 g'].map((caption) => texture(384, 132, (ctx, w, h) => {
@@ -225,6 +281,13 @@ function posScene(scene, k) {
     const chapter = clamp(Math.round(phase), 0, 3);
     moveTex(screen, chapter === 3 && dashboard ? dashboard : counterMaps[chapter]);
     moveTex(readout, readoutMaps[chapter === 0 ? 0 : 1]);
+    const productMap = productMaps[chapter === 0 ? 0 : 1] ?? productMaps[0];
+    samplePhoto.visible = Boolean(productMap);
+    if (productMap) moveTex(samplePhoto, productMap);
+    const closing = ease(clamp((phase - 1.2) / 0.62));
+    catalog.position.y = 0.26 - 0.68 * closing;
+    catalog.rotation.x = -0.07 - 0.31 * closing;
+    catalog.visible = closing < 0.99;
     const length = mix(0.09, 0.94, ease(clamp((phase - 1.36) / 0.77)));
     receipt.scale.y = length;
     receipt.position.y = 0.785;
@@ -234,23 +297,20 @@ function posScene(scene, k) {
 }
 
 function khetScene(scene, k) {
-  const { solid, box, sphere, slab, texture, panel, line, floor, moveTex } = k;
+  const { solid, box, slab, texture, panel, photo, line, floor, moveTex } = k;
   const board = solid('#4d3b2c', 0.13, 0.69);
   const wood = solid('#92623c', 0.08, 0.72);
   const woodLight = solid('#b78953', 0.14, 0.66);
   const woodDark = solid('#654629', 0.10, 0.73);
   const metal = solid('#354d3b', 0.21, 0.39);
   const bezel = solid('#111f1b', 0.45, 0.32);
-  const fruit = [solid('#d1483e', 0.06, 0.58), solid('#783447', 0.11, 0.46), solid('#d19b35', 0.09, 0.54)];
-  const leaves = solid('#528247', 0.08, 0.71);
-  const rootStem = solid('#b78869', 0.04, 0.75);
-  const onionGeometry = new T.LatheGeometry([[0, -0.14], [0.08, -0.13], [0.136, -0.08], [0.149, -0.013], [0.129, 0.065], [0.076, 0.119], [0.037, 0.168], [0, 0.183]].map(([x, y]) => new T.Vector2(x, y)), 20);
+  const stock = solid('#d3c4a3', 0.08, 0.64);
   floor('#5b7656', '#568a41');
   slab(scene, 6.5, 3.68, 0.14, [0, 0.03, 0.05], board, 0.19);
   slab(scene, 6.41, 3.60, 0.046, [0, 0.19, 0.05], metal, 0.18);
   box(scene, [5.5, 0.033, 0.04], [0, 0.125, 1.91], woodLight);
 
-  function crate(position, angle, type) {
+  function crate(position, angle, crop) {
     const group = new T.Group();
     group.position.set(...position);
     group.rotation.y = angle;
@@ -263,22 +323,32 @@ function khetScene(scene, k) {
     for (const z of [-0.49, 0.49]) {
       for (let i = 0; i < 3; i++) box(group, [1.30, 0.094, 0.065], [0, 0.11 + i * 0.143, z], i % 2 ? wood : woodLight);
     }
-    for (let i = 0; i < 8; i++) {
-      const x = -0.45 + (i % 4) * 0.289;
-      const z = -0.23 + Math.floor(i / 4) * 0.43;
-      const y = 0.32 + 0.039 * Math.sin(i * 5.1);
-      const dimensions = type === 2 ? [0.172, 0.18, 0.14] : [0.146, 0.142 + (type === 1 ? 0.022 : 0), 0.146];
-      const crop = type === 1 ? k.object(group, onionGeometry, fruit[type], [x, y, z]) : sphere(group, dimensions, [x, y, z], fruit[type]);
-      crop.rotation.z = Math.sin(i * 0.6) * 0.29;
-      const stem = sphere(group, [0.033, 0.026, 0.032], [x, y + dimensions[1] - 0.009, z], type === 1 ? rootStem : leaves);
-      stem.rotation.z = i * 0.47;
+    const display = new T.Group();
+    display.position.set(0, crop.height ?? 0.39, 0.04);
+    display.rotation.set(-0.18, 0, 0);
+    group.add(display);
+    if (crop.height) {
+      for (const x of [-0.55, 0.55]) box(group, [0.045, 0.48, 0.061], [x, 0.63, 0.04], woodDark);
     }
+    box(display, [1.42, 1.16, 0.055], [0, 0.56, 0], stock);
+    const plate = panel(display, [1.29, 0.90], [0, 0.656, 0.03], null);
+    plate.visible = false;
+    photo(crop.slug, (map) => {
+      plate.visible = true;
+      moveTex(plate, map);
+    });
+    const name = texture(450, 82, (ctx, w, h) => {
+      ctx.fillStyle = '#273e28'; ctx.fillRect(0, 0, w, h);
+      line(ctx, crop.name, 19, 53, 36, '#eff1d8', 750);
+      ctx.fillStyle = crop.accent; ctx.fillRect(407, 30, 18, 18);
+    });
+    panel(display, [1.29, 0.185], [0, 0.10, 0.031], name);
     return group;
   }
 
-  const tomatoes = crate([-2.12, 0.25, 0.62], -0.12, 0);
-  const onions = crate([-0.68, 0.25, 0.63], 0.09, 1);
-  const mangoes = crate([-1.41, 0.25, -0.69], -0.18, 2);
+  const tomatoes = crate([-2.32, 0.25, 0.64], -0.12, { slug: 'tomato', name: 'Tomato', accent: '#e2765f' });
+  const onions = crate([-0.76, 0.25, 0.75], 0.06, { slug: 'onion', name: 'Red onion', accent: '#c47787' });
+  const mangoes = crate([-1.57, 0.25, -0.86], -0.17, { slug: 'mango', name: 'Mango', accent: '#ecbf63', height: 0.82 });
 
   const device = new T.Group();
   device.position.set(1.01, 0.28, -0.17);
@@ -341,8 +411,8 @@ function khetScene(scene, k) {
     const picked = ease(clamp(1 - Math.abs(phase - 1.15) * 0.94));
     onions.position.y = 0.25 + 0.32 * picked;
     onions.rotation.x = -0.11 * picked;
-    tomatoes.position.x = -2.12 - 0.21 * picked;
-    mangoes.position.z = -0.69 - 0.11 * picked;
+    tomatoes.position.x = -2.32 - 0.21 * picked;
+    mangoes.position.z = -0.86 - 0.11 * picked;
     const rise = ease(clamp((phase - 2.26) / 0.64));
     receipt.visible = rise > 0.01;
     receipt.position.set(2.25 + 0.13 * rise, 0.36 + 0.81 * rise + Math.sin(clock * 1.1) * 0.027 * rise, 0.70);
@@ -352,53 +422,112 @@ function khetScene(scene, k) {
 }
 
 function blueprintScene(scene, k) {
-  const { solid, emissive, box, slab, texture, panel, line, floor } = k;
-  const frame = solid('#51476c', 0.39, 0.45);
-  const dark = solid('#1d2033', 0.36, 0.47);
-  const violet = emissive('#a895ee');
-  const light = emissive('#e8d3ff');
+  const { solid, emissive, box, object, slab, texture, panel, line, floor } = k;
+  const bezel = solid('#27213b', 0.39, 0.45);
+  const dark = solid('#12182d', 0.32, 0.47);
+  const plateMetal = solid('#454064', 0.53, 0.39);
+  const fastener = solid('#8996bd', 0.52, 0.36);
+  const purple = '#b7aeff', azure = '#90ccfc', copper = '#ffb780', green = '#9ee6c6', red = '#f98f9d';
   floor('#675883', '#7260b9');
+  slab(scene, 9.2, 4.9, 0.07, [0.16, -0.027, 0.06], dark, 0.25);
+  const plateGrid = new T.GridHelper(10, 46, '#61547d', '#61547d');
+  plateGrid.position.set(0.19, 0.065, 0.06);
+  plateGrid.scale.z = 0.49;
+  plateGrid.material.transparent = true;
+  plateGrid.material.opacity = 0.29;
+  scene.add(plateGrid);
+
+  const title = texture(700, 128, (ctx, w, h) => {
+    ctx.fillStyle = '#19172a'; ctx.fillRect(0, 0, w, h);
+    line(ctx, 'JOB-AUTOMATOR', 28, 53, 44, '#ede7fb', 750, 'monospace');
+    line(ctx, 'ARCHITECTURE BLUEPRINT', 28, 102, 29, purple, 650, 'monospace');
+  });
+  panel(scene, [3.22, 0.60], [-1.45, 0.66, -2.03], title);
+  box(scene, [3.26, 0.055, 0.16], [-1.45, 0.33, -2.06], plateMetal);
 
   const layout = [
-    ['INPUT', 'Saved criteria', -2.4, 0.03],
-    ['QUEUE', 'Worker dispatch', -0.71, 0.03],
-    ['MATCH', 'Provider fallback', 1.02, -0.74],
-    ['LEDGER', 'Review + dedup', 2.68, 0.61],
+    { label: 'INPUT', detail: 'Listing criteria', x: -3.32, z: 0.29, accent: azure, stage: 0, chips: 2 },
+    { label: 'QUEUE', detail: 'Async dispatch', x: -1.72, z: 0.29, accent: purple, stage: 0, chips: 4 },
+    { label: 'MATCH', detail: 'Semantic scoring', x: -0.18, z: -0.87, accent: purple, stage: 1, chips: 3 },
+    { label: 'FALLBACK', detail: 'Provider route', x: -0.16, z: 1.43, accent: copper, stage: 1, chips: 2 },
+    { label: 'HASH', detail: 'Dedup ledger', x: 1.57, z: 0.31, accent: copper, stage: 2, chips: 3 },
+    { label: 'ALREADY SEEN', detail: 'Hold duplicate', x: 3.37, z: 1.35, accent: red, stage: 2, chips: 1 },
+    { label: 'REVIEW', detail: 'Inspect outcome', x: 3.37, z: -0.91, accent: green, stage: 3, chips: 2 },
   ];
-  const boards = [];
-  for (const [label, detail, x, z] of layout) {
+
+  const boards = layout.map(({ label, detail, x, z, accent, stage, chips }) => {
     const group = new T.Group();
+    group.position.set(x, 0.085, z);
     scene.add(group);
-    group.position.set(x, 0.03, z);
-    slab(group, 1.48, 1.18, 0.065, [0, 0, 0], frame, 0.18);
-    slab(group, 1.33, 1.04, 0.25, [0, 0.08, 0], dark, 0.11);
-    box(group, [1.07, 0.017, 0.027], [0, 0.383, 0.43], violet);
-    const map = texture(420, 185, (ctx, w, h) => {
-      ctx.fillStyle = '#251d38'; ctx.fillRect(0, 0, w, h);
-      line(ctx, label, 22, 76, 58, '#edd7ff', 760, 'monospace');
-      line(ctx, detail, 24, 137, 32, '#bfb0eb', 650);
-    });
-    const screen = panel(group, [1.12, 0.51], [0, 0.381, -0.12], map);
-    screen.rotation.x = -Math.PI / 2;
-    boards.push(group);
-  }
-
-  const route = new T.CatmullRomCurve3(layout.map(([, , x, z]) => new T.Vector3(x, 0.12, z)), false, 'centripetal');
-  for (let i = 0; i < 25; i++) {
-    const position = route.getPointAt(i / 24);
-    const tangent = route.getTangentAt(i / 24);
-    const segment = box(scene, [0.12, 0.018, 0.02], [position.x, 0.10, position.z], violet);
-    segment.rotation.y = -Math.atan2(tangent.z, tangent.x);
-  }
-  const token = k.sphere(scene, [0.07, 0.07, 0.07], [-2.4, 0.45, 0.03], light);
-
-  return (phase) => {
-    for (const [i, board] of boards.entries()) {
-      const elevation = ease(clamp(1 - Math.abs(phase - i) * 0.87));
-      board.position.y = 0.03 + elevation * 0.26;
+    slab(group, 1.36, 1.23, 0.045, [0, 0, 0], plateMetal, 0.15);
+    slab(group, 1.25, 1.13, 0.21, [0, 0.06, 0], bezel, 0.13);
+    const edge = emissive(accent, 0.80);
+    for (const side of [-1, 1]) {
+      box(group, [0.94, 0.025, 0.024], [0, 0.116, 0.577 * side], edge);
+      for (const depth of [-0.435, 0.435]) k.cylinder(group, 0.036, 0.036, 0.018, [0.52 * side, 0.296, depth], fastener, 8);
     }
-    const point = route.getPointAt(clamp(phase / 3));
-    token.position.set(point.x, 0.80, point.z);
+    for (let i = 0; i < chips; i++) {
+      box(group, [0.15, 0.093, 0.16], [(i - (chips - 1) / 2) * 0.228, 0.32, 0.33], dark);
+      box(group, [0.076, 0.006, 0.068], [(i - (chips - 1) / 2) * 0.228, 0.369, 0.33], edge);
+    }
+    const caption = texture(480, 205, (ctx, w, h) => {
+      ctx.fillStyle = '#231d38'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = accent; ctx.fillRect(0, 0, 10, h);
+      line(ctx, label, 28, 95, label.length > 9 ? 50 : 71, '#f2eaff', 750, 'monospace');
+      line(ctx, detail, 29, 157, 34, accent, 650);
+    });
+    const legend = panel(group, [1.07, 0.49], [0, 0.311, -0.15], caption);
+    legend.rotation.x = -Math.PI / 2;
+    return { group, edge, stage };
+  });
+
+  const connections = [
+    { route: [0, 1], points: [], tint: azure, stage: 0 },
+    { route: [1, 2], points: [[-0.98, 0.08]], tint: purple, stage: 1 },
+    { route: [1, 3], points: [[-0.95, 0.92]], tint: copper, stage: 1, dashed: true },
+    { route: [2, 4], points: [[0.66, -0.54]], tint: purple, stage: 1 },
+    { route: [3, 4], points: [[0.71, 1.21]], tint: copper, stage: 1, dashed: true },
+    { route: [4, 5], points: [[2.48, 0.40], [2.48, 1.09]], tint: red, stage: 2, dashed: true },
+    { route: [4, 6], points: [[2.45, 0.16], [2.45, -0.63]], tint: green, stage: 3 },
+  ];
+  const links = connections.map(({ route, points, tint, stage, dashed }) => {
+    const [start, finish] = route.map(i => layout[i]);
+    const waypoints = [[start.x, start.z], ...points, [finish.x, finish.z]].map(([x, z]) => new T.Vector3(x, 0.18, z));
+    if (waypoints.length === 2) waypoints.splice(1, 0, waypoints[0].clone().lerp(waypoints[1], 0.5));
+    const curve = new T.CatmullRomCurve3(waypoints, false, 'centripetal');
+    const lane = emissive(tint, 0.25);
+    const signal = emissive(tint, 0.92);
+    if (dashed) {
+      for (let i = 1; i < 22; i += 2) {
+        const point = curve.getPointAt(i / 22);
+        const tangent = curve.getTangentAt(i / 22);
+        const segment = box(scene, [0.115, 0.035, 0.039], [point.x, point.y, point.z], lane);
+        segment.rotation.y = -Math.atan2(tangent.z, tangent.x);
+      }
+    } else {
+      object(scene, new T.TubeGeometry(curve, 28, 0.027, 8), lane, [0, 0, 0]);
+    }
+    const pulse = k.sphere(scene, [0.073, 0.055, 0.073], [0, 0, 0], signal);
+    return { curve, pulse, lane, signal, stage, dashed };
+  });
+
+  return (phase, clock) => {
+    for (const { group, edge, stage } of boards) {
+      const strength = ease(clamp(1 - Math.abs(phase - stage) * 0.84));
+      group.position.y = 0.085 + strength * 0.22;
+      edge.opacity = mix(0.30, 0.97, strength);
+    }
+    for (const [i, { curve, pulse, lane, signal, stage, dashed }] of links.entries()) {
+      const strength = ease(clamp(1 - Math.abs(phase - stage) * 0.81));
+      lane.opacity = mix(0.22, dashed ? 0.83 : 0.92, strength);
+      pulse.visible = strength > 0.22;
+      signal.opacity = mix(0.18, 1, strength);
+      if (pulse.visible) {
+        const t = 0.21 + 0.60 * ((clock * 0.59 + i * 0.22 + 0.27) % 1);
+        const point = curve.getPointAt(t);
+        pulse.position.set(point.x, point.y + 0.10, point.z);
+      }
+    }
   };
 }
 
@@ -425,7 +554,7 @@ export function createCounterScene(canvas, options = {}) {
   const fill = new T.PointLight(project === 'blueprint' ? '#ad86fa' : '#ffd0a3', 23, 14, 2);
   fill.position.set(3.0, 3.9, 5.1);
   scene.add(new T.HemisphereLight('#f3ddb8', project === 'khet' ? '#192819' : '#251a2e', 2.1), key, rim, fill);
-  const kit = visualKit(scene);
+  const kit = visualKit(scene, schedule);
   const step = project === 'khet' ? khetScene(scene, kit) : project === 'blueprint' ? blueprintScene(scene, kit) : posScene(scene, kit);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -560,6 +689,7 @@ export function createCounterScene(canvas, options = {}) {
     destroy() {
       if (!running) return;
       running = false;
+      kit.stopAssets();
       if (requested) cancelAnimationFrame(requested);
       resize?.disconnect();
       sensor?.disconnect();

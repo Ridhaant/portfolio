@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const base = new URL('./', document.currentScript.src);
+  const script = new URL(document.currentScript.src);
+  const base = new URL('./', script);
   const root = document.querySelector('[data-project-tours]');
   const boot = document.querySelector('[data-boot-screen]');
   const motion = document.querySelector('[data-global-motion]');
@@ -42,8 +43,11 @@
     index: -1,
     focusIndex: -1,
     scene: null,
+    sceneState: null,
+    scrollProgress: null,
     loading: false,
     failed: false,
+    contextRetries: 0,
   }));
 
   let paused = motion ? motion.getAttribute('aria-pressed') === 'true' : reduce.matches;
@@ -55,6 +59,7 @@
   let bootStart = 0;
   let booting = false;
   let bootExit = 0;
+  let motionBookmark;
 
   const bootSkip = boot.querySelector('[data-boot-skip]');
   const bootReplay = root.querySelector('[data-boot-replay]');
@@ -135,18 +140,39 @@
 
   const pageTop = element => element.getBoundingClientRect().top + window.scrollY;
   const travel = tour => Math.max(1, tour.section.offsetHeight - tour.stage.offsetHeight);
+  const scrollAtProgress = (tour,progress) => pageTop(tour.section) - header.offsetHeight + progress * travel(tour);
   function scrollTarget(tour,index) {
     if (!immersive || tour.failed) return pageTop(tour.steps[index]) - header.offsetHeight - 12;
     const part = index === 0 ? 0 : (index + .32) / tour.steps.length;
-    return pageTop(tour.section) - header.offsetHeight + part * travel(tour);
+    return scrollAtProgress(tour,part);
   }
 
   function followProjectHash() {
     const target = document.getElementById(location.hash.slice(1));
-    if (!target) return;
+    if (!target) return false;
     const tour = tours.find(entry => entry.section === target || entry.steps.includes(target));
-    if (!tour) return;
+    if (!tour) return false;
     scrollTop(scrollTarget(tour,Math.max(0,tour.steps.indexOf(target))),false);
+    return true;
+  }
+
+  function alignInitialHash() {
+    const fragment = location.hash;
+    if (!fragment || !followProjectHash()) return;
+    const interaction = new AbortController();
+    const cancel = () => interaction.abort();
+    for (const type of ['pointerdown','touchstart','wheel','keydown']) {
+      window.addEventListener(type,cancel,{once:true,passive:true,signal:interaction.signal});
+    }
+    const align = () => {
+      if (!interaction.signal.aborted && location.hash === fragment) followProjectHash();
+    };
+    const finish = () => requestAnimationFrame(() => { align(); cancel(); });
+    if (document.readyState === 'complete') finish();
+    else {
+      requestAnimationFrame(align);
+      window.addEventListener('load',finish,{once:true,signal:interaction.signal});
+    }
   }
 
   function canRender() {
@@ -160,17 +186,56 @@
     return capabilities;
   }
 
-  function clearScene(tour) {
-    if (!tour?.scene) return;
-    tour.scene.destroy?.();
+  function retireCanvas(tour, replace = true) {
+    const oldCanvas = tour.canvas;
+    const scene = tour.scene;
     tour.scene = null;
-    delete tour.canvas.dataset.ready;
+    delete oldCanvas.dataset.ready;
+    if (replace) {
+      const canvas = oldCanvas.cloneNode(false);
+      canvas.removeAttribute('width');
+      canvas.removeAttribute('height');
+      tour.canvas = canvas;
+      watchCanvas(tour);
+      oldCanvas.replaceWith(canvas);
+    }
+    try { scene?.destroy?.(); } catch { /* release the context even if scene teardown fails */ }
+    try {
+      const context = oldCanvas.getContext('webgl2');
+      if (context && !context.isContextLost()) context.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch { /* detached canvases can release their contexts independently */ }
+  }
+
+  function clearScene(tour, replace = true) {
+    if (tour?.scene) retireCanvas(tour,replace);
+  }
+
+  function showFallback(tour) {
+    const index = Math.max(0,tour.index);
+    tour.failed = true;
+    tour.section.dataset.tourMode = 'static';
+    showChapter(tour,index,true);
+    if (active === tour) scrollTop(scrollTarget(tour,index),false);
+  }
+
+  function watchCanvas(tour) {
+    const canvas = tour.canvas;
+    canvas.addEventListener('webglcontextlost', event => {
+      if (canvas !== tour.canvas || !tour.scene) return;
+      event.preventDefault();
+      retireCanvas(tour);
+      if (tour.contextRetries >= 1) showFallback(tour);
+      else tour.contextRetries += 1;
+      schedule();
+    });
   }
 
   function setActive(next) {
     if (next === active) return;
-    clearScene(active);
+    const previous = active;
     active = next;
+    clearScene(previous);
+    if (next) next.contextRetries = 0;
   }
 
   async function loadScene(tour) {
@@ -178,23 +243,30 @@
     const entry = shaderModules[tour.model];
     if (!entry) return;
     tour.loading = true;
+    const canvas = tour.canvas;
+    let attempted = false;
     try {
       const [file,create] = entry;
-      if (!imports.has(file)) imports.set(file, import(new URL(file,base)).catch(() => null));
+      if (!imports.has(file)) {
+        const sceneUrl = new URL(file,base);
+        sceneUrl.search = script.search;
+        imports.set(file, import(sceneUrl).catch(() => null));
+      }
       const module = await imports.get(file);
-      if (tour !== active || !immersive) return;
-      tour.scene = module?.[create]?.(tour.canvas, {
+      if (tour !== active || !immersive || canvas !== tour.canvas) return;
+      if (typeof module?.[create] !== 'function') throw Error('Scene module is unavailable');
+      attempted = true;
+      tour.scene = module[create](canvas, {
         project:tour.model,
-        qrUrl:tour.canvas.dataset.qrUrl,
-        dashboardUrl:tour.canvas.dataset.dashboardUrl,
+        qrUrl:canvas.dataset.qrUrl,
+        dashboardUrl:canvas.dataset.dashboardUrl,
       });
       if (!tour.scene) throw Error('Scene initialization returned no renderer');
+      if (tour.sceneState) tour.scene.update(tour.sceneState);
     } catch {
-      tour.failed = true;
-      const step = Math.max(0,tour.index);
-      tour.section.dataset.tourMode = 'static';
-      showChapter(tour,step,true);
-      if (active === tour) scrollTop(scrollTarget(tour,step),false);
+      if (canvas !== tour.canvas) return;
+      if (attempted) retireCanvas(tour);
+      showFallback(tour);
     } finally {
       tour.loading = false;
       schedule();
@@ -206,15 +278,24 @@
     const work = document.getElementById('work');
     const beyond = work && work.getBoundingClientRect().top < header.offsetHeight;
     const workBefore = beyond ? work.getBoundingClientRect().top : 0;
-    immersive = !paused && canRender();
+    const nextMode = !paused && canRender();
+    const changesLayout = immersive !== nextMode;
+    const scrollBefore = window.scrollY;
+    const saveProgress = changesLayout && immersive && before && !before.tour.failed;
+    const preservedProgress = saveProgress ? before.tour.scrollProgress ?? clamp((scrollBefore - scrollAtProgress(before.tour,0)) / travel(before.tour)) : 0;
+    immersive = nextMode;
     if (!immersive) clearScene(active);
     for (const tour of tours) {
       tour.section.dataset.tourMode = immersive && !tour.failed ? 'immersive' : 'static';
       showChapter(tour,Math.max(0,tour.index),true);
     }
     if (bootReplay) bootReplay.hidden = paused;
-    if (before) scrollTop(scrollTarget(before.tour,before.index),false);
-    else if (beyond) scrollTop(window.scrollY + work.getBoundingClientRect().top - workBefore,false);
+    if (before && changesLayout) {
+      const resumeBookmark = immersive && motionBookmark?.tour === before.tour && Math.abs(scrollBefore - motionBookmark.staticTop) < 10;
+      const target = resumeBookmark ? scrollAtProgress(before.tour,motionBookmark.progress) : scrollTarget(before.tour,before.index);
+      scrollTop(target,false);
+      motionBookmark = saveProgress ? {tour:before.tour, progress:preservedProgress, staticTop:window.scrollY} : null;
+    } else if (beyond && changesLayout) scrollTop(window.scrollY + work.getBoundingClientRect().top - workBefore,false);
     schedule();
   }
 
@@ -245,53 +326,13 @@
     }
   }
 
-  const prices = [124.80,124.82,124.79,124.76,124.77,124.76,124.81,124.91,124.88,124.93,124.96,124.91,125.02,125.07,125.05,124.97,124.98,125.04,125.08,125.03,125.12,125.21,125.16,125.23,125.28,125.24,125.30];
-  const chart = root.querySelector('[data-price-trace]');
-  const graph = chart?.getContext('2d');
-  const quote = root.querySelector('[data-price-value]');
-  const sequence = root.querySelector('[data-price-sequence]');
+  const priceReplay = window.portfolioPriceReplay;
   const ledger = root.querySelector('[data-crm-balance]');
-  let lastPriceIndex = -1;
-
-  function drawPrice(progress) {
-    if (!graph) return;
-    const index = Math.min(prices.length - 1, Math.round(clamp(progress) * (prices.length - 1)));
-    if (index === lastPriceIndex) return;
-    lastPriceIndex = index;
-    const current = prices[index];
-    quote.textContent = `₹${current.toFixed(2)}`;
-    sequence.textContent = String(8340 + index).padStart(5,'0');
-    const w = chart.width, h = chart.height, pad = 22;
-    const toX = i => pad + (w - pad * 2) * i / (prices.length - 1);
-    const toY = value => h - pad - (h - pad * 2) * ((value - 124.68) / .72);
-    graph.clearRect(0,0,w,h);
-    graph.strokeStyle = '#6c5e794f';
-    graph.lineWidth = 1;
-    graph.beginPath();
-    for (let i=1; i<5; i++) {
-      const y = Math.round(i * h / 5);
-      graph.moveTo(pad,y);
-      graph.lineTo(w-pad,y);
-    }
-    graph.stroke();
-    graph.beginPath();
-    graph.moveTo(toX(0),toY(prices[0]));
-    for (let i=1; i<=index; i++) graph.lineTo(toX(i),toY(prices[i]));
-    graph.strokeStyle = '#e1bdff';
-    graph.lineWidth = 3;
-    graph.shadowBlur = 11;
-    graph.shadowColor = '#bd7dfa';
-    graph.stroke();
-    graph.shadowBlur = 0;
-    graph.fillStyle = '#ffd0ae';
-    graph.beginPath();
-    graph.arc(toX(index),toY(current),5,0,Math.PI*2);
-    graph.fill();
-  }
 
   function paint(tour,bounds) {
     const enabled = immersive && !tour.failed;
     const motionProgress = enabled ? clamp((header.offsetHeight - bounds.top) / travel(tour)) : 0;
+    if (enabled) tour.scrollProgress = motionProgress;
     let position = motionProgress * tour.steps.length;
     if (!enabled) {
       const guide = header.offsetHeight + window.innerHeight * .22;
@@ -305,22 +346,23 @@
     for (const element of tour.layers) element.toggleAttribute('data-visible',layer === element.dataset.tourLayer);
     if (tour === active) {
       tour.stage.style.setProperty('--tour-local',local.toFixed(3));
-      if (layer === 'price') drawPrice(local);
+      if (layer === 'price') priceReplay?.update(local);
       if (layer === 'invoice' && ledger) ledger.textContent = local > .69 ? '₹0' : local > .31 ? '₹28,000' : '₹48,000';
     }
     if (tour.meter) tour.meter.style.transform = `scaleX(${enabled ? motionProgress : index / Math.max(1,tour.steps.length - 1)})`;
     if (!enabled || tour !== active) return;
-    if (!tour.scene) loadScene(tour);
     const last = tour.steps.length - 1;
     const next = Math.min(last,index+1);
     const firstShot = activeStep.dataset.shot === undefined ? index / last : Number(activeStep.dataset.shot);
     const secondShot = tour.steps[next].dataset.shot === undefined ? next / last : Number(tour.steps[next].dataset.shot);
     const progress = mix(firstShot,secondShot,ease(clamp((local - .40) / .60)));
-    tour.scene?.update({
+    tour.sceneState = {
       progress, chapter:index, local,
       paused:booting, mobile:small.matches, active:!booting,
       failover:tour.model === 'algo' ? activeStep.dataset.stepLabel === 'Recover' : undefined,
-    });
+    };
+    if (tour.scene) tour.scene.update(tour.sceneState);
+    else loadScene(tour);
   }
 
   function update() {
@@ -348,15 +390,7 @@
       scrollTop(scrollTarget(tour,index),!paused);
       schedule();
     });
-    tour.canvas.addEventListener('webglcontextlost',() => {
-      if (!tour.scene) return;
-      const index = Math.max(0,tour.index);
-      clearScene(tour);
-      tour.failed = true;
-      tour.section.dataset.tourMode = 'static';
-      showChapter(tour,index,true);
-      if (active === tour) scrollTop(scrollTarget(tour,index),false);
-    });
+    watchCanvas(tour);
   }
 
   window.addEventListener('portfolio:motion',event => {
@@ -367,10 +401,14 @@
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('hashchange',followProjectHash);
-  window.addEventListener('pagehide',event => {if (!event.persisted) clearScene(active);});
+  window.addEventListener('pagehide',event => {
+    if (event.persisted) return;
+    clearScene(active,false);
+    active = null;
+  });
 
   if (documentRoot.dataset.boot === 'pending' && !paused) openBoot();
   else delete documentRoot.dataset.boot;
   setMode();
-  if (location.hash) requestAnimationFrame(followProjectHash);
+  alignInitialHash();
 })();

@@ -117,6 +117,25 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
 .tour-market-value span { color: #cdbfd2; font: 400 .69rem/1.4 var(--mono); }
 .tour-float > p { padding: .25rem .8rem; color: #d2c3d6; font: 400 .69rem/1.4 var(--mono); }
 .tour-market canvas { width: 100%; max-height: 36vh; }
+.tour-market { --alert-travel: 0; }
+.market-actions { display: flex; gap: .35rem; }
+.market-actions button { cursor: pointer; border: 1px solid #695470; color: #f4e8f2; background: #2c2333; padding: .25rem .44rem; font: inherit; white-space: nowrap; }
+.market-actions button:hover, .market-actions button[aria-pressed='true'] { border-color: #a88ab0; }
+.market-levels { display: flex; flex-wrap: wrap; gap: .33rem .68rem; margin: .54rem .8rem .1rem; padding: 0; list-style: none; color: #e8ddea; font: 400 .72rem/1.4 var(--mono); }
+.market-levels li { display: inline-flex; gap: .3rem; align-items: center; white-space: nowrap; }
+.market-levels i { display: inline-block; width: .7rem; height: 2px; background: #7df1bb; }
+.market-levels i[data-market-level='sell'] { background: #f791a7; }
+.market-levels i[data-market-level='target'] { background: #93d7ff; }
+.market-alert-route { display: grid; grid-template-columns: auto 1fr auto 1fr auto; gap: .35rem; align-items: center; margin: .16rem .8rem .32rem; color: #dbd0e2; font: 400 .72rem/1.35 var(--mono); }
+.market-alert-route span { padding: .23rem .35rem; border: 1px solid #60536a; background: #2a2033; }
+.market-alert-route i { height: 1px; width: 100%; background: #695a77; position: relative; }
+.market-alert-route i::after { content: ''; display: block; height: 100%; background: #7df1bb; box-shadow: 0 0 7px #7df1bb; transform: scaleX(clamp(0, calc(var(--alert-travel) * 2), 1)); transform-origin: left; }
+.market-alert-route i:nth-of-type(2)::after { transform: scaleX(clamp(0, calc(var(--alert-travel) * 2 - 1), 1)); }
+.market-alert-route i:nth-of-type(2)::before { content: ''; display: block; position: absolute; width: 5px; height: 5px; top: -2px; border-radius: 50%; background: #d2f9e9; box-shadow: 0 0 9px #7df1bb; left: clamp(0%, calc((var(--alert-travel) * 2 - 1) * 100%), 100%); opacity: clamp(0, calc(var(--alert-travel) * 12 - 4), 1); }
+.tour-market:is([data-price-state='delivered'],[data-price-state='target']) .market-alert-route span:last-child { color: #cdeeff; border-color: #6ca5c7; background: #214254; }
+.tour-market .market-signal { color: #aff0cf; }
+.tour-market .market-telegram { margin: .2rem .8rem 0; padding: .4rem .52rem; border-left: 2px solid #93d7ff; color: #e7f4fd; background: #23394b; }
+.market-telegram b { color: #a7ddfa; margin-right: .25rem; }
 .tour-sweep-grid { display: flex; align-items: end; gap: 1.8%; height: min(33vh,275px); padding: 1rem .8rem; perspective: 500px; }
 .tour-sweep-grid i { display: block; flex: 1; height: calc(var(--sample-height) * var(--tour-local, .2)); min-height: 5%; background: linear-gradient(90deg,#7651b8 65%,#bd97fa 66%); border-top: 2px solid #edcaff; box-shadow: 1px 1px 20px #b585ff44; transform: skewY(-8deg); }
 .tour-trace > p { padding: .66rem .85rem .12rem; }
@@ -132,6 +151,9 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
 .tour-record dl div { display: flex; justify-content: space-between; gap: .4rem; padding: .34rem 0; border-bottom: 1px solid #725b735d; font-size: clamp(.77rem, 1.2vw, 1rem); }
 .tour-record dd { margin: 0; color: var(--tour-accent); }
 .tour-record .story-button { margin: .35rem 0 0 .8rem; }
+.tour-packet-picture { margin: .5rem .8rem .22rem; border: 1px solid #69546d; }
+.tour-packet-picture img { width: 100%; max-height: 18svh; display: block; object-fit: cover; object-position: center 72%; }
+.tour-packet-picture figcaption { padding: .26rem .43rem; color: #e0d1e0; font: 400 .69rem/1.32 var(--mono); }
 .tour-qr { width: clamp(155px,25vw,265px); right: 9%; padding: .7rem; background: #e7edf4; color: #142031; }
 .tour-qr figure { position: relative; overflow: hidden; }
 .tour-qr img { width: 100%; height: auto; image-rendering: pixelated; }
@@ -175,7 +197,12 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
   .tour-chapter-links { gap: 0; }
   .tour-chapter-links a { padding: .29rem .05rem; font-size: .63rem; }
   .tour-float { right: auto; left: 1.25rem; top: 52%; width: calc(100% - 2.5rem); transform: none; }
-  .tour-market canvas { max-height: 17.5vh; }
+  .tour-float.tour-market { top: 45%; }
+  .tour-float.tour-record[data-tour-layer='record'] { top: 43%; }
+  .tour-market canvas { max-height: 14vh; }
+  .market-levels { gap: .23rem .38rem; font-size: .58rem; margin-inline: .65rem; }
+  .market-alert-route { font-size: .61rem; margin-inline: .65rem; }
+  .tour-packet-picture img { max-height: 10svh; }
   .tour-sweep-grid { height: 15vh; }
   .tour-screen img { max-height: 22svh; object-fit: contain; }
   .tour-qr { width: 150px; right: 1.25rem; left: auto; top: 49%; }

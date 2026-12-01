@@ -3,8 +3,8 @@ export const GITHUB_OWNER = 'Ridhaant';
 export const SITE_URL = 'https://ridhaant.github.io';
 export const BASE_PATH = `/${REPO_SLUG}`;
 export const PORTFOLIO_UPDATED_AT = '2026-11-30';
-/** Supply a public PDF under public/resume.pdf and set '/resume.pdf' here when approved for publication. */
-export const RESUME_URL: string | null = null;
+/** Public résumé destination in the portfolio. */
+export const RESUME_URL: string | null = '/resume.html';
 
 export const SITE_META = {
   author: 'Ridhaant Ajoy Thackur',
