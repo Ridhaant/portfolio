@@ -108,6 +108,7 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const PORT = server.address().port;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const BASE = `${ORIGIN}/portfolio`;
+const LAB = `${BASE}/lab/`;
 
 const summary = {
   routes: 0,
@@ -151,7 +152,7 @@ try {
   const page = await ctx.newPage();
 
   // 2. Crawl every route cleanly
-  const allRoutes = ['/', '/projects/', ...SLUGS.map((s) => `/projects/${s}/`), '/404.html'];
+  const allRoutes = ['/', '/lab/', '/projects/', ...SLUGS.map((s) => `/projects/${s}/`), '/404.html'];
   for (const r of allRoutes) {
     const errs = [];
     page.removeAllListeners('pageerror');
@@ -175,7 +176,7 @@ try {
   for (const width of [390, 768, 1440]) {
     const height = width === 390 ? 844 : width === 768 ? 1024 : 900;
     await page.setViewportSize({ width, height });
-    for (const r of ['/', '/projects/', '/projects/algostack/']) {
+    for (const r of ['/', '/lab/', '/projects/', '/projects/algostack/']) {
       await page.goto(`${BASE}${r}`, { waitUntil: 'load' });
       const ov = await page.evaluate(() => ({
         sw: document.documentElement.scrollWidth,
@@ -188,7 +189,7 @@ try {
 
   // 4. Desktop Story Choreography, Terminal Intro, Skip Intro, Non-Blocking Stage & Cursor Tracking
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(LAB, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#persistent-story-stage canvas', { timeout: 10000 });
   await page.waitForTimeout(350);
 
@@ -390,7 +391,7 @@ try {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(SHOT_DIR, 'ch1_workshop_light.png') });
 
-  for (const r of ['/', '/projects/', '/projects/algostack/']) {
+  for (const r of ['/lab/', '/projects/', '/projects/algostack/']) {
     await page.goto(`${BASE}${r}`, { waitUntil: 'load' });
     const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     const serious = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
@@ -398,10 +399,10 @@ try {
     if (serious.length > 0) throw new Error(`Light Axe errors on ${r}: ${JSON.stringify(serious)}`);
   }
 
-  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  await page.goto(LAB, { waitUntil: 'load' });
   await page.locator('#theme-toggle-btn').click();
   await page.waitForTimeout(200);
-  for (const r of ['/', '/projects/', '/projects/algostack/']) {
+  for (const r of ['/', '/lab/', '/projects/', '/projects/algostack/']) {
     await page.goto(`${BASE}${r}`, { waitUntil: 'load' });
     const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     const serious = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
@@ -410,7 +411,7 @@ try {
   }
 
   // 7. Reduced motion check
-  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  await page.goto(LAB, { waitUntil: 'load' });
   await page.locator('#reduce-motion-btn').click();
   await page.waitForTimeout(250);
   if (!(await page.locator('#persistent-story-stage .stage-static-fallback').isVisible())) {
@@ -426,7 +427,7 @@ try {
     isMobile: true,
   });
   const mPage = await mobCtx.newPage();
-  await mPage.goto(`${BASE}/`, { waitUntil: 'load' });
+  await mPage.goto(LAB, { waitUntil: 'load' });
   await mPage.waitForTimeout(650);
   if (await mPage.locator('.cookie-banner').isVisible()) {
     await mPage.locator('.cookie-banner button:has-text("Accept preferences")').click();
@@ -465,7 +466,7 @@ try {
       return orig.call(this, type, ...args);
     };
   });
-  await glPage.goto(`${BASE}/`, { waitUntil: 'load' });
+  await glPage.goto(LAB, { waitUntil: 'load' });
   await glPage.waitForTimeout(500);
   if (!(await glPage.locator('#persistent-story-stage .stage-static-fallback').isVisible())) {
     throw new Error('WebGL-disabled fallback did not render gracefully');
@@ -476,7 +477,7 @@ try {
   // 10. No-JS Verification
   const noJsCtx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
   const nPage = await noJsCtx.newPage();
-  await nPage.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await nPage.goto(LAB, { waitUntil: 'domcontentloaded' });
   summary.noJs = await nPage.evaluate(() => ({
     h1: document.querySelector('h1')?.textContent?.trim(),
     cards: document.querySelectorAll('.project-card').length,

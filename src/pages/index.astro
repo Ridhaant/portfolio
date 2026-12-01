@@ -1,421 +1,164 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PersistentStoryStage from '../components/PersistentStoryStage';
-import StepThroughArchitecture from '../components/StepThroughArchitecture';
-import ChapterThreeShowcase, { type ChapterThreeProject } from '../components/ChapterThreeShowcase';
-import DemoAccessPlayground from '../components/DemoAccessPlayground';
-import FaqAccordion from '../components/FaqAccordion.astro';
-import { BASE_PATH, PORTFOLIO_UPDATED_AT, RESUME_URL, SITE_META, withBase } from '../config/site';
-import githubInventory from '../data/github-inventory.json';
+import ProjectDiagram from '../components/ProjectDiagram.astro';
+import { withBase } from '../config/site';
 
-const rawProjects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-
-const roleMatchSlugs = new Set([
-  'algostack',
-  'nexus-price-bus',
-  'vectorsweep',
-  'sentitrade',
-  'sentinelvault',
-]);
-
-const chapterThreeProjects: ChapterThreeProject[] = rawProjects.map(({ data }) => ({
-  slug: data.slug,
-  title: data.title,
-  order: data.order,
-  roleMatch: roleMatchSlugs.has(data.slug),
-  blueprintOnly: data.blueprintOnly ?? false,
-  summary: data.summary,
-  problemQuestion: data.problem,
-  builtQuestion: data.contribution,
-  resultQuestion: data.howItWorks[data.howItWorks.length - 1] || data.summary,
-  whatItDoes: data.whatItDoes,
-  whatItDoesNotDo: data.whatItDoesNotDo,
-  verificationSummary: data.verificationSummary,
-  evidenceMetric: data.benchmarks[0]
-    ? `${data.benchmarks[0].label}: ${data.benchmarks[0].value}`
-    : `${data.primaryLanguage} · ${data.commitSha.slice(0, 7)}`,
-  categories: data.categories,
-  primaryLanguage: data.primaryLanguage,
-  license: data.license,
-  updatedAt: data.updatedAt || '2026-11-30',
-  repoUrl: data.repoUrl,
-  demoUrl: data.demo?.url,
-  demoLabel: data.demo?.label,
-  skillsDemonstrated: data.skillsDemonstrated,
-  video: data.video,
-  visual: data.visual,
-  gallery: data.gallery || [],
-  assetCredit: data.assetCredit,
-}));
-
-const corePrinciples = [
-  {
-    idx: '01',
-    title: 'Process Isolation',
-    line: 'autohealer.py supervises NSE, MCX & Binance processes with PROCESS_DEPS + CPU affinity pinning.',
-    href: '#project-algostack',
-  },
-  {
-    idx: '02',
-    title: 'Lock-Free IPC + Atomic Disk',
-    line: 'ZeroMQ PUB/SUB (:28081) filtered above 1e-9 delta, mirrored via write-tmp + os.replace().',
-    href: '#project-nexus-price-bus',
-  },
-  {
-    idx: '03',
-    title: 'SIMD Sweeps & Tenant Bounds',
-    line: 'Decimal-28 parameter grids on Numba/CuPy alongside TOTP MFA + SHA-256 hash-linked logs.',
-    href: '#project-vectorsweep',
-  },
-];
+const projects = (await getCollection('projects')).map(entry => entry.data).sort((a, b) => a.order - b.order);
+const featured = projects.find(project => project.slug === 'algostack');
+if (!featured) throw new Error('AlgoStack is required for the portfolio feature.');
+const cards = projects.filter(project => project.slug !== featured.slug);
+const projectPath = (slug: string) => withBase(`/projects/${slug}/`);
+const summaries: Record<string, string> = {
+  'gem-vault': 'A local-first workspace for gemstone merchants.',
+  'electronics-crm': 'Stock, dealer credit, and GST in one workspace.',
+  khetsetu: 'Bilingual wholesale produce sourcing.',
+  'nexus-price-bus': 'A common data path for market ticks.',
+  vectorsweep: 'Search strategy parameters in parallel.',
+  sentitrade: 'Turn Indian market headlines into structured signals.',
+  sentinelvault: 'Self-hosted identity, secrets, and audit trails.',
+  'om-dehlii-darbar-pos': 'Bilingual ordering and weight-based billing at the counter.',
+  'job-automator': 'Architecture for queued browser tasks, provider fallback, and deduplication.',
+};
 ---
-
-<BaseLayout
-  title={`${SITE_META.author} — Interactive 3D Engineering Portfolio`}
-  description="Continuous interactive 3D engineering portfolio for Ridhaant Thackur: real-time Python systems, embedded live applications, and source-verified case studies."
-  canonicalPath="/"
->
-  <!-- Single Persistent 3D Narrative Character & Workshop Stage across all 4 chapters -->
-  <PersistentStoryStage basePath={BASE_PATH} client:idle />
-
-  <div class="container story-container">
-    <div class="story-left-rail">
-      <!-- CHAPTER 1 — MEET ME (Immediate access from first paint) -->
-      <section id="meet-me" class="ch1-hero" data-cursor-id="CH 01 // Engineer Hero" aria-labelledby="hero-title">
-        <div class="hero-eyebrow">
-          <span class="mono-label">CHAPTER 01 // SYSTEMS ARCHITECTURE</span>
-          <span class="tag-chip mono-code">Mumbai · LNMIIT B.Tech CSE 2026</span>
-          <span class="tag-chip mono-code">NVIDIA/NSM Accelerated AI · NISM/CFA</span>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e0d">
+    <meta name="description" content="Ridhaant Thackur builds real-time market infrastructure, offline-first business software, and interactive systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ridhaant Thackur — Engineering Portfolio">
+    <meta property="og:description" content="Engineering case studies, working demos, and a live 3D visualization.">
+    <meta property="og:url" content="https://ridhaant.github.io/portfolio/">
+    <meta property="og:image" content="https://ridhaant.github.io/portfolio/assets/portfolio-preview.jpg">
+    <link rel="canonical" href="https://ridhaant.github.io/portfolio/">
+    <title>Ridhaant Thackur — Engineering Portfolio</title>
+    <link rel="icon" href="assets/mark.png">
+    <link rel="preload" href="assets/geist-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/experience.css">
+    <link rel="stylesheet" href="assets/vendor/lenis.css">
+    <script is:inline defer src="assets/vendor/gsap.min.js"></script>
+    <script is:inline defer src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script is:inline defer src="assets/vendor/lenis.js"></script>
+    <script is:inline defer src="assets/signal-core.js"></script>
+    <script is:inline defer src="assets/experience.js"></script>
+  </head>
+  <body class="story">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="story-header" id="top">
+      <div class="story-container story-nav">
+        <a class="story-mark" href="#top" aria-label="Ridhaant Thackur home">RT<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a><a href="#about">About</a><a href="resume.html">Résumé</a>
+        </nav>
+        <div class="story-nav-actions">
+          <button type="button" class="motion-button" data-global-motion aria-pressed="false" hidden>Pause motion</button>
+          <a class="story-contact" href="#contact">Contact</a>
         </div>
-
-        <h1 id="hero-title" class="hero-title">{SITE_META.author}</h1>
-        <p class="hero-role">
-          Software Engineer · Multi-Process Python Infrastructure &amp; Commercial Web Products
-        </p>
-        <p class="hero-lead">
-          I architect self-healing trading supervision queues (<strong>AlgoStack</strong>), ZeroMQ IPC buses, SIMD NumPy/Numba sweeps, and daily-use commercial TypeScript ERPs across Zaveri Bazaar, Bharat Diamond Bourse, Lamington Road &amp; Lower Parel — every project below benchmarked &amp; disclosed with both <strong>what it does and what it does not do</strong>.
-        </p>
-
-        <div class="hero-metrics-strip mono-code" aria-label="Verified engineering highlights">
-          <div><span class="metric-val">10</span> Systems audited (9 real-time videos)</div>
-          <div><span class="metric-val">47.48M/s</span> VectorSweep NumPy peak</div>
-          <div><span class="metric-val">97.55%ile</span> JEE Mains · B.Tech CSE</div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#projects" class="btn-primary">Explore Systems &amp; Videos</a>
-          <a href="#contact" class="btn-secondary">Contact Me</a>
-          <a
-            href={SITE_META.githubUrl}
-            data-utm-tag="hero_github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-ghost"
-          >
-            GitHub ({githubInventory.total_owned_public_repos} Repos) ↗
-          </a>
-          {RESUME_URL ? (
-            <a href={withBase(RESUME_URL)} target="_blank" rel="noopener noreferrer" class="btn-ghost">
-              Résumé PDF ↗
-            </a>
-          ) : (
-            <button type="button" class="btn-ghost" id="hero-dossier-btn">
-              Print / Save PDF
-            </button>
-          )}
-        </div>
-      </section>
-
-      <!-- CHAPTER 2 — HOW I THINK (Over-the-shoulder view + Step-through Architecture) -->
-      <section id="how-i-think" class="story-section" data-cursor-id="CH 02 // Systems Architecture" aria-labelledby="think-heading">
-        <span class="mono-label">CHAPTER 02 // HOW I THINK</span>
-        <h2 id="think-heading" class="section-heading">
-          Decoupled Processes Over Single-Thread Bottlenecks
-        </h2>
-        <p class="prose-measure concise-lead">
-          Scroll to fly over the <strong>VectorSweep</strong> 3D parametric surface manifold &amp; telemetry console. Move your pointer across subsystems in the right corridor (or toggle <em>Inspect 3D Free</em>) to trigger live <code>THREE.Raycaster</code> CAD targeting.
-        </p>
-
-        <div class="principles-row">
-          {corePrinciples.map((p) => (
-            <a href={p.href} class="principle-card surface-card">
-              <span class="mono-code principle-idx">{p.idx}</span>
-              <strong>{p.title}</strong>
-              <span>{p.line}</span>
-            </a>
-          ))}
-        </div>
-
-        <StepThroughArchitecture client:idle />
-      </section>
-
-      <!-- CHAPTER 3 — WATCH MY PROJECTS WORK (Real-Time Videos + Live Software + Honest Bounds) -->
-      <section id="projects" class="story-section" data-cursor-id="CH 03 // Live Software & Videos" aria-labelledby="directory-heading">
-        <div class="section-header-row">
-          <div>
-            <span class="mono-label">CHAPTER 03 // SOFTWARE IN ACTION</span>
-            <h2 id="directory-heading" class="section-heading">
-              Audited Systems, Real-Time Videos &amp; Live Apps ({rawProjects.length})
-            </h2>
-            <p class="prose-measure concise-lead">
-              Watch live Chromium execution walkthroughs and inspect exact capabilities vs. known test gaps across <strong>AlgoStack</strong>, <strong>Nexus-Price-Bus</strong>, <strong>VectorSweep</strong>, <strong>SentiTrade</strong>, <strong>SentinelVault</strong>, <strong>KhetSetu</strong>, <strong>Gem-Vault</strong>, <strong>Electronics CRM</strong>, <strong>Om&apos;s Dehlii Darbar POS</strong>, and blueprint <strong>Job-Automator</strong>.
-            </p>
+      </div>
+      <div class="story-progress" aria-hidden="true"><span data-progress></span></div>
+    </header>
+    <main id="main" data-journey>
+      <section class="intro-story" data-hero data-chapter aria-labelledby="hero-title">
+        <span class="story-alias" id="meet-me"></span>
+        <div class="hero-screen">
+          <div class="hero-graphic" data-orbit-scene data-orbit-offset="0.20">
+            <div class="hero-gridlines" aria-hidden="true"></div>
+            <img class="hero-poster" src="assets/signal-poster.webp" width="1250" height="780" alt="" fetchpriority="high">
+            <canvas data-orbit aria-hidden="true"></canvas>
+            <div class="orbit-reticle" data-reticle aria-hidden="true"></div>
           </div>
-          <a href={withBase('/projects/')} class="btn-secondary">
-            Standalone Directory -&gt;
-          </a>
-        </div>
-
-        <ChapterThreeShowcase projects={chapterThreeProjects} basePath={BASE_PATH} client:idle />
-
-        <details class="surface-card meta-drawer">
-          <summary class="mono-code meta-drawer-summary">
-            Repository &amp; Framer export forensic audit ({githubInventory.total_owned_public_repos} public repos · Updated {PORTFOLIO_UPDATED_AT})
-          </summary>
-          <div class="meta-drawer-body">
-            <p class="audit-note mono-code">
-              GitHub audit ({githubInventory.audited_at.slice(0, 10)}): {githubInventory.total_owned_public_repos} owned public repos (0 forks, 0 archived). Added client retail build <code>omsdehliidarbarmithaiwala/Billing</code> and transparently flagged <code>Job-Automator</code> as a docs/SVG blueprint (`0` runnable files) and <code>AlgoStack-Public</code> (`0`-byte stubs). Upgraded over the exported Framer Flint site (`h1=0`, React #405 hydration mismatch, dead `javascript:void(0)` cards, zero WebGL/video) with full procedural Three.js, GLSL shaders, 9 live videos, and WCAG AA accessibility.
-            </p>
-            <DemoAccessPlayground client:idle />
-          </div>
-        </details>
-      </section>
-
-      <!-- Concise Technical Q&A -->
-      <FaqAccordion />
-
-      <!-- CHAPTER 4 — GET IN TOUCH (Closer framing) -->
-      <section id="contact" class="story-section contact-section" data-cursor-id="CH 04 // Contact" aria-labelledby="contact-heading">
-        <div class="contact-card surface-card">
-          <span class="mono-label">CHAPTER 04 // GET IN TOUCH</span>
-          <h2 id="contact-heading" class="section-heading">Let’s Talk Engineering</h2>
-          <p class="concise-lead">
-            <strong>{SITE_META.author}</strong> — {SITE_META.education} ({SITE_META.credential}). Open to backend, real-time Python systems, and full-stack roles.
-          </p>
-
-          <div class="contact-actions-grid">
-            <a href={`mailto:${SITE_META.email}`} class="btn-primary">
-              Email {SITE_META.email}
-            </a>
-            <button type="button" data-open-contact="true" class="btn-secondary">
-              Quick Inquiry Form
-            </button>
-            <a
-              href={SITE_META.githubUrl}
-              data-utm-tag="contact_github"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href={SITE_META.linkedinUrl}
-              data-utm-tag="contact_linkedin"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href={SITE_META.whatsappUrl}
-              data-utm-tag="contact_whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-ghost"
-            >
-              WhatsApp {SITE_META.phoneDisplay}
-            </a>
+          <div class="story-container hero-layout">
+            <div class="hero-copy-new">
+              <p class="eyeline hero-kicker">Software engineer <span>·</span> Mumbai, India</p>
+              <h1 id="hero-title"><span>Ridhaant</span><span>Thackur<span class="hero-period">.</span></span></h1>
+              <p class="hero-description">I build real-time market systems and software businesses can depend on.</p>
+              <a class="story-button primary" href="#work">Explore selected work</a>
+            </div>
+            <div class="hero-bottom">
+              <a class="scroll-link" href="#work"><span aria-hidden="true"></span> Scroll to explore</a>
+              <div class="model-dock">
+                <div class="model-state"><span class="eyeline">Signal core</span><span data-selection>All components</span></div>
+                <div class="model-keys" aria-label="Inspect the 3D model">
+                  <button type="button" data-part="0" aria-pressed="true" disabled>All</button>
+                  <button type="button" data-part="1" aria-pressed="false" disabled>Ingest</button>
+                  <button type="button" data-part="2" aria-pressed="false" disabled>Route</button>
+                  <button type="button" data-part="3" aria-pressed="false" disabled>Compute</button>
+                  <button type="button" data-part="4" aria-pressed="false" disabled>Core</button>
+                </div>
+                <p data-helper>3D model of a market-data pipeline.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-    </div>
-  </div>
-</BaseLayout>
-
-<script is:inline>
-  document.getElementById('hero-dossier-btn')?.addEventListener('click', () => {
-    window.print();
-  });
-</script>
-
-<style>
-  .story-container {
-    position: relative;
-    z-index: 3;
-    pointer-events: none;
-  }
-  .story-left-rail {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    pointer-events: auto;
-  }
-  .story-left-rail :global(.container) {
-    max-width: 100%;
-    padding-inline: 0;
-  }
-  .story-left-rail :global(.faq-section),
-  .story-left-rail :global(.vault-sandbox-section) {
-    padding-block: 1.8rem;
-  }
-
-  /* On desktop, reserve the right ~48% studio corridor strictly for the persistent 3D workshop & assemblies */
-  @media (min-width: 1024px) {
-    .story-left-rail {
-      max-width: min(630px, 48vw);
-      margin-right: auto;
-    }
-  }
-
-  .ch1-hero {
-    padding-block: clamp(1.8rem, 4.2vw, 3.25rem) clamp(2.4rem, 5vw, 4rem);
-  }
-  .hero-eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.75rem;
-  }
-  .hero-title {
-    margin: 0;
-    font-size: clamp(2.15rem, 4.4vw, 3.35rem);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-  }
-  .hero-role {
-    margin: 0.45rem 0 0;
-    font-size: clamp(1.02rem, 1.8vw, 1.24rem);
-    font-weight: 600;
-    color: var(--accent-mint);
-  }
-  .hero-lead {
-    margin: 0.85rem 0 1rem;
-    max-width: 58ch;
-    color: var(--text-secondary);
-    font-size: 1rem;
-  }
-  .hero-metrics-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem 1.2rem;
-    padding: 0.72rem 0.95rem;
-    margin: 0 0 1.35rem;
-    border-radius: var(--radius-sm);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-  }
-  .metric-val {
-    color: var(--accent-mint);
-    font-weight: 700;
-    margin-right: 0.25rem;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    align-items: center;
-  }
-
-  .story-section {
-    padding-block: clamp(2.2rem, 4.5vw, 3.6rem);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .section-header-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
-    margin-bottom: 1.4rem;
-  }
-  .section-heading {
-    margin: 0.35rem 0 0.5rem;
-    font-size: clamp(1.42rem, 2.7vw, 2rem);
-    line-height: 1.18;
-    letter-spacing: -0.025em;
-  }
-  .concise-lead {
-    margin: 0 0 1.15rem;
-    color: var(--text-secondary);
-    font-size: 0.94rem;
-  }
-
-  .principles-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.15rem;
-  }
-  .principle-card {
-    padding: 0.85rem;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    transition: border-color 150ms ease, transform 150ms ease;
-  }
-  .principle-card:hover {
-    border-color: var(--accent-mint);
-    transform: translateY(-2px);
-  }
-  .principle-card strong {
-    color: var(--text-primary);
-    font-size: 0.88rem;
-  }
-  .principle-idx {
-    font-size: 0.72rem;
-    color: var(--accent-mint);
-  }
-
-  .meta-drawer {
-    margin-top: 1.4rem;
-    padding: 0.85rem 1rem;
-  }
-  .meta-drawer-summary {
-    cursor: pointer;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-    list-style-position: inside;
-  }
-  .meta-drawer-summary:hover {
-    color: var(--accent-mint);
-  }
-  .meta-drawer-body {
-    margin-top: 0.9rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .audit-note {
-    margin: 0;
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-
-  .contact-card {
-    padding: clamp(1.3rem, 2.8vw, 2rem);
-  }
-  .contact-actions-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 1.1rem;
-  }
-
-  @media (max-width: 780px) {
-    .principles-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>
+      <section class="story-work" id="work" data-chapter aria-labelledby="work-title">
+        <span class="story-alias" id="projects"></span>
+        <div class="story-container">
+          <header class="work-heading" data-reveal>
+            <div><p class="eyeline">Selected work</p><h2 id="work-title">Systems<br>in motion<span>.</span></h2></div>
+            <p>Market infrastructure, offline-first tools, and the smaller components I built to make those systems work.</p>
+          </header>
+          <article class="feature-project" data-reveal data-spotlight>
+            <div class="feature-copy">
+              <p class="eyeline">Distributed systems</p><h3>{featured.title}</h3>
+              <p>One supervisor for three market engines.</p>
+              <p class="feature-summary">Market feeds, strategy research, and process supervision across NSE, MCX, and Binance.</p>
+              <p class="feature-tech">Python <span aria-hidden="true">/</span> ZeroMQ <span aria-hidden="true">/</span> Plotly Dash</p>
+              <div class="feature-actions"><a class="story-button primary" href={projectPath(featured.slug)}>Read case study</a><a class="story-button" href={withBase('/lab/#project-algostack')}>Open engineering lab</a></div>
+            </div>
+            <figure class="feature-image">
+              {featured.visual.src && <img src={withBase(featured.visual.src)} width={featured.visual.width} height={featured.visual.height} alt={featured.visual.alt} loading="lazy" decoding="async" />}
+              <figcaption>Dashboard capture{featured.video && ' · Video'}</figcaption>
+            </figure>
+          </article>
+          <div class="project-grid" aria-label="More projects">
+            {cards.map(project => (
+              <article class="work-card" data-reveal>
+                <a class="work-card-link" href={projectPath(project.slug)} data-spotlight>
+                  <div class="work-image">
+                    {project.visual.src
+                      ? <img src={withBase(project.visual.src)} width={project.visual.width} height={project.visual.height} alt={project.visual.alt} loading="lazy" decoding="async" />
+                      : project.visual.diagramType && project.visual.diagramType !== 'algostack' && <ProjectDiagram type={project.visual.diagramType} alt={project.visual.alt} />}
+                    <span>{project.blueprintOnly ? 'Architecture blueprint' : project.visual.kind === 'diagram' ? 'System diagram' : 'Project capture'}{project.video && ' · Video'}</span>
+                  </div>
+                  <div class="work-card-copy">
+                    <p class="eyeline">{project.categories[0]}</p><h3>{project.title}</h3>
+                    <p>{summaries[project.slug] || project.summary}</p>
+                    <p class="work-tech">{project.primaryLanguage}</p>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+          <details class="project-sources">
+            <summary>Additional GitHub repositories</summary>
+            <ul><li><a href="https://github.com/Ridhaant/AlgoStack-Public">AlgoStack-Public</a> · White-label project structure</li><li><a href="https://github.com/Ridhaant/Ridhaant">Ridhaant/Ridhaant</a> · Profile README</li></ul>
+          </details>
+        </div>
+      </section>
+      <section class="story-about" id="about" data-chapter aria-labelledby="about-title">
+        <span class="story-alias" id="how-i-think"></span>
+        <div class="story-container about-layout" data-reveal>
+          <div><p class="eyeline">About me</p><h2 id="about-title">How I think<br>about systems<span>.</span></h2></div>
+          <div class="about-prose">
+            <p>I’m a software engineer based in Mumbai and a 2026 Computer Science and Engineering graduate from LNMIIT.</p>
+            <p>I’m interested in what happens when a feed stalls, a worker exits, or a shop loses connectivity. Those conditions shape how I build for the people who run the software.</p>
+            <div class="feature-actions"><a class="story-button" href="resume.html">Read my résumé</a><a class="story-button" href={withBase('/lab/')}>Open engineering lab</a></div>
+          </div>
+        </div>
+      </section>
+      <footer class="story-footer" id="contact" data-chapter aria-labelledby="contact-title">
+        <div class="contact-network" data-vanta aria-hidden="true"></div>
+        <div class="story-container contact-layout">
+          <div data-reveal><p class="eyeline">Contact</p><h2 id="contact-title">Let’s talk<br>engineering<span>.</span></h2>
+            <a class="contact-email" href="mailto:redantthakur@gmail.com">redantthakur@gmail.com</a>
+          </div>
+          <div class="contact-links"><a href="https://github.com/Ridhaant">GitHub</a><a href="https://linkedin.com/in/ridhaant">LinkedIn</a><a href="resume.html">Résumé</a><a href="#top">Back to top</a></div>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

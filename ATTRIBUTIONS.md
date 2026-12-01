@@ -1,5 +1,13 @@
 # Credits, Licenses & Notices
 
+## Cinematic portfolio homepage
+
+- [GSAP and ScrollTrigger](https://gsap.com/) 3.15.1 animate the entrance and guide the scroll chapters. The browser builds retain their original notices.
+- [Lenis](https://github.com/darkroomengineering/lenis) 1.3.29 runs on GSAP’s animation ticker, with native scrolling available when motion is paused.
+- [Vanta NET](https://github.com/tengbao/vanta) 0.5.24 and [Three.js](https://threejs.org/) r187 render the contact section’s network.
+- [React Bits ClickSpark](https://reactbits.dev/animations/click-spark) provides feedback when a visitor selects a model component. The integration clamps the first animation frame’s elapsed time to zero or greater.
+- Third-party notices for the homepage integrations are in [`public/assets/vendor`](public/assets/vendor/). The signal-core geometry and shaders were created for this portfolio.
+
 This portfolio (`https://ridhaant.github.io/portfolio/`) uses the following packages, fonts, and project assets:
 
 - **Framework & Tooling:**

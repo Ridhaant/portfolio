@@ -1,3 +1,5 @@
+The [portfolio homepage](https://ridhaant.github.io/portfolio/) presents an original 3D signal core, scroll choreography, and the project case studies. The [engineering lab](https://ridhaant.github.io/portfolio/lab/) contains the hands-on applications and technical walkthrough described below. [Credits and licenses](ATTRIBUTIONS.md).
+
 <div align="center">
 
 <img src="docs/assets/portfolio-3d-hero.svg" alt="Ridhaant Thackur System Trace 3D Architecture Hero" width="100%" />
