@@ -1,0 +1,106 @@
+---
+import { withBase } from '../config/site';
+
+const jumps = [
+  { id: 'signal-trace', label: 'Overview' },
+  { id: 'relay-intake', label: 'Intake' },
+  { id: 'relay-route', label: 'Route' },
+  { id: 'relay-fallback', label: 'Failover' },
+  { id: 'relay-output', label: 'Output' },
+];
+---
+
+<section class="signal-relay" id="signal-trace" data-hero data-chapter data-relay-story aria-labelledby="hero-title">
+  <span class="story-alias" id="meet-me"></span>
+  <div class="relay-stage" data-relay-stage>
+    <div class="relay-visual" aria-hidden="true">
+      <div class="relay-grid"></div>
+      <img class="relay-poster" src={withBase('/assets/relay-poster.webp')} alt="" width="1440" height="828" fetchpriority="high">
+      <canvas data-relay-canvas></canvas>
+      <div class="relay-vignette"></div>
+    </div>
+
+    <div class="relay-hud eyeline" aria-hidden="true">
+      <span data-relay-focus>Market-data pipeline</span>
+      <span><i></i> Sample data</span>
+    </div>
+
+    <div class="story-container relay-copy">
+      <section class="relay-step relay-intro" data-relay-step data-title="Overview" id="relay-overview" aria-labelledby="hero-title">
+        <div class="relay-panel">
+          <p class="relay-author">Ridhaant Thackur <span>·</span> Software engineer</p>
+          <h1 id="hero-title">Follow<br>the signal<span>.</span></h1>
+          <p>Trace a market tick through the kind of real-time system I build, from the first price change to the screen an operator uses.</p>
+          <div class="relay-actions">
+            <a class="story-button primary" href="#relay-intake" data-relay-jump="1">Start the trace</a>
+            <a class="story-button relay-secondary" href="#work">Explore projects</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="relay-step" data-relay-step data-title="Intake" id="relay-intake" aria-labelledby="intake-title">
+        <div class="relay-panel">
+          <p class="eyeline relay-kicker">Intake</p>
+          <h2 id="intake-title">A price<br>moves<span>.</span></h2>
+          <p>An exchange publishes a price update. At intake, the system records where it came from and when it arrived.</p>
+          <div class="relay-readout" aria-label="Example incoming market tick">
+            <span>Example tick</span><strong>DEMO · 124.80</strong><span>Sequence 08432</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="relay-step" data-relay-step data-title="Route" id="relay-route" aria-labelledby="route-title">
+        <div class="relay-panel">
+          <p class="eyeline relay-kicker">Normalize and route</p>
+          <h2 id="route-title">Different feeds.<br>One format<span>.</span></h2>
+          <p>Each adapter emits a common tick format. A topic-based ZeroMQ stream then sends the update to the workers that need it.</p>
+          <dl class="relay-payload" aria-label="Example normalized tick">
+            <div><dt>symbol</dt><dd>DEMO</dd></div>
+            <div><dt>last</dt><dd>124.80</dd></div>
+            <div><dt>sequence</dt><dd>08432</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="relay-step" data-relay-step data-title="Failover" id="relay-fallback" aria-labelledby="fallback-title">
+        <div class="relay-panel">
+          <p class="eyeline relay-kicker">Failover</p>
+          <h2 id="fallback-title">Keep the last<br>valid quote<span>.</span></h2>
+          <p>When the primary stream drops, readers can open the last complete on-disk snapshot. Its timestamp tells them how old the quote is.</p>
+          <div class="relay-control">
+            <p class="relay-route-status" data-relay-route role="status">Primary stream active</p>
+            <button class="story-button primary" type="button" data-relay-failover aria-pressed="false" hidden>Interrupt primary route</button>
+            <a class="relay-inline" href={withBase('/lab/#simulation')}>Try the AlgoStack simulator</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="relay-step" data-relay-step data-title="Output" id="relay-output" aria-labelledby="output-title">
+        <div class="relay-panel">
+          <p class="eyeline relay-kicker">Operator view</p>
+          <h2 id="output-title">From tick<br>to dashboard<span>.</span></h2>
+          <p>In AlgoStack, operators can see feed health, scanner activity, and paper-trading positions from one workspace.</p>
+          <div class="relay-actions">
+            <a class="story-button primary" href={withBase('/projects/algostack/#demo-video')}>Watch actual walkthrough</a>
+            <a class="story-button relay-secondary" href="#work">See the project</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="relay-bottom story-container">
+      <nav class="relay-rail" aria-label="Signal story chapters">
+        <div class="relay-rail-meta">
+          <span class="eyeline"><b data-relay-index>01</b> <span aria-hidden="true">/</span> <span data-relay-label>Overview</span></span>
+          <a href="#work" data-relay-skip>Skip to projects</a>
+        </div>
+        <div class="relay-meter-track" aria-hidden="true"><span data-relay-meter></span></div>
+        <div class="relay-chapters">
+          {jumps.map(({ id, label }, index) => (
+            <a href={`#${id}`} data-relay-jump={index} aria-current={index === 0 ? 'step' : undefined}>{label}</a>
+          ))}
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>

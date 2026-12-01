@@ -4,12 +4,11 @@
   const base = new URL('./', document.currentScript.src);
   const story = document.querySelector('[data-journey]');
   const intro = document.querySelector('[data-hero]');
-  const heroScreen = intro?.querySelector('.hero-screen');
   const progressBar = document.querySelector('[data-progress]');
   const motionToggle = document.querySelector('[data-global-motion]');
   const contactBackdrop = document.querySelector('[data-vanta]');
   const header = document.querySelector('.story-header');
-  if (!story || !intro || !heroScreen || !progressBar || !motionToggle || !header) return;
+  if (!story || !intro || !progressBar || !motionToggle || !header) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const chapters = [...story.querySelectorAll('[data-chapter]')];
@@ -34,7 +33,6 @@
   let vantaImports = null;
   let loadingVanta = false;
   let vantaFailed = false;
-  let lastCameraProgress = -1;
   let lastChapter = -1;
 
   function updatePosition() {
@@ -49,20 +47,13 @@
     }
     if (y >= scrollRange - 4) chapter = chapters.length - 1;
 
-    let heroProgress = 0;
-    if (!paused) {
-      const cameraRange = Math.max(intro.offsetHeight - heroScreen.offsetHeight, intro.offsetHeight * 0.28, 1);
-      heroProgress = Math.min(1, Math.max(0, (header.offsetHeight - intro.getBoundingClientRect().top) / cameraRange));
-    }
-    if (chapter !== lastChapter || Math.abs(heroProgress - lastCameraProgress) > 0.001) {
-      lastCameraProgress = heroProgress;
+    if (chapter !== lastChapter) {
       lastChapter = chapter;
       const ref = `#${chapters[chapter]?.id || 'top'}`;
       for (const link of navLinks) {
         if (link.getAttribute('href') === ref) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
-      window.dispatchEvent(new CustomEvent('portfolio:camera', { detail: { progress: heroProgress, chapter } }));
     }
   }
 
@@ -84,9 +75,6 @@
       gsap.ticker.add(animateFrame);
     }
     animationContext = gsap.context(() => {
-      if (window.scrollY < 100 && !location.hash) {
-        gsap.from('.hero-copy-new > *', { y: 31, opacity: 0.24, duration: 0.85, stagger: 0.075, ease: 'power3.out' });
-      }
       for (const node of story.querySelectorAll('[data-reveal]')) {
         if (node.getBoundingClientRect().top < window.innerHeight * 0.94) continue;
         gsap.from(node, {
@@ -185,10 +173,15 @@
   reducedMotion.addEventListener('change', applyMotionPreference);
   window.addEventListener('scroll', schedulePosition, { passive: true });
   window.addEventListener('resize', schedulePosition, { passive: true });
+  window.addEventListener('portfolio:scroll-to', ({ detail }) => {
+    if (!scrollEngine || !Number.isFinite(detail?.top)) return;
+    detail.handled = true;
+    scrollEngine.scrollTo(detail.top, { duration: 0.95 });
+  });
   document.addEventListener('click', (event) => {
     if (!scrollEngine || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('.story a[href^="#"]');
-    if (!link || link.matches('.skip')) return;
+    if (!link || link.matches('.skip, [data-relay-jump]')) return;
     const fragment = link.getAttribute('href');
     const target = document.getElementById(fragment.slice(1));
     if (!target) return;
@@ -222,7 +215,7 @@
 
   let sparkModule;
   intro.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-part]');
+    const button = event.target.closest('[data-relay-failover], [data-relay-jump]');
     if (paused || !button || button.disabled || !event.detail) return;
     const point = { x: event.clientX, y: event.clientY };
     sparkModule ??= import(new URL('signal-feedback.js', base)).catch(() => null);
