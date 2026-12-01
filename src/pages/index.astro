@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ProjectDiagram from '../components/ProjectDiagram.astro';
-import SignalRelay from '../components/SignalRelay.astro';
+import PortfolioTour from '../components/PortfolioTour.astro';
 import { withBase } from '../config/site';
 
 const projects = (await getCollection('projects')).map(entry => entry.data).sort((a, b) => a.order - b.order);
@@ -29,8 +29,8 @@ const summaries: Record<string, string> = {
     <meta name="theme-color" content="#100e0d">
     <meta name="description" content="Ridhaant Thackur builds real-time market infrastructure, offline-first business software, and interactive systems.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Follow the Signal — Ridhaant Thackur">
-    <meta property="og:description" content="Follow a market tick through a 3D system, then explore the real software behind it.">
+    <meta property="og:title" content="Software in Motion — Ridhaant Thackur">
+    <meta property="og:description" content="Six scroll-driven software tours, from the AlgoStack startup terminal to gemstone packets, CRT pixels, and the shop counter.">
     <meta property="og:url" content="https://ridhaant.github.io/portfolio/">
     <meta property="og:image" content="https://ridhaant.github.io/portfolio/assets/portfolio-preview.jpg">
     <link rel="canonical" href="https://ridhaant.github.io/portfolio/">
@@ -39,13 +39,23 @@ const summaries: Record<string, string> = {
     <link rel="preload" href="assets/geist-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
     <link rel="stylesheet" href="assets/experience.css">
-    <link rel="stylesheet" href="assets/relay.css">
+    <link rel="stylesheet" href="assets/project-tour.css">
     <link rel="stylesheet" href="assets/vendor/lenis.css">
     <script is:inline defer src="assets/vendor/gsap.min.js"></script>
     <script is:inline defer src="assets/vendor/ScrollTrigger.min.js"></script>
     <script is:inline defer src="assets/vendor/lenis.js"></script>
-    <script is:inline defer src="assets/experience.js?v=relay"></script>
-    <script is:inline defer src="assets/relay-story.js"></script>
+    <script is:inline>
+      try {
+        if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('portfolio-motion') !== 'off' && sessionStorage.getItem('portfolio-project-tours-boot') !== 'seen') {
+          document.documentElement.dataset.boot = 'pending';
+          setTimeout(() => {
+            if (document.documentElement.dataset.boot === 'pending') delete document.documentElement.dataset.boot;
+          }, 7000);
+        }
+      } catch { /* viewing without storage skips the startup replay */ }
+    </script>
+    <script is:inline defer src="assets/experience.js?v=tour"></script>
+    <script is:inline defer src="assets/project-tour.js"></script>
   </head>
   <body class="story">
     <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +73,7 @@ const summaries: Record<string, string> = {
       <div class="story-progress" aria-hidden="true"><span data-progress></span></div>
     </header>
     <main id="main" data-journey>
-      <SignalRelay />
+      <PortfolioTour />
       <section class="story-work" id="work" data-chapter aria-labelledby="work-title">
         <span class="story-alias" id="projects"></span>
         <div class="story-container">
@@ -80,8 +90,8 @@ const summaries: Record<string, string> = {
               <div class="feature-actions"><a class="story-button primary" href={projectPath(featured.slug)}>Read case study</a><a class="story-button" href={withBase('/lab/#project-algostack')}>Open engineering lab</a></div>
             </div>
             <figure class="feature-image">
-              {featured.visual.src && <img src={withBase(featured.visual.src)} width={featured.visual.width} height={featured.visual.height} alt={featured.visual.alt} loading="lazy" decoding="async" />}
-              <figcaption>Dashboard capture{featured.video && ' · Video'}</figcaption>
+              <img src={withBase('/images/algostack-tour-desk.webp')} width="1440" height="900" alt="Captured AlgoStack crypto desk showing scanner activity, thresholds and feed status" loading="lazy" decoding="async" />
+              <figcaption>AlgoStack crypto desk · Interface capture</figcaption>
             </figure>
           </article>
           <div class="project-grid" aria-label="More projects">

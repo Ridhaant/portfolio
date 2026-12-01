@@ -81,7 +81,7 @@
     "mp4": "/videos/algostack-walkthrough.mp4",
     "webm": "/videos/algostack-walkthrough.webm",
     "vtt": "/videos/algostack-walkthrough.vtt",
-    "poster": "/images/algostack-live-nse.webp",
+    "poster": "/images/algostack-tour-desk.webp",
     "durationLabel": "12.3s",
     "caption": "Real-time Chromium walkthrough navigating AlgoStack v10.7/v10.9 MCX Commodity, Binance Crypto, 29-day historical P&L, and AI Assistant routes."
   },
@@ -90,11 +90,11 @@
   "visual": {
     "kind": "screenshot",
     "diagramType": "algostack",
-    "src": "/images/algostack-live-nse.webp",
+    "src": "/images/algostack-tour-desk.webp",
     "width": 1440,
     "height": 900,
-    "alt": "AlgoStack v10.7 live NSE Equity Trading Dash interface showing NSE Live feed status across 38 tracked stocks, scanner bars, and open positions",
-    "caption": "High-DPI capture of AlgoStack unified_dash_v3.py live Equity desk session.",
+    "alt": "AlgoStack crypto desk showing scanner activity, thresholds, and stale-feed status",
+    "caption": "AlgoStack crypto desk captured locally while the price feed was stale.",
     "simulated": false
   },
   "gallery": [

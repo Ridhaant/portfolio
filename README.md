@@ -1,4 +1,4 @@
-The [portfolio homepage](https://ridhaant.github.io/portfolio/) follows a sample market tick through intake, routing, failover, and the AlgoStack operator view. The five scenes use a procedural 3D relay, with chapter links, a route-interruption control, and a readable motion-paused version. The [engineering lab](https://ridhaant.github.io/portfolio/lab/) contains the hands-on applications and technical walkthrough described below. [Credits and licenses](ATTRIBUTIONS.md).
+The [portfolio homepage](https://ridhaant.github.io/portfolio/) opens with an illustrated AlgoStack startup replay, then walks through six software projects with scroll-driven 3D and chapter links. AlgoStack includes its related market-data, research, sentiment, and access-control projects. The [engineering lab](https://ridhaant.github.io/portfolio/lab/) contains the hands-on applications and technical walkthroughs described below. [Credits and licenses](ATTRIBUTIONS.md).
 
 <div align="center">
 

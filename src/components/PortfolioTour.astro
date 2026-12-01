@@ -1,0 +1,151 @@
+---
+import { projectTours } from '../data/project-tours';
+import { withBase } from '../config/site';
+import BootTerminal from './BootTerminal';
+
+const qr = withBase('/assets/sample-gemworld-label.png');
+const sweepHeights = [16, 26, 19, 38, 29, 47, 50, 39, 64, 59, 80, 61, 87, 68, 54, 37, 48, 25];
+const engineeringTraces = [
+  { layer: 'news', name: 'SentiTrade', example: 'Sample headline · Manufacturer raises its output forecast', entries: [
+    ['RSS', 'Read the published item'],
+    ['URL hash', 'Discard repeated articles'],
+    ['VADER + lexicon', 'Score the headline'],
+    ['Sector + ZeroMQ', 'Publish a tagged event'],
+  ] },
+  { layer: 'access', name: 'SentinelVault', example: 'Sample action · Analyst opens a workspace', entries: [
+    ['Sign-in', 'Verify the session and second factor'],
+    ['Role', 'Check the requested permission'],
+    ['Tenant', 'Scope which records are visible'],
+    ['Audit', 'Record the outcome in the audit history'],
+  ] },
+];
+---
+
+<section class="boot-overlay" data-boot-screen role="dialog" aria-modal="true" aria-labelledby="boot-title" hidden>
+  <BootTerminal>
+      <p class="boot-command"><span>$</span> <span data-boot-command></span><i></i></p>
+      <ol class="boot-output">
+        <li hidden><em>init</em> Read process configuration</li>
+        <li hidden><em>ready</em> Launch feed and scanner workers</li>
+        <li hidden><em>ready</em> Check transport and latest-state snapshot</li>
+        <li hidden><em>watch</em> Supervisor ready to monitor workers</li>
+      </ol>
+      <p class="boot-done" data-boot-done hidden>Startup replay complete. Opening AlgoStack.</p>
+  </BootTerminal>
+</section>
+
+<div class="portfolio-tours" data-hero data-project-tours>
+  <span class="story-alias" id="meet-me"></span>
+  <span class="story-alias" id="signal-trace"></span>
+  {projectTours.map((project, projectIndex) => (
+    <section
+      class="tour-project"
+      id={project.id}
+      data-project-tour
+      data-model={project.model}
+      data-chapter
+      aria-label={`${project.name} walkthrough`}
+      style={`--tour-duration:${project.steps.length * .63 + 1}`}
+    >
+      <div class="tour-stage" data-tour-stage>
+        <div class="tour-art" aria-hidden="true">
+          <img class="tour-poster" src={withBase(project.poster)} width="1440" height="828" alt="" loading={projectIndex === 0 ? 'eager' : 'lazy'} decoding="async">
+          <canvas
+            data-tour-canvas
+            data-relay-canvas={project.model === 'algo' ? '' : undefined}
+            data-qr-url={project.model === 'gem' ? qr : undefined}
+            data-dashboard-url={project.dashboard && withBase(project.dashboard)}
+            data-packet-id={project.model === 'gem' ? 'DEMO-EM-001' : undefined}
+            data-packet-stone={project.model === 'gem' ? 'Sample emerald' : undefined}
+            data-packet-weight={project.model === 'gem' ? '4.750 ct' : undefined}
+            data-packet-pieces={project.model === 'gem' ? '2' : undefined}
+          ></canvas>
+          <div class="tour-vignette"></div>
+        </div>
+
+        <header class="tour-hud story-container">
+          <p><span>{project.name}</span><span>{project.field}</span></p>
+          <p class="tour-hud-visual" data-tour-label>{project.steps[0].label}</p>
+        </header>
+
+        <div class="story-container tour-copy">
+          {project.steps.map((step,index) => (
+            <article class="tour-step" data-tour-step data-shot={step.shot} data-layer={step.layer} data-step-label={step.label} id={`${project.id}-${step.label.toLowerCase()}`}>
+              <div class="tour-step-inner">
+                <p class="tour-kicker">{projectIndex === 0 && index === 0 ? 'Ridhaant Thackur · Software engineer' : `${project.name} / ${step.label}`}</p>
+                {projectIndex === 0 && index === 0 ? <h1>{step.title}</h1> : <h2>{step.title}</h2>}
+                <p class="tour-description">{step.description}</p>
+                <ul class="tour-details">
+                  {step.details.map(detail => <li>{detail}</li>)}
+                </ul>
+                {projectIndex === 0 && index === 0 && <div class="tour-links">
+                  <a class="story-button tour-entry" href="#algostack-price" data-tour-jump="1">Follow the first tick</a>
+                  <button class="story-button tour-replay" type="button" data-boot-replay hidden>Replay startup</button>
+                </div>}
+                {step.links && <div class="tour-links">
+                  {step.links.map(({ label, href }) => <a class="story-button" href={withBase(href)}>{label}</a>)}
+                </div>}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {project.model === 'algo' && <div class="tour-float tour-market" data-tour-layer="price">
+          <div class="tour-float-top"><span>Sample feed</span><span data-price-sequence>08340</span></div>
+          <div class="tour-market-value"><strong data-price-value>₹124.80</strong><span>DEMO</span></div>
+          <canvas width="690" height="315" data-price-trace aria-label="Chart of sample prices advancing as you scroll" role="img"></canvas>
+          <p>Each pulse represents a new sample tick.</p>
+        </div>}
+
+        {project.model === 'algo' && <div class="tour-float tour-sweep" data-tour-layer="sweep">
+          <div class="tour-float-top"><span>VectorSweep</span><span>Sample grid</span></div>
+          <div class="tour-sweep-grid" aria-hidden="true">
+            {sweepHeights.map((height, index) => <i style={`--sample-height:${height}%;--sample-index:${index}`}></i>)}
+          </div>
+          <p>Columns represent sample parameter combinations.</p>
+        </div>}
+
+        {project.model === 'algo' && engineeringTraces.map(trace => <div class="tour-float tour-trace" data-tour-layer={trace.layer}>
+          <div class="tour-float-top"><span>{trace.name}</span><span>Sample flow</span></div>
+          <p>{trace.example}</p>
+          <ol>
+            {trace.entries.map(([title, detail], index) => <li style={`--stage-offset:${index * .22}`}><b>{title}</b><span>{detail}</span></li>)}
+          </ol>
+        </div>)}
+
+        {project.model === 'gem' && <div class="tour-float tour-qr" data-tour-layer="qr">
+          <figure><img src={qr} width="330" height="330" alt="Scannable QR code for the fictional GemWorld packet"><span aria-hidden="true"></span></figure>
+          <div><strong>DEMO-EM-001</strong><span>Packet label · Sample</span></div>
+        </div>}
+
+        {project.model === 'gem' && <div class="tour-float tour-record" data-tour-layer="record">
+          <div class="tour-float-top"><span>QR resolved</span><span>Sample packet</span></div>
+          <h3>DEMO-EM-001</h3>
+          <dl><div><dt>Stone</dt><dd>Sample emerald</dd></div><div><dt>Weight</dt><dd>4.750 ct</dd></div><div><dt>Pieces</dt><dd>2</dd></div><div><dt>Storage</dt><dd>Demo Box</dd></div></dl>
+          <a class="story-button" href={withBase('/sample-packet/')}>View sample record</a>
+        </div>}
+
+        {project.dashboard && <figure class="tour-float tour-screen" data-tour-layer="dashboard">
+          <img src={withBase(project.dashboard)} alt={`${project.name} interface capture`} width="1440" height="800" loading="lazy" decoding="async">
+          <figcaption>Captured application interface</figcaption>
+        </figure>}
+
+        {project.model === 'crm' && <div class="tour-float tour-record tour-ledger" data-tour-layer="invoice">
+          <div class="tour-float-top"><span>Dealer invoice</span><span>Sample ledger</span></div>
+          <h3>₹48,000</h3>
+          <dl><div><dt>First payment</dt><dd>₹20,000</dd></div><div><dt>Second payment</dt><dd>₹28,000</dd></div><div><dt>Balance</dt><dd data-crm-balance>₹48,000</dd></div></dl>
+        </div>}
+
+        <div class="story-container tour-dock-holder">
+          <nav class="tour-dock" aria-label={`${project.name} chapters`}>
+            <div class="tour-dock-top"><span>{project.name}</span><a href={projectIndex + 1 < projectTours.length ? `#${projectTours[projectIndex + 1].id}` : '#work'}>{projectIndex + 1 < projectTours.length ? 'Next project' : 'Project directory'}</a></div>
+            <div class="tour-meter" aria-hidden="true"><span data-tour-meter></span></div>
+            <div class="tour-chapter-links" style={`--chapter-count:${project.steps.length}`}>
+              {project.steps.map((step,index) => <a href={`#${project.id}-${step.label.toLowerCase()}`} data-tour-jump={index}>{step.label}</a>)}
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+  ))}
+</div>

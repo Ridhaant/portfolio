@@ -6,7 +6,9 @@
 - [Lenis](https://github.com/darkroomengineering/lenis) 1.3.29 runs on GSAP’s animation ticker, with native scrolling available when motion is paused.
 - [Vanta NET](https://github.com/tengbao/vanta) 0.5.24 and [Three.js](https://threejs.org/) r187 render the contact section’s network.
 - [React Bits ClickSpark](https://reactbits.dev/animations/click-spark) provides feedback on chapter and failover controls. The integration clamps the first animation frame’s elapsed time to zero or greater.
-- Third-party notices for the homepage integrations are in [`public/assets/vendor`](public/assets/vendor/). The relay geometry, materials, and shaders were created for this portfolio.
+- The startup replay adapts the MIT-licensed [Magic UI Terminal from 21st.dev](https://21st.dev/%40dillionverma/components/terminal). Its notice is included in the vendor directory.
+- [Clash Display](https://www.fontshare.com/fonts/clash-display) is served by Fontshare for project headlines. [Supahero](https://supahero.io/) informed the full-screen hero framing.
+- Third-party notices for the homepage integrations are in [`public/assets/vendor`](public/assets/vendor/). The project models, materials, and shaders were created for this portfolio.
 
 This portfolio (`https://ridhaant.github.io/portfolio/`) uses the following packages, fonts, and project assets:
 

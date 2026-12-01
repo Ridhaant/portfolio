@@ -1,0 +1,34 @@
+---
+import { withBase } from '../../config/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d13">
+    <meta name="description" content="A fictional inventory packet for Ridhaant Thackur’s GemWorld walkthrough.">
+    <title>Sample packet DEMO-EM-001 — GemWorld</title>
+    <link rel="stylesheet" href={withBase('/assets/site.css')}>
+    <link rel="stylesheet" href={withBase('/assets/experience.css')}>
+  </head>
+  <body class="case-page">
+    <main class="wrap case">
+      <div class="case-head">
+        <p class="eyeline">GemWorld · Fictional sample</p>
+        <h1>DEMO-EM-001<span>.</span></h1>
+        <p>This is the sample record shown when you scan the label in the GemWorld walkthrough.</p>
+      </div>
+      <dl class="built-grid">
+        <div><dt>Stone</dt><dd>Sample emerald</dd></div>
+        <div><dt>Total weight</dt><dd>4.750 ct</dd></div>
+        <div><dt>Pieces</dt><dd>2</dd></div>
+        <div><dt>Storage</dt><dd>Demo Box</dd></div>
+      </dl>
+      <div class="case-next">
+        <a class="button" href={withBase('/#gemworld-scan')}>Return to GemWorld</a>
+        <a class="button primary" href={withBase('/projects/gem-vault/')}>Read the GemVault case study</a>
+      </div>
+    </main>
+  </body>
+</html>

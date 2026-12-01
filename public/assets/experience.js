@@ -181,7 +181,7 @@
   document.addEventListener('click', (event) => {
     if (!scrollEngine || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('.story a[href^="#"]');
-    if (!link || link.matches('.skip, [data-relay-jump]')) return;
+    if (!link || link.matches('.skip, [data-relay-jump], [data-tour-jump]')) return;
     const fragment = link.getAttribute('href');
     const target = document.getElementById(fragment.slice(1));
     if (!target) return;
@@ -215,7 +215,7 @@
 
   let sparkModule;
   intro.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-relay-failover], [data-relay-jump]');
+    const button = event.target.closest('[data-relay-failover], [data-relay-jump], [data-tour-jump]');
     if (paused || !button || button.disabled || !event.detail) return;
     const point = { x: event.clientX, y: event.clientY };
     sparkModule ??= import(new URL('signal-feedback.js', base)).catch(() => null);
