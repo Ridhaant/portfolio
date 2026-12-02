@@ -16,11 +16,11 @@ const shots = [
   { eye: [7.25, 3.85, 7.1], look: [2.30, 0.47, 0.44], shift: 0.15, open: 0.035, input: 0.43, output: 1.00, fault: 0 },
 ];
 
-export function createRelayScene(canvas) {
+export function createRelayScene(canvas, options = {}) {
   if (!canvas) return null;
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !options.mobile, powerPreference: 'low-power' });
   } catch {
     return null;
   }
@@ -271,7 +271,7 @@ export function createRelayScene(canvas) {
   }
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const settings = { progress: 0, chapter: 0, local: 0, paused: false, mobile: false, failover: undefined };
+  const settings = { progress: 0, chapter: 0, local: 0, paused: false, mobile: Boolean(options.mobile), failover: undefined };
   const pointer = new T.Vector2();
   const pointerNow = new T.Vector2();
   const pickPosition = new T.Vector2();
@@ -290,7 +290,7 @@ export function createRelayScene(canvas) {
 
   function resize() {
     const bounds = canvas.getBoundingClientRect();
-    const scale = Math.min(window.devicePixelRatio || 1, 1.42, 1840 / Math.max(1, bounds.width));
+    const scale = Math.min(window.devicePixelRatio || 1, settings.mobile ? 0.87 : 1.42, 1840 / Math.max(1, bounds.width));
     const w = Math.round(bounds.width);
     const h = Math.round(bounds.height);
     if (!w || !h) return false;
@@ -342,7 +342,7 @@ export function createRelayScene(canvas) {
 
     const open = v('open');
     const faultTarget = typeof settings.failover === 'boolean' ? Number(settings.failover) : v('fault');
-    faultLevel = staticMotion || still ? faultTarget : mix(faultLevel, faultTarget, 1 - Math.exp(-9 * dt));
+    faultLevel = staticMotion || mobile || still ? faultTarget : mix(faultLevel, faultTarget, 1 - Math.exp(-9 * dt));
     const fault = faultLevel;
     const pulse = staticMotion ? 0.72 : 0.71 + 0.29 * Math.sin(time * 5.1);
     circuit.position.set(-open * 0.09, 0.47 + open * 0.26, open * 0.07);
@@ -374,7 +374,7 @@ export function createRelayScene(canvas) {
       if (focusLabel) focusLabel.textContent = match?.object.userData.relayLabel || defaultFocus;
     }
     if (canvas.dataset.ready !== 'true') canvas.dataset.ready = 'true';
-    if (!staticMotion && !still) schedule();
+    if (!staticMotion && !mobile && !still) schedule();
   }
 
   function schedule() {
@@ -399,7 +399,7 @@ export function createRelayScene(canvas) {
   }
 
   canvas.parentElement?.addEventListener('pointermove', (event) => {
-    if (reduced.matches || settings.paused || event.pointerType === 'touch') return;
+    if (reduced.matches || settings.paused || settings.mobile || event.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
     pointerInScene = true;
     pointer.set(clamp((event.clientX - rect.left) / Math.max(1, rect.width) * 2 - 1, -1, 1), clamp((event.clientY - rect.top) / Math.max(1, rect.height) * 2 - 1, -1, 1));

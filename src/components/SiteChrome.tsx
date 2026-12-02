@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
-import { SITE_META, buildUtmUrl } from '../config/site';
+import { RESUME_URL, SITE_META, buildUtmUrl } from '../config/site';
 import { FAQ_ITEMS } from '../data/faq';
 import { copyToClipboard, emitToast } from '../utils/clipboard';
 
@@ -528,6 +528,7 @@ export default function SiteChrome({ basePath, projects }: SiteChromeProps) {
                   <a href={`mailto:${SITE_META.email}`} className="btn-secondary">
                     Direct Email Client
                   </a>
+                  <a href={SITE_META.phoneHref} className="btn-secondary">Call {SITE_META.phoneDisplay}</a>
                 </div>
               </form>
             </div>
@@ -568,6 +569,9 @@ export default function SiteChrome({ basePath, projects }: SiteChromeProps) {
               </a>
               <a href={`${cleanBase}/projects/`} onClick={() => setMobileOpen(false)}>
                 All Case Studies Directory
+              </a>
+              <a href={`${cleanBase}${RESUME_URL}`} target="_blank" rel="noopener" onClick={() => setMobileOpen(false)}>
+                Résumé
               </a>
             </nav>
             <div className="mobile-drawer-tools">

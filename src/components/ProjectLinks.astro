@@ -1,0 +1,37 @@
+---
+import type { ProjectEntry } from '../content.config';
+
+interface Props {
+  project: Pick<ProjectEntry, 'slug' | 'title' | 'repoUrl' | 'liveSite'>;
+  variant?: 'case' | 'tour' | 'compact';
+}
+
+const { project, variant = 'case' } = Astro.props;
+const tourClass = variant === 'tour' ? 'story-button' : undefined;
+const repoClass = variant === 'case' ? (project.liveSite ? 'btn-secondary' : 'btn-primary') : tourClass;
+const siteClass = variant === 'case' ? 'btn-primary' : tourClass;
+---
+
+<div class:list={['project-links', `project-links--${variant}`]} role="group" aria-label={`${project.title} external links`}>
+  {project.liveSite && (
+    <a class={siteClass} href={project.liveSite.url} target="_blank" rel="noopener noreferrer" data-utm-tag={`cs_site_${project.slug}`}>
+      Live website
+    </a>
+  )}
+  <a class={repoClass} href={project.repoUrl} target="_blank" rel="noopener noreferrer" data-utm-tag={`cs_repo_${project.slug}`}>
+    GitHub repository
+  </a>
+</div>
+
+<style>
+  .project-links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+  .project-links--tour { margin-top: .65rem; }
+  .project-links--tour a { min-height: 40px; }
+  .project-links--compact { gap: .35rem 1rem; padding: .35rem 1.1rem; color: #722b21; border: 1px solid #c4b3a5; border-top: 0; background: #f6f2eb; }
+  .project-links--compact a { display: inline-flex; min-height: 2rem; align-items: center; font-size: .88rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+  :global(.work-card:has(.project-links--compact)) { display: flex; flex-direction: column; }
+  :global(.work-card:has(.project-links--compact) > .work-card-link) { flex: 1; height: auto; }
+  @media (max-width: 580px) {
+    .project-links--tour a { min-height: 34px; padding: .42rem .52rem; font-size: .76rem; }
+  }
+</style>

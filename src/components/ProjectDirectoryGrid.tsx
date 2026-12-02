@@ -23,8 +23,7 @@ export interface ProjectCardData {
   hasVideo?: boolean;
   videoDuration?: string;
   repoUrl: string;
-  demoUrl?: string;
-  demoLabel?: string;
+  liveSiteUrl?: string;
   skillsDemonstrated: string[];
   visual: {
     kind: 'screenshot' | 'diagram';
@@ -272,27 +271,27 @@ export default function ProjectDirectoryGrid({
                   </div>
 
                   <div className="card-actions">
-                    <a href={projectHref(p.slug)} className="action-link action-primary">
-                      Case study -&gt;
-                    </a>
+                    {p.liveSiteUrl && (
+                      <a
+                        href={buildUtmUrl(p.liveSiteUrl, `card_site_${p.slug}`, utmEnabled)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-link action-primary"
+                      >
+                        Live website
+                      </a>
+                    )}
                     <a
                       href={buildUtmUrl(p.repoUrl, `card_source_${p.slug}`, utmEnabled)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="action-link"
+                      className={p.liveSiteUrl ? 'action-link' : 'action-link action-primary'}
                     >
-                      Source
+                      GitHub repository
                     </a>
-                    {p.demoUrl && (
-                      <a
-                        href={buildUtmUrl(p.demoUrl, `card_demo_${p.slug}`, utmEnabled)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="action-link"
-                      >
-                        Live demo
-                      </a>
-                    )}
+                    <a href={projectHref(p.slug)} className="action-link">
+                      Case study
+                    </a>
                   </div>
                 </div>
               </article>

@@ -19,7 +19,7 @@
   };
   const imports = new Map();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const small = matchMedia('(max-width: 650px)');
+  const compact = matchMedia('(max-width: 650px), (hover: none) and (pointer: coarse)');
   const gsap = window.gsap;
   const documentRoot = document.documentElement;
   const clamp = value => Math.max(0, Math.min(1, value));
@@ -60,6 +60,9 @@
   let booting = false;
   let bootExit = 0;
   let motionBookmark;
+  let layoutDirty = true;
+  let pinnedTop = 0;
+  let viewportHeight = 0;
 
   const bootSkip = boot.querySelector('[data-boot-skip]');
   const bootReplay = root.querySelector('[data-boot-replay]');
@@ -111,6 +114,7 @@
     clearTimeout(bootExit);
     if (moveToTop) scrollTop(0,false);
     booting = true;
+    setActive(null);
     boot.hidden = false;
     delete boot.dataset.leaving;
     documentRoot.dataset.boot = 'running';
@@ -135,12 +139,30 @@
   function scrollTop(top, animate) {
     const detail = {top:Math.max(0, top), handled:false};
     if (animate) window.dispatchEvent(new CustomEvent('portfolio:scroll-to',{detail}));
-    if (!detail.handled) window.scrollTo({top:detail.top, behavior:'instant'});
+    if (!detail.handled) window.scrollTo({top:detail.top, behavior:animate ? 'smooth' : 'instant'});
   }
 
   const pageTop = element => element.getBoundingClientRect().top + window.scrollY;
-  const travel = tour => Math.max(1, tour.section.offsetHeight - tour.stage.offsetHeight);
-  const scrollAtProgress = (tour,progress) => pageTop(tour.section) - header.offsetHeight + progress * travel(tour);
+
+  function measureLayout(y) {
+    if (!layoutDirty) return;
+    pinnedTop = header.offsetHeight;
+    viewportHeight = window.innerHeight;
+    for (const tour of tours) {
+      const bounds = tour.section.getBoundingClientRect();
+      tour.top = bounds.top + y;
+      tour.bottom = bounds.bottom + y;
+      tour.travel = Math.max(1, tour.section.offsetHeight - tour.stage.offsetHeight);
+      if (!immersive || tour.failed) tour.stepTops = tour.steps.map(step => step.getBoundingClientRect().top + y);
+    }
+    layoutDirty = false;
+  }
+
+  function scrollAtProgress(tour,progress) {
+    measureLayout(window.scrollY);
+    return tour.top - pinnedTop + progress * tour.travel;
+  }
+
   function scrollTarget(tour,index) {
     if (!immersive || tour.failed) return pageTop(tour.steps[index]) - header.offsetHeight - 12;
     const part = index === 0 ? 0 : (index + .32) / tour.steps.length;
@@ -214,6 +236,7 @@
     const index = Math.max(0,tour.index);
     tour.failed = true;
     tour.section.dataset.tourMode = 'static';
+    layoutDirty = true;
     showChapter(tour,index,true);
     if (active === tour) scrollTop(scrollTarget(tour,index),false);
   }
@@ -235,6 +258,10 @@
     const previous = active;
     active = next;
     clearScene(previous);
+    if (previous?.currentLayer) {
+      previous.currentLayer = '';
+      for (const layer of previous.layers) layer.removeAttribute('data-visible');
+    }
     if (next) next.contextRetries = 0;
   }
 
@@ -258,6 +285,7 @@
       attempted = true;
       tour.scene = module[create](canvas, {
         project:tour.model,
+        mobile:compact.matches,
         qrUrl:canvas.dataset.qrUrl,
         dashboardUrl:canvas.dataset.dashboardUrl,
       });
@@ -282,13 +310,14 @@
     const changesLayout = immersive !== nextMode;
     const scrollBefore = window.scrollY;
     const saveProgress = changesLayout && immersive && before && !before.tour.failed;
-    const preservedProgress = saveProgress ? before.tour.scrollProgress ?? clamp((scrollBefore - scrollAtProgress(before.tour,0)) / travel(before.tour)) : 0;
+    const preservedProgress = saveProgress ? before.tour.scrollProgress ?? clamp((scrollBefore - scrollAtProgress(before.tour,0)) / before.tour.travel) : 0;
     immersive = nextMode;
     if (!immersive) clearScene(active);
     for (const tour of tours) {
       tour.section.dataset.tourMode = immersive && !tour.failed ? 'immersive' : 'static';
       showChapter(tour,Math.max(0,tour.index),true);
     }
+    layoutDirty = true;
     if (bootReplay) bootReplay.hidden = paused;
     if (before && changesLayout) {
       const resumeBookmark = immersive && motionBookmark?.tour === before.tour && Math.abs(scrollBefore - motionBookmark.staticTop) < 10;
@@ -319,7 +348,7 @@
       tour.focusIndex = -1;
     }
     if (tour.label) tour.label.textContent = tour.steps[index].dataset.stepLabel;
-    if (enabled && gsap && previous >= 0 && previous !== index && active === tour) {
+    if (enabled && !compact.matches && gsap && previous >= 0 && previous !== index && active === tour) {
       gsap.fromTo(tour.steps[index].querySelector('.tour-step-inner'), {
         opacity:.28, y:index > previous ? 17 : -12,
       }, {opacity:1,y:0,duration:.49,ease:'power2.out',clearProps:'opacity,transform',overwrite:true});
@@ -329,25 +358,31 @@
   const priceReplay = window.portfolioPriceReplay;
   const ledger = root.querySelector('[data-crm-balance]');
 
-  function paint(tour,bounds) {
+  function paint(tour,y) {
     const enabled = immersive && !tour.failed;
-    const motionProgress = enabled ? clamp((header.offsetHeight - bounds.top) / travel(tour)) : 0;
+    const motionProgress = enabled ? clamp((y + pinnedTop - tour.top) / tour.travel) : 0;
     if (enabled) tour.scrollProgress = motionProgress;
     let position = motionProgress * tour.steps.length;
     if (!enabled) {
-      const guide = header.offsetHeight + window.innerHeight * .22;
-      tour.steps.forEach((step,i) => { if (step.getBoundingClientRect().top < guide) position = i; });
+      const guide = y + pinnedTop + viewportHeight * .22;
+      tour.stepTops.forEach((top,i) => { if (top < guide) position = i; });
     }
     const index = Math.min(tour.steps.length - 1,Math.floor(position));
     const local = clamp(position - index);
     showChapter(tour,index);
     const activeStep = tour.steps[index];
     const layer = enabled && tour === active ? activeStep.dataset.layer : '';
-    for (const element of tour.layers) element.toggleAttribute('data-visible',layer === element.dataset.tourLayer);
+    if (layer !== tour.currentLayer) {
+      tour.currentLayer = layer;
+      for (const element of tour.layers) element.toggleAttribute('data-visible',layer === element.dataset.tourLayer);
+    }
     if (tour === active) {
-      tour.stage.style.setProperty('--tour-local',local.toFixed(3));
+      if (layer === 'qr' || layer === 'sweep' || layer === 'news' || layer === 'access') tour.stage.style.setProperty('--tour-local',local.toFixed(3));
       if (layer === 'price') priceReplay?.update(local);
-      if (layer === 'invoice' && ledger) ledger.textContent = local > .69 ? '₹0' : local > .31 ? '₹28,000' : '₹48,000';
+      if (layer === 'invoice' && ledger) {
+        const balance = local > .69 ? '₹0' : local > .31 ? '₹28,000' : '₹48,000';
+        if (ledger.textContent !== balance) ledger.textContent = balance;
+      }
     }
     if (tour.meter) tour.meter.style.transform = `scaleX(${enabled ? motionProgress : index / Math.max(1,tour.steps.length - 1)})`;
     if (!enabled || tour !== active) return;
@@ -358,7 +393,7 @@
     const progress = mix(firstShot,secondShot,ease(clamp((local - .40) / .60)));
     tour.sceneState = {
       progress, chapter:index, local,
-      paused:booting, mobile:small.matches, active:!booting,
+      paused:booting, mobile:compact.matches, active:!booting,
       failover:tour.model === 'algo' ? activeStep.dataset.stepLabel === 'Recover' : undefined,
     };
     if (tour.scene) tour.scene.update(tour.sceneState);
@@ -367,16 +402,28 @@
 
   function update() {
     frame = 0;
-    const midpoint = window.innerHeight * .48;
-    const measurements = tours.map(tour => [tour,tour.section.getBoundingClientRect()]);
-    const match = measurements.find(([,bounds]) => bounds.top <= midpoint && bounds.bottom > midpoint);
-    setActive(match?.[0] || null);
-    for (const [tour,bounds] of measurements) {
-      if (tour === active || (bounds.top < window.innerHeight && bounds.bottom > 0)) paint(tour,bounds);
+    if (booting) return;
+    const y = window.scrollY;
+    measureLayout(y);
+    const midpoint = y + viewportHeight * .48;
+    setActive(tours.find(tour => tour.top <= midpoint && tour.bottom > midpoint) || null);
+    for (const tour of tours) {
+      if (tour === active || (tour.top < y + viewportHeight && tour.bottom > y)) paint(tour,y);
     }
   }
 
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  function refreshLayout() {
+    layoutDirty = true;
+    schedule();
+  }
+
+  if (typeof ResizeObserver === 'function') {
+    const layout = new ResizeObserver(refreshLayout);
+    layout.observe(root);
+    layout.observe(header);
+    for (const tour of tours) layout.observe(tour.stage);
+  }
 
   for (const tour of tours) {
     tour.section.addEventListener('click',event => {
@@ -399,7 +446,7 @@
     setMode();
   });
   window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('resize',refreshLayout,{passive:true});
   window.addEventListener('hashchange',followProjectHash);
   window.addEventListener('pagehide',event => {
     if (event.persisted) return;

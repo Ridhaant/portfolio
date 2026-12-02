@@ -5,6 +5,7 @@ export interface TourStep {
   details: string[];
   shot?: number;
   layer?: 'price' | 'sweep' | 'news' | 'access' | 'qr' | 'record' | 'dashboard' | 'invoice';
+  projectSlug?: string;
   links?: { label: string; href: string }[];
 }
 
@@ -15,6 +16,7 @@ export interface ProjectTour {
   field: string;
   poster: string;
   dashboard?: string;
+  projectSlug?: string;
   steps: TourStep[];
 }
 
@@ -34,7 +36,7 @@ export const projectTours: ProjectTour[] = [
         details: ['Buy Above, Sell Below, and First Target each have a separate level on the chart.', 'Keep scrolling to reach the first target, or replay the crossing from the chart.'],
       },
       {
-        label: 'Route', title: 'One format for every feed.', shot: .5,
+        label: 'Route', title: 'One format for every feed.', shot: .5, projectSlug: 'nexus-price-bus',
         description: 'Nexus Price Bus brings different market feeds into one event format and filters unchanged prices before publishing updates to interested workers.',
         details: ['ZeroMQ topics let consumers subscribe to the stream they need.', 'A local latest-state file provides a separate read path.'],
         links: [{ label: 'Read the Nexus case study', href: '/projects/nexus-price-bus/' }],
@@ -45,19 +47,19 @@ export const projectTours: ProjectTour[] = [
         details: ['The writer creates a temporary JSON file, then atomically replaces the previous snapshot.', 'The timestamp exposes stale data. A snapshot preserves latest state, while a tick-by-tick history needs separate storage.'],
       },
       {
-        label: 'Sweep', title: 'Test the grid in parallel.', shot: .53, layer: 'sweep',
+        label: 'Sweep', title: 'Test the grid in parallel.', shot: .53, layer: 'sweep', projectSlug: 'vectorsweep',
         description: 'VectorSweep evaluates many strategy configurations against a price series. Each column in the illustration stands for a sample configuration.',
         details: ['Array operations update candidate state across thresholds.', 'Backend options include NumPy, Numba, and CuPy. CUDA needs compatible hardware and software.'],
         links: [{ label: 'Read the VectorSweep case study', href: '/projects/vectorsweep/' }],
       },
       {
-        label: 'News', title: 'Give the tick context.', shot: .6, layer: 'news',
+        label: 'News', title: 'Give the tick context.', shot: .6, layer: 'news', projectSlug: 'sentitrade',
         description: 'SentiTrade turns published market headlines into structured context for the operator desk.',
         details: ['Poll RSS feeds, deduplicate article URLs, then score the headline with VADER and an Indian-market lexicon.', 'Tag likely sectors and send the results downstream as structured events.'],
         links: [{ label: 'Read the SentiTrade case study', href: '/projects/sentitrade/' }],
       },
       {
-        label: 'Access', title: 'Know who can act.', shot: .84, layer: 'access',
+        label: 'Access', title: 'Know who can act.', shot: .84, layer: 'access', projectSlug: 'sentinelvault',
         description: 'SentinelVault covers identity and audit controls around a self-hosted system.',
         details: ['Role permissions and tenant boundaries scope what users can access.', 'TOTP and hashed recovery codes support sign-in. A hash-linked audit log lets an operator check its integrity.'],
         links: [{ label: 'Read the SentinelVault case study', href: '/projects/sentinelvault/' }],
@@ -71,7 +73,7 @@ export const projectTours: ProjectTour[] = [
     ],
   },
   {
-    id: 'gemworld', model: 'gem', name: 'GemWorld', field: 'GemVault inventory workflow',
+    id: 'gemworld', model: 'gem', name: 'GemWorld', field: 'GemVault inventory workflow', projectSlug: 'gem-vault',
     poster: '/assets/tour-gem-poster.webp', dashboard: '/images/gemworld-tour-inventory.webp',
     steps: [
       {
@@ -99,7 +101,7 @@ export const projectTours: ProjectTour[] = [
         label: 'Vault', title: 'From one packet to the vault.', layer: 'dashboard',
         description: 'GemVault groups many packets by box and supports inventory search, valuation, sales, and printed QR labels.',
         details: ['The local service uses FastAPI and SQLite. The browser demo can fall back to device-local IndexedDB.', 'The pictured packet was created in a clean demo with fictional values.'],
-        links: [{ label: 'Explore GemVault', href: '/projects/gem-vault/' }, { label: 'Watch the walkthrough', href: '/projects/gem-vault/#demo-video' }],
+        links: [{ label: 'Read the GemVault case study', href: '/projects/gem-vault/' }, { label: 'Watch the recorded demo', href: '/projects/gem-vault/#demo-video' }],
       },
     ],
   },
@@ -136,7 +138,7 @@ export const projectTours: ProjectTour[] = [
     ],
   },
   {
-    id: 'darbar-pos', model: 'pos', name: 'Om’s Dehlii Darbar POS', field: 'Counter billing',
+    id: 'darbar-pos', model: 'pos', name: 'Om’s Dehlii Darbar POS', field: 'Counter billing', projectSlug: 'om-dehlii-darbar-pos',
     poster: '/assets/tour-retail-pos-poster.webp', dashboard: '/images/billing-pos-active.webp',
     steps: [
       {
@@ -169,7 +171,7 @@ export const projectTours: ProjectTour[] = [
       { label: 'Browse', title: 'Start at the produce market.', description: 'A wholesale buyer browses crops by variety and origin in English or Hindi.', details: ['The catalogue displays product, grade, and location information.'] },
       { label: 'Choose', title: 'Choose a crop and quantity.', description: 'A crop selection prefills a sourcing request so the buyer can specify needs without retyping product details.', details: ['Price, freight, and packaging can be kept as separate quote components.'] },
       { label: 'Request', title: 'Submit a sourcing request.', description: 'The assisted flow collects the buyer’s requirements and hands them to the next stage of the sourcing process.', details: ['The public pilot keeps sample requests in the browser. The full project includes a separate server-backed path.'] },
-      { label: 'Receipt', title: 'Get a request reference.', layer: 'dashboard', description: 'The local pilot issues a reference the buyer can use to identify the request.', details: ['The receipt confirms an enquiry. Ordering, payment, and fulfillment are separate workflows.'], links: [{ label: 'Explore KhetSetu', href: '/projects/khetsetu/' }, { label: 'Watch the pilot demo', href: '/projects/khetsetu/#demo-video' }] },
+      { label: 'Receipt', title: 'Get a request reference.', layer: 'dashboard', description: 'The local pilot issues a reference the buyer can use to identify the request.', details: ['The receipt confirms an enquiry. Ordering, payment, and fulfillment are separate workflows.'], links: [{ label: 'Read the KhetSetu case study', href: '/projects/khetsetu/' }, { label: 'Watch the recorded demo', href: '/projects/khetsetu/#demo-video' }] },
     ],
   },
   {

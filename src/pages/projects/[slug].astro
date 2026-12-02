@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectDiagram from '../../components/ProjectDiagram.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
 import MediaGallery from '../../components/MediaGallery';
 import ProjectVideoPlayer from '../../components/ProjectVideoPlayer';
 import { BASE_PATH, withBase } from '../../config/site';
@@ -62,32 +63,12 @@ const { project, prev, next } = Astro.props;
         <p class="cs-outcome">{project.summary}</p>
 
         <div class="cs-actions">
-          <a
-            href={project.repoUrl}
-            data-utm-tag={`cs_repo_${project.slug}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary"
-          >
-            View repository on GitHub
-          </a>
-          {project.demo && (
-            <a
-              href={project.demo.url}
-              data-utm-tag={`cs_demo_${project.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              {project.demo.label}
-            </a>
-          )}
+          <ProjectLinks project={project} />
+          {project.video && <a href="#demo-video" class="btn-ghost">Watch recorded demo</a>}
         </div>
 
-        {project.demo?.credentialsNote && (
-          <p class="demo-note mono-code">
-            Verified demo note ({project.demo.verifiedAt}): {project.demo.credentialsNote}
-          </p>
+        {project.liveSite?.note && (
+          <p class="live-site-note">{project.liveSite.note}</p>
         )}
       </header>
 
@@ -353,7 +334,7 @@ const { project, prev, next } = Astro.props;
     flex-wrap: wrap;
     gap: 0.8rem;
   }
-  .demo-note {
+  .live-site-note {
     margin: 0.9rem 0 0;
     color: var(--accent-mint);
     font-size: 0.8rem;

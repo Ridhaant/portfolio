@@ -13,6 +13,11 @@
   "commitSha": "b25201d",
   "updatedAt": "2026-11-30",
   "blueprintOnly": false,
+  "liveSite": {
+    "url": "https://omsdehliidarbarmithaiwala.github.io/Billing/",
+    "note": "The GitHub Pages terminal calculates bills in the browser and can prepare a receipt to print or share.",
+    "verifiedAt": "2026-12-01"
+  },
   "categories": ["Client & Commercial", "Full-Stack Apps"],
   "summary": "Zero-latency bilingual retail counter POS terminal engineered for Om's Dehlii Darbar Mithaiwala (Lower Parel, Mumbai) with gram-exact sweet weighing, 80mm ESC/POS thermal receipt layout, and 1-tap WhatsApp bill dispatch.",
   "problem": "Peak festival queues at traditional mithai counters slow down when staff manually multiply per-kg rates by arbitrary 100g/250g/500g weights and re-type itemized bills into WhatsApp.",

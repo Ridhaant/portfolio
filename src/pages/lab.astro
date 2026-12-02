@@ -42,8 +42,7 @@ const chapterThreeProjects: ChapterThreeProject[] = rawProjects.map(({ data }) =
   license: data.license,
   updatedAt: data.updatedAt || '2026-11-30',
   repoUrl: data.repoUrl,
-  demoUrl: data.demo?.url,
-  demoLabel: data.demo?.label,
+  liveSiteUrl: data.liveSite?.url,
   skillsDemonstrated: data.skillsDemonstrated,
   video: data.video,
   visual: data.visual,
@@ -117,15 +116,7 @@ const corePrinciples = [
           >
             GitHub ({githubInventory.total_owned_public_repos} Repos) ↗
           </a>
-          {RESUME_URL ? (
-            <a href={withBase(RESUME_URL)} target="_blank" rel="noopener noreferrer" class="btn-ghost">
-              Résumé
-            </a>
-          ) : (
-            <button type="button" class="btn-ghost" id="hero-dossier-btn">
-              Print / Save PDF
-            </button>
-          )}
+          <a href={withBase(RESUME_URL)} target="_blank" rel="noopener" class="btn-ghost">Résumé</a>
         </div>
       </section>
 
@@ -200,6 +191,7 @@ const corePrinciples = [
             <a href={`mailto:${SITE_META.email}`} class="btn-primary">
               Email {SITE_META.email}
             </a>
+            <a href={SITE_META.phoneHref} class="btn-secondary">Call {SITE_META.phoneDisplay}</a>
             <button type="button" data-open-contact="true" class="btn-secondary">
               Quick Inquiry Form
             </button>
@@ -236,12 +228,6 @@ const corePrinciples = [
     </div>
   </div>
 </BaseLayout>
-
-<script is:inline>
-  document.getElementById('hero-dossier-btn')?.addEventListener('click', () => {
-    window.print();
-  });
-</script>
 
 <style>
   .story-container {

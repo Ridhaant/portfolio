@@ -10,7 +10,7 @@ import '../styles/global.css';
 import '../styles/print.css';
 import { getCollection } from 'astro:content';
 import SiteChrome, { type SearchProjectEntry } from '../components/SiteChrome';
-import { BASE_PATH, PORTFOLIO_UPDATED_AT, SITE_META, SITE_URL, withBase } from '../config/site';
+import { BASE_PATH, PORTFOLIO_UPDATED_AT, RESUME_URL, SITE_META, SITE_URL, withBase } from '../config/site';
 
 interface Props {
   title: string;
@@ -92,6 +92,7 @@ const searchProjects: SearchProjectEntry[] = allProjects.map(({ data }) => ({
           <a href={withBase('/#how-i-think')}>How I Think</a>
           <a href={withBase('/#projects')}>Projects</a>
           <a href={withBase('/projects/')}>Directory</a>
+          <a href={withBase(RESUME_URL)} target="_blank" rel="noopener">Résumé</a>
           <a href={withBase('/#contact')}>Contact</a>
         </nav>
 
@@ -186,6 +187,7 @@ const searchProjects: SearchProjectEntry[] = allProjects.map(({ data }) => ({
               LinkedIn
             </a>
             <a href={`mailto:${SITE_META.email}`}>Email</a>
+            <a href={SITE_META.phoneHref}>{SITE_META.phoneDisplay}</a>
           </nav>
           <button type="button" class="btn-ghost" data-open-reset="true">
             Preferences &amp; Reset

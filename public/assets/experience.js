@@ -11,6 +11,7 @@
   if (!story || !intro || !progressBar || !motionToggle || !header) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(min-width: 651px) and (hover: hover) and (pointer: fine)');
   const chapters = [...story.querySelectorAll('[data-chapter]')];
   const navLinks = [...document.querySelectorAll('.story-header a[href^="#"]')];
   const gsap = window.gsap;
@@ -34,16 +35,26 @@
   let loadingVanta = false;
   let vantaFailed = false;
   let lastChapter = -1;
+  let scrollRange = 1;
+  let chapterBoundary = 0;
+  let chapterTops = [];
+  let layoutDirty = true;
+  let cursorTrail = null;
+  let cursorTrailImport;
 
   function updatePosition() {
     scheduled = false;
     const y = window.scrollY;
-    const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (layoutDirty) {
+      scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      chapterBoundary = Math.max(125, header.offsetHeight + window.innerHeight * 0.24);
+      chapterTops = chapters.map(section => section.getBoundingClientRect().top + y);
+      layoutDirty = false;
+    }
     progressBar.style.transform = `scaleX(${Math.min(1, y / scrollRange)})`;
-    const chapterBoundary = Math.max(125, header.offsetHeight + window.innerHeight * 0.24);
     let chapter = 0;
-    for (const [index, section] of chapters.entries()) {
-      if (section.getBoundingClientRect().top <= chapterBoundary) chapter = index;
+    for (const [index, top] of chapterTops.entries()) {
+      if (top <= y + chapterBoundary) chapter = index;
     }
     if (y >= scrollRange - 4) chapter = chapters.length - 1;
 
@@ -63,12 +74,23 @@
     requestAnimationFrame(updatePosition);
   }
 
+  function refreshLayout() {
+    layoutDirty = true;
+    schedulePosition();
+  }
+
+  if (typeof ResizeObserver === 'function') {
+    const layout = new ResizeObserver(refreshLayout);
+    layout.observe(story);
+    layout.observe(header);
+  }
+
   function animateFrame(time) {
     scrollEngine?.raf(time * 1000);
   }
 
   function activateMotion() {
-    if (!integrationAvailable) return;
+    if (!integrationAvailable || !finePointer.matches) return;
     if (typeof window.Lenis === 'function') {
       scrollEngine = new window.Lenis({ autoRaf: false, duration: 1.12, smoothWheel: true, syncTouch: false });
       scrollEngine.on('scroll', ScrollTrigger.update);
@@ -99,7 +121,7 @@
   }
 
   async function syncNetwork() {
-    if (paused || !vantaInRange) {
+    if (paused || !vantaInRange || !finePointer.matches) {
       if (networkEffect) {
         const renderer = networkEffect.renderer;
         networkEffect.destroy();
@@ -117,8 +139,7 @@
         loadScript(new URL('vendor/vanta.net.min.js', base)),
       ]);
       const [three] = await vantaImports;
-      if (paused || !vantaInRange || !window.VANTA?.NET) return;
-      const compact = matchMedia('(max-width: 580px)').matches;
+      if (paused || !vantaInRange || !finePointer.matches || !window.VANTA?.NET) return;
       networkEffect = window.VANTA.NET({
         el: contactBackdrop,
         THREE: { ...three, VertexColors: true },
@@ -128,7 +149,7 @@
         backgroundColor: 0x100e0d,
         backgroundAlpha: 0,
         color: 0xeb663d,
-        points: compact ? 5 : 8,
+        points: 8,
         maxDistance: 18,
         spacing: 19,
         showDots: true,
@@ -148,7 +169,7 @@
     motionToggle.textContent = paused ? 'Resume motion' : 'Pause motion';
     motionToggle.setAttribute('aria-pressed', String(paused));
     document.body.classList.toggle('motion-paused', paused);
-    if (paused) {
+    if (paused || !finePointer.matches) {
       animationContext?.revert();
       animationContext = null;
       if (scrollEngine) {
@@ -156,6 +177,7 @@
         scrollEngine.destroy();
         scrollEngine = null;
       }
+      cursorTrail?.reset();
     } else if (!animationContext) {
       activateMotion();
     }
@@ -171,8 +193,9 @@
     applyMotionPreference();
   });
   reducedMotion.addEventListener('change', applyMotionPreference);
+  finePointer.addEventListener('change', applyMotionPreference);
   window.addEventListener('scroll', schedulePosition, { passive: true });
-  window.addEventListener('resize', schedulePosition, { passive: true });
+  window.addEventListener('resize', refreshLayout, { passive: true });
   window.addEventListener('portfolio:scroll-to', ({ detail }) => {
     if (!scrollEngine || !Number.isFinite(detail?.top)) return;
     detail.handled = true;
@@ -204,7 +227,7 @@
 
   for (const card of story.querySelectorAll('[data-spotlight]')) {
     card.addEventListener('pointermove', (event) => {
-      if (paused || event.pointerType === 'touch') return;
+      if (paused || !finePointer.matches || event.pointerType === 'touch') return;
       const bounds = card.getBoundingClientRect();
       card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
       card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
@@ -223,6 +246,18 @@
       if (!paused) feedback?.showSelection?.(point);
     });
   });
+
+  window.addEventListener('pointermove', event => {
+    if (paused || !finePointer.matches || event.pointerType === 'touch' || document.documentElement.dataset.boot) return;
+    if (cursorTrail) {
+      cursorTrail.move(event.clientX,event.clientY);
+      return;
+    }
+    cursorTrailImport ??= import(new URL('cursor-trail.js', base))
+      .then(module => { cursorTrail = module.createCursorTrail(); })
+      .catch(() => null);
+  }, { passive:true });
+  document.documentElement.addEventListener('pointerleave', () => cursorTrail?.fade(), { passive:true });
 
   applyMotionPreference();
 })();

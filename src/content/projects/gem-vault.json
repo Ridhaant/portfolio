@@ -11,11 +11,10 @@
   "repoUrl": "https://github.com/Ridhaant/Gem-Vault",
   "defaultBranch": "main",
   "commitSha": "89298cdd8ce1c2f24483d82fc8702633e3543c32",
-  "demo": {
+  "liveSite": {
     "url": "https://ridhaant.github.io/Gem-Vault/",
-    "label": "Live GitHub Pages Demo",
-    "credentialsNote": "Click 'Unlock Local Vault ->', enter admin@shreejigems.com and passcode 2014 (falls back to IndexedDB after local backend timeout).",
-    "verifiedAt": "2026-11-26"
+    "note": "The GitHub Pages build opens the local vault sign-in. The recording below previews the inventory workflow with sample data.",
+    "verifiedAt": "2026-12-01"
   },
   "categories": ["Full-Stack Apps", "NLP & Security"],
   "summary": "Offline-first gemstone merchant ERP managing packet inventory in 0.001 ct millicarats, dual SQLite WAL and IndexedDB storage, role-based cost masking, and a pure-TypeScript 3D canvas shader.",

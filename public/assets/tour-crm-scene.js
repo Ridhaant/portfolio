@@ -98,11 +98,11 @@ function documentTexture(type) {
   });
 }
 
-export function createCrmScene(canvas, { dashboardUrl } = {}) {
+export function createCrmScene(canvas, { dashboardUrl, mobile: startMobile = matchMedia('(hover: none) and (pointer: coarse)').matches } = {}) {
   if (!window.WebGL2RenderingContext) return null;
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !startMobile, powerPreference: 'low-power' });
   } catch {
     return null;
   }
@@ -116,66 +116,61 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
   const tv = new T.Group(); scene.add(tv);
   const pixels = new T.Group(); scene.add(pixels);
   const documents = new T.Group(); scene.add(documents);
-  const shell = new T.MeshStandardMaterial({ color: 0x253334, metalness: 0.53, roughness: 0.45 });
-  const inset = new T.MeshStandardMaterial({ color: 0x101b1e, metalness: 0.27, roughness: 0.60 });
-  const bezel = new T.MeshStandardMaterial({ color: 0x485b58, metalness: 0.73, roughness: 0.34 });
+  const shell = new T.MeshStandardMaterial({ color: 0x263437, metalness: 0.61, roughness: 0.37 });
+  const bezel = new T.MeshStandardMaterial({ color: 0x101b1e, metalness: 0.47, roughness: 0.30 });
   const dark = new T.MeshStandardMaterial({ color: 0x080e11, roughness: 0.7 });
-  const trim = new T.MeshStandardMaterial({ color: 0x7e8a80, metalness: 0.66, roughness: 0.3 });
+  const trim = new T.MeshStandardMaterial({ color: 0x677672, metalness: 0.66, roughness: 0.27 });
   const led = new T.MeshBasicMaterial({ color: 0x4e592f });
-  mesh(tv, roundedBox(4.02, 2.85, 1.66, .30), shell, 0, .03, -.31);
-  mesh(tv, roundedBox(4.29, 3.09, .44, .32), shell, 0, .03, .43);
-  mesh(tv, roundedBox(4.14, 2.95, .11, .27), trim, 0, .03, .685);
-  mesh(tv, roundedBox(4.04, 2.85, .14, .25), inset, 0, .035, .738);
-  mesh(tv, roundedBox(3.62, 2.31, .13, .28), bezel, -.12, .205, .83);
-  mesh(tv, roundedBox(3.49, 2.19, .10, .26), dark, -.12, .205, .917);
-  for (const x of [-1.33, 1.33]) mesh(tv, roundedBox(.59, .15, .64, .05), dark, x, -1.57, .02);
-  for (let index = 0; index < 13; index++) {
-    const slot = mesh(tv, new T.BoxGeometry(.025, .085, .025), dark, -1.73 + index * .048, -1.137, .831);
-    slot.rotation.z = -.15;
+  const panelWidth = 4.64;
+  const panelHeight = panelWidth * 9 / 16;
+  const panelY = .045;
+  const panelFront = .096;
+  mesh(tv, roundedBox(4.76, 2.72, .090, .053), shell, 0, panelY, -.033);
+  mesh(tv, roundedBox(4.725, 2.685, .033, .045), trim, 0, panelY, .020);
+  mesh(tv, roundedBox(4.682, 2.646, .035, .039), bezel, 0, panelY, .063);
+  mesh(tv, roundedBox(2.66, .78, .15, .11), shell, 0, -.80, -.151);
+  mesh(tv, roundedBox(4.3, .027, .048, .013), trim, 0, -1.305, .016);
+  mesh(tv, roundedBox(.39, .048, .08, .019), bezel, 0, -1.33, .011);
+  for (const side of [-1, 1]) {
+    const strut = mesh(tv, roundedBox(.055, .30, .118, .021), trim, side * 1.45, -1.442, -.056);
+    strut.rotation.z = side * .28;
+    const foot = mesh(tv, roundedBox(.64, .038, .69, .017), shell, side * 1.49, -1.58, .012);
+    foot.rotation.y = side * .25;
   }
-  const dial = mesh(tv, new T.CylinderGeometry(.12, .12, .09, 28), trim, 1.59, -1.13, .843);
-  dial.rotation.x = Math.PI / 2;
-  mesh(tv, new T.SphereGeometry(.032, 12, 8), led, 1.35, -1.13, .834);
+  mesh(tv, roundedBox(.062, .014, .012, .007), led, .13, -1.340, .053);
 
-  const tubeGeometry = new T.PlaneGeometry(3.39, 2.09, 44, 30);
-  const tubePositions = tubeGeometry.attributes.position;
-  for (let i = 0; i < tubePositions.count; i++) {
-    const x = tubePositions.getX(i) / 1.7, y = tubePositions.getY(i) / 1.05;
-    tubePositions.setZ(i, .132 * (1 - x * x) * (1 - y * y));
-  }
-  tubeGeometry.computeVertexNormals();
-  const tube = new T.ShaderMaterial({
+  const display = new T.ShaderMaterial({
     uniforms: { time: { value: 0 }, power: { value: 0 }, signal: { value: 0 } },
-    vertexShader: `varying vec2 uvTube;
-      void main() { uvTube=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `varying vec2 uvTube; uniform float time; uniform float power; uniform float signal;
+    vertexShader: `varying vec2 uvPanel;
+      void main() { uvPanel = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec2 uvPanel; uniform float time; uniform float power; uniform float signal;
       void main() {
-        vec2 p = uvTube * 2.0 - 1.0;
-        vec2 edge = abs(p) - vec2(.83, .75);
+        vec2 p = uvPanel * 2.0 - 1.0;
+        vec2 edge = abs((uvPanel - .5) * vec2(4.64, 2.61)) - vec2(2.303, 1.288);
         float corner = length(max(edge, vec2(0.0))) + min(max(edge.x, edge.y), 0.0);
-        if (corner > .21) discard;
-        float edgeFade = 1.0 - smoothstep(.1,.207,corner);
-        float falloff = 1.0 - .32 * length(p);
-        float scan = .74 + .26 * cos(uvTube.y*415.0 - time*9.0);
-        float ripple = exp(-pow((p.y - fract(time*.48)*2.5 + 1.25)*12.0,2.0));
-        float start = exp(-abs(p.y)*55.0)*exp(-abs(p.x)*2.3);
-        float gate = 1.0 - smoothstep(power*.96+.015,power+.12,abs(p.y));
-        float glass = exp(-pow((p.y+.34*p.x-.32)*3.8,2.0));
-        float stripes = pow(.5+.5*cos(uvTube.x*250.0),12.0);
-        float grain = fract(sin(dot(uvTube + time*.01, vec2(12.9898,78.233))) * 43758.5453);
-        vec3 base = vec3(.019,.038,.042) + vec3(.018,.041,.048)*glass;
-        vec3 raster = vec3(.16,.90,.78) * ((.15 + ripple*.56 + start*signal*.43 + stripes*.10 + grain*.046)*scan*gate*power);
-        gl_FragColor = vec4((base+raster)*falloff*edgeFade,1.0);
+        if (corner > .0175) discard;
+        float band = p.y + .33 * p.x - .33;
+        float glass = exp(-band * band * 8.9);
+        float window = exp(-pow((p.x + .51) * 2.65, 2.0)) * exp(-pow((p.y - .29) * 1.3, 2.0));
+        float wave = p.y + .32 * sin(2.5 * p.x - .65 * time) - .09;
+        float field = exp(-wave * wave * 6.0);
+        float fringe = exp(-pow((wave - .11) * 19.0, 2.0));
+        float start = exp(-abs(p.y) * 24.0) * exp(-abs(p.x) * 2.5) * signal;
+        float subpixels = .90 + .10 * cos(uvPanel.x * 368.0);
+        vec3 base = vec3(.021, .038, .047) + vec3(.024, .047, .057) * glass + vec3(.037, .059, .066) * window;
+        vec3 displayColor = mix(vec3(.018, .19, .31), vec3(.16, .84, .70), uvPanel.x);
+        vec3 image = displayColor * (.22 + .55 * field + .22 * fringe) + vec3(.24, .63, .55) * start;
+        gl_FragColor = vec4((base + image * power * subpixels) * (1.0 - .20 * length(p)), 1.0);
       }`,
   });
-  mesh(tv, tubeGeometry, tube, -.12, .205, .964);
+  mesh(tv, new T.PlaneGeometry(panelWidth, panelHeight), display, 0, panelY, panelFront);
 
   scene.add(new T.HemisphereLight(0xb1eff1, 0x211410, 1.45));
   const key = new T.DirectionalLight(0xa7ffff, 2.15); key.position.set(2.2, 4.4, 4.2); scene.add(key);
   const rim = new T.DirectionalLight(0xffa359, 2.3); rim.position.set(3.7, .9, -4); scene.add(rim);
-  const screenLight = new T.PointLight(0x62ffe2, 0, 8, 2); screenLight.position.set(0, .25, 2); scene.add(screenLight);
+  const screenLight = new T.PointLight(0x62ffe2, 0, 8, 2); screenLight.position.set(0, .20, .93); scene.add(screenLight);
   const grid = new T.GridHelper(24, 36, 0x3d5453, 0x234549);
-  grid.position.set(0, -1.69, -.62);
+  grid.position.set(0, -1.61, -.62);
   grid.material.transparent = true; grid.material.opacity = .2;
   scene.add(grid);
 
@@ -187,7 +182,7 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     phosphorViewport: { value: new T.Vector2(1, 1) },
     phosphorMobile: { value: 0 },
   };
-  const backing = mesh(pixels, new T.PlaneGeometry(8.4, 6.9), dark, 0, 0, 1.02);
+  const backing = mesh(pixels, new T.PlaneGeometry(8.4, 6.9), dark, 0, 0, panelFront + .004);
   backing.rotation.z = -.05;
   const sample = new T.Object3D();
   const columns = 26, rows = 20;
@@ -218,7 +213,7 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < columns; x++) {
         const index = y * columns + x;
-        sample.position.set((x - (columns - 1) / 2) * .305 + (channel - 1) * .089, (y - (rows - 1) / 2) * .278, 1.155);
+        sample.position.set((x - (columns - 1) / 2) * .305 + (channel - 1) * .089, (y - (rows - 1) / 2) * .278, panelFront + .055);
         sample.updateMatrix(); cells.setMatrixAt(index, sample.matrix);
         const shimmer = .49 + .49 * (.53 + .47 * Math.sin(index * 2.147 + channel * 1.76));
         tint.setRGB(shimmer, shimmer, shimmer); cells.setColorAt(index, tint);
@@ -227,7 +222,7 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     pixels.add(cells);
   }
   const scanMaterial = new T.MeshBasicMaterial({ color: 0x9bfff6, transparent: true, opacity: .18, depthWrite: false, blending: T.AdditiveBlending });
-  const scanBeam = mesh(pixels, new T.PlaneGeometry(8.2, .055), scanMaterial, 0, 0, 1.232);
+  const scanBeam = mesh(pixels, new T.PlaneGeometry(8.2, .055), scanMaterial, 0, 0, panelFront + .13);
   const plasma = new Float32Array(170 * 3);
   for (let i = 0; i < plasma.length; i += 3) {
     const seed = i + 1;
@@ -261,7 +256,7 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
   let contextLost = false;
   let frame = 0;
   let width = 0, height = 0, lastCompact = null;
-  let state = { progress: 0, chapter: 0, local: 0, paused: true, mobile: false, active: true };
+  let state = { progress: 0, chapter: 0, local: 0, paused: true, mobile: startMobile, active: true };
   let elapsed = 0;
   let previousTime = 0;
   const pointer = new T.Vector2();
@@ -284,9 +279,10 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     if (w < 2 || h < 2) return false;
     if (w !== width || h !== height || mobile !== lastCompact) {
       width = w; height = h; lastCompact = mobile;
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.65));
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? .87 : 1.65));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.fov = mobile ? 52 : 37;
       camera.setViewOffset(width, height, mobile ? 0 : -width * .17, mobile ? -height * .14 : height * .015, width, height);
       camera.updateProjectionMatrix();
       renderer.getDrawingBufferSize(phosphorUniforms.phosphorViewport.value);
@@ -299,8 +295,9 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     frame = 0;
     if (disposed || contextLost || !resize(state.mobile)) return;
     const { chapter, local, mobile, paused, active } = state;
-    if (!paused && active && previousTime) elapsed += Math.min(.04, (time - previousTime) / 1000);
-    previousTime = paused || !active ? 0 : time;
+    const idle = !paused && active && !mobile;
+    if (idle && previousTime) elapsed += Math.min(.04, (time - previousTime) / 1000);
+    previousTime = idle ? time : 0;
     const t = clamp(local);
     const movement = smooth(0, 1, t);
     const energize = chapter === 0 ? 0 : chapter === 1 ? smooth(.04, .64, t) : 1;
@@ -308,15 +305,17 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     pixels.visible = chapter === 2 && t >= .12;
     documents.visible = chapter >= 3;
     grid.visible = chapter < 2 || chapter >= 3;
-    tv.rotation.y = chapter === 0 ? mix(-.36, -.22, movement) : chapter === 1 ? mix(-.22, 0, movement) : 0;
-    tube.uniforms.time.value = elapsed;
-    tube.uniforms.power.value = energize;
-    tube.uniforms.signal.value = chapter === 1 ? 1 - smooth(.22, .72, t) : 0;
+    tv.rotation.y = chapter === 0 ? mix(-.42, -.23, movement) : chapter === 1 ? mix(-.23, 0, movement) : 0;
+    display.uniforms.time.value = elapsed + (mobile ? t * 2 : 0);
+    display.uniforms.power.value = energize;
+    display.uniforms.signal.value = chapter === 1 ? 1 - smooth(.22, .72, t) : 0;
     led.color.setHex(energize > .05 ? 0x72ffd3 : 0x445232);
     screenLight.intensity = energize * (tv.visible ? 7 : 0);
     dust.rotation.z = elapsed * .014;
 
     if (chapter === 2) {
+      const expansion = smooth(.12, .42, t);
+      pixels.scale.set(mix(.55, 1, expansion), mix(.375, 1, expansion), 1);
       phosphorUniforms.phosphorTime.value = elapsed + t * 1.6;
       scanBeam.position.y = 3.1 - ((elapsed * .9 + t * 2.4) % 6.2);
       phosphorMats.forEach((material, index) => { material.emissiveIntensity = .67 + .25 * Math.sin(elapsed * 2.1 + index * 1.2) + .27 * movement; });
@@ -334,7 +333,8 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
       ledger.rotation.set(mix(-.28, .03, exit), mix(-.42, .09, exit), mix(.30, .095, exit));
     }
 
-    const offset = mobile ? 1.28 : 0;
+    const offset = mobile ? 1.67 : 0;
+    const dashboardOffset = mobile ? 4.53 : 0;
     if (chapter === 0) {
       camera.position.set(mix(1.05, .6, movement), mix(.52, .29, movement), mix(9.3, 8.15, movement) + offset);
       point.set(0, .12, 0);
@@ -344,13 +344,13 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
       point.set(mix(0, -.08, plunge), mix(.12, .2, plunge), 0);
     } else if (chapter === 2) {
       const plunge = smooth(.3, 1, t);
-      camera.position.set(mix(-.08, .18, movement), mix(.08, -.15, movement), mix(3.0, 1.055, plunge) + offset * .35 * (1 - plunge));
-      point.set(mix(-.08, .27, movement), mix(.2, -.04, movement), .18);
+      camera.position.set(mix(-.08, .18, movement), mix(.08, -.15, movement), mix(3.0, .42, plunge) + offset * .35 * (1 - plunge));
+      point.set(mix(-.08, .27, movement), mix(.2, -.04, movement), 0);
     } else if (chapter === 3) {
-      camera.position.set(mix(.18, -.42, movement), mix(-.15, .46, movement), mix(1.055, 7.22, movement) + offset * movement);
-      point.set(mix(.27, 0, movement), mix(-.04, .06, movement), mix(.18, -.21, movement));
+      camera.position.set(mix(.18, -.42, movement), mix(-.15, .46, movement), mix(.42, 7.22, movement) + dashboardOffset * movement);
+      point.set(mix(.27, 0, movement), mix(-.04, .06, movement), mix(0, -.21, movement));
     } else {
-      camera.position.set(mix(-.42, .58, movement), mix(.46, .42, movement), mix(7.22, 6.63, movement) + offset);
+      camera.position.set(mix(-.42, .58, movement), mix(.46, .42, movement), mix(7.22, 6.63, movement) + dashboardOffset);
       point.set(mix(0, .11, movement), mix(.06, -.2, movement), -.21);
     }
 
@@ -361,8 +361,8 @@ export function createCrmScene(canvas, { dashboardUrl } = {}) {
     }
     camera.lookAt(point);
     renderer.render(scene, camera);
-    canvas.dataset.ready = 'true';
-    if (!paused && active && !document.hidden) schedule();
+    if (canvas.dataset.ready !== 'true') canvas.dataset.ready = 'true';
+    if (idle && !document.hidden) schedule();
   }
 
   function schedule() { if (!frame && !disposed && !contextLost) frame = requestAnimationFrame(render); }

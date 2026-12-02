@@ -60,9 +60,9 @@
     panel.style.setProperty('--alert-travel', String(clamp((index - crossing) / 5)));
     valueSlot.textContent = `₹${price.toFixed(2)}`;
     sequenceSlot.textContent = String(initialSequence + index).padStart(5,'0');
-    const signal = index >= target ? 'First target reached' : delivered ? 'Telegram alert shown' : crossed ? 'Buy Above crossed' : 'Waiting for a crossing';
+    const signal = index >= target ? 'First target reached' : delivered ? 'Telegram alert shown' : crossed ? 'Buy Above crossed · Telegram notification' : 'Waiting for a crossing';
     if (signalSlot.textContent !== signal) signalSlot.textContent = signal;
-    message.hidden = !delivered;
+    message.hidden = !crossed;
 
     ctx.clearRect(0,0,width,height);
     ctx.lineWidth = 1;

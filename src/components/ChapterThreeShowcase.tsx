@@ -33,8 +33,7 @@ export interface ChapterThreeProject {
   license: string;
   updatedAt: string;
   repoUrl: string;
-  demoUrl?: string;
-  demoLabel?: string;
+  liveSiteUrl?: string;
   skillsDemonstrated: string[];
   video?: {
     mp4: string;
@@ -173,7 +172,7 @@ export default function ChapterThreeShowcase({
           {visible.map((p) => {
             const isFlagship = p.slug === 'algostack';
             const repoHref = buildUtmUrl(p.repoUrl, `c3_github_${p.slug}`, utmEnabled);
-            const demoHref = p.demoUrl ? buildUtmUrl(p.demoUrl, `c3_demo_${p.slug}`, utmEnabled) : undefined;
+            const siteHref = p.liveSiteUrl ? buildUtmUrl(p.liveSiteUrl, `c3_site_${p.slug}`, utmEnabled) : undefined;
 
             return (
               <article
@@ -198,16 +197,17 @@ export default function ChapterThreeShowcase({
                   </div>
 
                   <div className="c3-cta-group">
+                    {siteHref && <a href={siteHref} target="_blank" rel="noopener noreferrer" className="btn-primary">Live website</a>}
                     <a
                       href={repoHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary"
+                      className={siteHref ? 'btn-secondary' : 'btn-primary'}
                     >
-                      Source on GitHub ↗
+                      GitHub repository
                     </a>
                     <a href={caseStudyHref(p.slug)} className="btn-ghost">
-                      Case Study -&gt;
+                      Case study
                     </a>
                   </div>
                 </div>
@@ -215,9 +215,9 @@ export default function ChapterThreeShowcase({
                 {/* Primary Embedded Working Application or Interactive System Runner */}
                 <div className="c3-demo-stage">
                   {p.slug === 'algostack' && <AlgoStackSimulation embedded />}
-                  {p.slug === 'khetsetu' && <KhetSetuLivePanel repoUrl={repoHref} demoUrl={demoHref} />}
-                  {p.slug === 'gem-vault' && <GemVaultLivePanel repoUrl={repoHref} demoUrl={demoHref} />}
-                  {p.slug === 'electronics-crm' && <ElectronicsCrmLivePanel repoUrl={repoHref} demoUrl={demoHref} />}
+                  {p.slug === 'khetsetu' && <KhetSetuLivePanel repoUrl={repoHref} />}
+                  {p.slug === 'gem-vault' && <GemVaultLivePanel repoUrl={repoHref} />}
+                  {p.slug === 'electronics-crm' && <ElectronicsCrmLivePanel repoUrl={repoHref} />}
                   {p.slug === 'nexus-price-bus' && <NexusSimulator />}
                   {p.slug === 'vectorsweep' && <VectorSweepSimulator />}
                   {p.slug === 'sentitrade' && <SentiTradeSimulator />}

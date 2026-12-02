@@ -20,6 +20,11 @@
 }
 
 .story [hidden] { display: none; }
+/* A decorative trail overlays the scene without capturing pointer input. */
+.story-cursor-trail { position: fixed; z-index: 5; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .story-cursor-trail { display: none; }
+}
 .story-container { width: min(1380px, calc(100% - 9rem)); margin-inline: auto; }
 .eyeline {
   font: 400 .81rem/1.45 var(--mono);
@@ -49,8 +54,9 @@
   border: 1px solid #776052;
   padding: .38rem .58rem .42rem;
   font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: -.1em;
+  font-size: clamp(.88rem, 1.5vw, 1.18rem);
+  letter-spacing: -.045em;
+  white-space: nowrap;
   line-height: 1;
 }
 
@@ -73,6 +79,7 @@
 .story-contact:hover, .motion-button:hover { border-color: var(--hot); }
 .story-contact { background: var(--hot); border-color: var(--hot); color: #25140d; font-weight: 700; }
 .story-contact:hover { background: #ffae8c; }
+.story-contact span { margin-left: .24em; }
 .motion-button { cursor: pointer; color: var(--muted); border-color: transparent; white-space: nowrap; }
 .story-progress { position: absolute; inset: auto 0 -2px; height: 2px; }
 .story-progress span { width: 100%; height: 2px; display: block; background: var(--hot); transform: scaleX(0); transform-origin: left; }
@@ -277,7 +284,8 @@
 .contact-network { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 76% 48%, #51241688, transparent 65%); }
 .contact-network canvas { mask-image: linear-gradient(90deg, transparent 9%, #0007 54%, #000 100%); }
 .contact-layout { display: flex; justify-content: space-between; gap: 2rem; align-items: end; }
-.contact-email { color: var(--accent); font-weight: 600; margin-top: 1.25rem; display: inline-block; text-decoration: underline; text-underline-offset: .22em; overflow-wrap: anywhere; }
+.contact-methods { display: flex; flex-wrap: wrap; gap: .7rem 1.35rem; margin-top: 1.25rem; font-style: normal; }
+.contact-methods a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; overflow-wrap: anywhere; }
 .contact-links { display: flex; gap: .9rem; margin-bottom: .1rem; flex-wrap: wrap; color: #e4cdbd; }
 .story :is(#work, #about, #contact) { scroll-margin-top: var(--header-size); }
 .story :is(.story-work, .story-about) { position: relative; }
@@ -329,12 +337,14 @@ body:not(.story) .button.primary:hover { background: #ffad8c; }
 
 @media (max-width: 580px) {
   .story-container { width: calc(100% - 2rem); }
-  .story-nav { grid-template-columns: auto 1fr auto; gap: .55rem; }
-  .story-mark { font-size: 1.14rem; padding: .36rem .44rem; }
-  .story-nav nav { justify-content: center; gap: clamp(.48rem, 2vw, .75rem); }
-  .story-nav nav a { font-size: .81rem; }
+  .story-header { background: #100e0d; backdrop-filter: none; }
+  .story-nav { grid-template-columns: auto minmax(0, 1fr) auto; gap: .3rem .55rem; }
+  .story-mark { font-size: .83rem; padding: .36rem .4rem; }
+  .story-nav nav { justify-content: center; gap: clamp(.38rem, 1.6vw, .65rem); }
+  .story-nav nav a { font-size: .75rem; }
   .story-nav-actions { gap: 0; }
-  .story-contact { min-height: 34px; font-size: .79rem; }
+  .story-contact { min-height: 34px; font-size: .73rem; }
+  .story-contact span { display: none; }
   .motion-button { min-height: 34px; width: 34px; padding: 0; overflow: hidden; font-size: 0; justify-content: center; }
   .motion-button::before { content: 'Ⅱ'; color: var(--muted); font: 700 1rem/1 var(--mono); }
   .motion-button[aria-pressed='true']::before { content: '▶'; font-size: .78rem; }
@@ -361,7 +371,16 @@ body:not(.story) .button.primary:hover { background: #ffad8c; }
   .contact-layout { align-items: start; flex-direction: column; }
 }
 
-@media (max-width: 360px) { .story-container { width: calc(100% - 1.25rem); } .story-nav nav { gap: .39rem; } }
+@media (max-width: 440px) {
+  :root { --header-size: 75px; }
+  .story-container { width: calc(100% - 1.25rem); }
+  .story-nav { grid-template-columns: 1fr auto; grid-template-areas: 'brand actions' 'nav nav'; row-gap: 0; padding-block: .25rem; }
+  .story-mark { grid-area: brand; }
+  .story-nav nav { grid-area: nav; justify-content: start; gap: 1.05rem; }
+  .story-nav nav a { padding-block: .15rem; }
+  .story-nav-actions { grid-area: actions; }
+  .story-contact span { display: inline; }
+}
 
 @media (prefers-reduced-motion: reduce) { .intro-story { min-height: 0; } .hero-screen { position: relative; top: auto; } }
 

@@ -12,17 +12,17 @@ const POS_SHOTS = [
 ];
 
 const KHET_SHOTS = [
-  { eye: [2.52, 3.30, 6.75], look: [-0.50, 0.92, 0.36], shift: 0.32 },
-  { eye: [2.25, 2.63, 5.84], look: [-0.13, 0.97, 0.26], shift: 0.31 },
+  { eye: [2.22, 3.48, 6.35], look: [-0.70, 0.84, 0.41], shift: 0.32 },
+  { eye: [1.38, 2.78, 4.46], look: [-0.84, 0.85, 0.60], shift: 0.32 },
   { eye: [3.25, 2.52, 4.7], look: [0.55, 1.03, 0.03], shift: 0.27 },
   { eye: [3.95, 2.85, 5.3], look: [1.03, 0.93, 0.46], shift: 0.29 },
 ];
 
 const BLUEPRINT_SHOTS = [
-  { eye: [3.2, 5.75, 9.35], look: [0.04, 0.28, 0.15], shift: 0.26 },
-  { eye: [3.25, 5.9, 7.7], look: [-0.43, 0.26, -0.30], shift: 0.28 },
-  { eye: [4.25, 5.8, 7.25], look: [0.82, 0.25, 0], shift: 0.27 },
-  { eye: [4.13, 5.75, 8.15], look: [0.77, 0.31, 0.15], shift: 0.29 },
+  { eye: [2.25, 5.85, 9.26], look: [-0.42, 0.30, 0.19], shift: 0.27 },
+  { eye: [2.55, 5.64, 7.71], look: [-0.35, 0.30, 0.02], shift: 0.29 },
+  { eye: [4.03, 5.69, 7.35], look: [0.94, 0.29, 0.03], shift: 0.27 },
+  { eye: [4.7, 5.2, 7.32], look: [1.66, 0.68, -0.40], shift: 0.25 },
 ];
 
 function visualKit(scene, ready) {
@@ -49,6 +49,26 @@ function visualKit(scene, ready) {
 
   function box(parent, dimensions, at, surface) {
     return object(parent, unitBox, surface, at, dimensions);
+  }
+
+  function instances(parent, geometry, surface, transforms) {
+    const batch = new T.InstancedMesh(geometry, surface, transforms.length);
+    const sample = new T.Object3D();
+    for (const [index, { at, size = [1, 1, 1], angles = [0, 0, 0], color }] of transforms.entries()) {
+      sample.position.set(...at);
+      sample.scale.set(...size);
+      sample.rotation.set(...angles);
+      sample.updateMatrix();
+      batch.setMatrixAt(index, sample.matrix);
+      if (color) batch.setColorAt(index, color);
+    }
+    batch.computeBoundingSphere();
+    parent.add(batch);
+    return batch;
+  }
+
+  function boxes(parent, surface, transforms) {
+    return instances(parent, unitBox, surface, transforms);
   }
 
   function sphere(parent, dimensions, at, surface) {
@@ -138,7 +158,7 @@ function visualKit(scene, ready) {
     mesh.material.needsUpdate = true;
   }
 
-  return { solid, emissive, object, box, sphere, cylinder, slab, texture, panel, photo, line, floor, moveTex, textures, stopAssets: () => { acceptsAssets = false; } };
+  return { solid, emissive, object, box, boxes, instances, sphere, cylinder, slab, texture, panel, photo, line, floor, moveTex, textures, stopAssets: () => { acceptsAssets = false; } };
 }
 
 function posScene(scene, k) {
@@ -296,15 +316,145 @@ function posScene(scene, k) {
   };
 }
 
-function khetScene(scene, k) {
-  const { solid, box, slab, texture, panel, photo, line, floor, moveTex } = k;
+function packRedOnions(crate, k, mobile) {
+  const profile = [[0, 0], [.061, .007], [.115, .026], [.162, .066], [.192, .116], [.203, .175], [.201, .229], [.183, .278], [.150, .319], [.108, .350], [.069, .377], [.040, .403], [.025, .437], [.024, .460], [0, .466]];
+  const bulb = new T.LatheGeometry(profile.map(([x, y]) => new T.Vector2(x, y)), mobile ? 16 : 25);
+  const positions = bulb.attributes.position;
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i), y = positions.getY(i), z = positions.getZ(i);
+    const angle = Math.atan2(x, z);
+    const crown = Math.sin(Math.PI * y / .466);
+    const contour = 1 + crown * (.028 * Math.sin(5 * angle + y * 8) + .014 * Math.cos(13 * angle - y * 13));
+    positions.setXYZ(i, x * contour + .021 * Math.pow(y / .466, 2), y, z * contour - .015 * Math.pow(y / .466, 3));
+  }
+  bulb.computeVertexNormals();
+
+  const fiber = k.texture(384, 480, (ctx, w, h) => {
+    const skin = ctx.createLinearGradient(0, 0, 0, h);
+    skin.addColorStop(0, '#bca287');
+    skin.addColorStop(.10, '#8b5a58');
+    skin.addColorStop(.24, '#96375e');
+    skin.addColorStop(.43, '#a5416d');
+    skin.addColorStop(.68, '#783253');
+    skin.addColorStop(.90, '#61283e');
+    skin.addColorStop(1, '#9d694d');
+    ctx.fillStyle = skin;
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 226; i++) {
+      const x = (i * 99.139) % w;
+      const bend = Math.sin(i * 1.713) * (4 + i % 13);
+      ctx.strokeStyle = i % 5 === 0 ? '#e3a28472' : i % 3 ? '#e5819e34' : '#4d153b54';
+      ctx.lineWidth = .45 + (i % 7) * .19;
+      ctx.beginPath();
+      ctx.moveTo(x, -5);
+      ctx.bezierCurveTo(x + bend, h * .26, x - bend * .7, h * .68, x + bend * .25, h + 5);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 880; i++) {
+      ctx.fillStyle = i % 2 ? '#f9bdb425' : '#30102925';
+      ctx.fillRect(i * 137.07 % w, i * 81.37 % h, .5 + i % 3, 1 + i % 11 * .65);
+    }
+  });
+  fiber.anisotropy = mobile ? 2 : 4;
+  const skin = new T.MeshStandardMaterial({ color: '#ffffff', map: fiber, roughness: .66, bumpMap: fiber, bumpScale: mobile ? .008 : .015 });
+  const rootSurface = k.solid('#a57b53', 0.02, .84);
+  rootSurface.side = T.DoubleSide;
+  const roots = [];
+  for (let i = 0; i < 7; i++) {
+    const a = i * Math.PI * 2 / 7;
+    const end = .104 + Math.sin(i * 4.3) * .015;
+    const x = Math.cos(a), z = Math.sin(a);
+    const tangentX = Math.cos(a + Math.PI / 2), tangentZ = Math.sin(a + Math.PI / 2);
+    roots.push(x * .016, .012, z * .016, x * .05 + tangentX * .008, -.015, z * .05 + tangentZ * .008, x * end, -.044, z * end);
+    roots.push(x * .016, .012, z * .016, x * end, -.044, z * end, x * .052 - tangentX * .005, -.019, z * .052 - tangentZ * .005);
+  }
+  const rootGeometry = new T.BufferGeometry();
+  rootGeometry.setAttribute('position', new T.Float32BufferAttribute(roots, 3));
+  rootGeometry.computeVertexNormals();
+
+  const colors = ['#c4a9d1', '#eb9eae', '#f6cbc0', '#a885c3', '#ffe0cf', '#c38cac'];
+  const loads = [];
+  for (let row = 0; row < 3; row++) {
+    for (let column = 0; column < 4; column++) {
+      const i = row * 4 + column;
+      const size = .75 + .10 * (Math.sin(i * 1.89) * .5 + .5);
+      loads.push({
+        at: [-.466 + .307 * column + Math.sin(i * 4.35) * .023, .103 + Math.cos(i * 4.7) * .023, -.298 + row * .29 + Math.cos(i * 4.2) * .025],
+        angles: [Math.sin(i * 1.7) * .35, i * 1.719, Math.cos(i * 2.29) * .29],
+        size: [size, size * (1 + Math.sin(i * 3.54) * .09), size],
+        color: new T.Color(colors[i % colors.length]),
+      });
+    }
+  }
+  const top = [[-.34, -.21, -.26, -.30], [.003, -.18, .27, .20], [.32, -.13, .23, -.27], [-.34, .20, -.34, .42], [-.012, .17, .54, .25], [.29, .18, -.29, -.34], [.15, -.012, .29, -.61]];
+  for (const [i, [x, z, pitch, roll]] of top.entries()) {
+    const size = .78 + .09 * (i % 3) / 2;
+    loads.push({ at: [x, i === 6 ? .442 : .367, z], angles: [pitch, i * 1.71, roll], size: [size, size * (i % 2 ? .93 : 1.08), size], color: new T.Color(colors[(i + 3) % colors.length]) });
+  }
+  k.instances(crate, bulb, skin, loads);
+  k.instances(crate, rootGeometry, rootSurface, loads);
+}
+
+function packMarketFruit(crate, k, crop, mobile) {
+  const tomato = crop === 'tomato';
+  const geometry = new T.SphereGeometry(1, mobile ? 14 : 20, mobile ? 10 : 12);
+  const vertices = geometry.attributes.position;
+  const colors = [];
+  const shadedColor = new T.Color();
+  const base = new T.Color(tomato ? '#d74332' : '#f2ac3d');
+  const patch = new T.Color(tomato ? '#ff9457' : '#849a3b');
+  for (let index = 0; index < vertices.count; index++) {
+    const x = vertices.getX(index), y = vertices.getY(index), z = vertices.getZ(index);
+    if (tomato) {
+      const lobes = 1 + .052 * Math.cos(Math.atan2(x,z) * 6) * (.49 + Math.abs(y) * .51);
+      vertices.setXYZ(index,x * lobes,y,z * lobes);
+    } else {
+      const taper = .85 - y * .19;
+      vertices.setXYZ(index,x * taper + .23 * (1 - y * y),y,z * (.81 - y * .12));
+    }
+    shadedColor.copy(base).lerp(patch, clamp(tomato ? (y + .28) * .49 : (y + x * .6 + .72) * .36));
+    colors.push(shadedColor.r, shadedColor.g, shadedColor.b);
+  }
+  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geometry.computeVertexNormals();
+  const material = new T.MeshStandardMaterial({ vertexColors: true, roughness: tomato ? .36 : .55, metalness: 0 });
+  const origins = [
+    [-.44,-.30],[-.12,-.29],[.23,-.31],[.51,-.17],[-.44,.08],[-.11,.13],[.25,.15],[-.45,.32],[.39,.36],
+    [-.27,-.09],[.13,-.14],[-.21,.25],[.14,.26],
+  ];
+  const transforms = origins.map(([x,z],index) => {
+    const baseSize = .92 + Math.sin(index * 2.97) * .11;
+    const onTop = index > 8;
+    return {
+      at: [x, (tomato ? .25 : .29) + (onTop ? .18 : 0), z],
+      size: (tomato ? [.21,.17,.205] : [.24,.24,.22]).map(value => value * baseSize),
+      angles: [tomato ? .1 * Math.cos(index * 2) : .36 + Math.sin(index * 4.19) * .56, index * 2.11, tomato ? .12 * Math.sin(index * 2.4) : -.55 + Math.cos(index * 2.98) * .48],
+    };
+  });
+  k.instances(crate, geometry, material, transforms);
+  if (tomato) {
+    const leaves = [];
+    for (let index = 0; index < 5; index++) {
+      const a = index * Math.PI * .4;
+      leaves.push(0,.006,0, Math.cos(a + .28) * .043,.014,Math.sin(a + .28) * .043, Math.cos(a) * .092,-.014,Math.sin(a) * .092);
+      leaves.push(0,.006,0, Math.cos(a) * .092,-.014,Math.sin(a) * .092, Math.cos(a - .32) * .038,.021,Math.sin(a - .32) * .038);
+    }
+    const foliage = new T.BufferGeometry();
+    foliage.setAttribute('position',new T.Float32BufferAttribute(leaves,3));
+    foliage.computeVertexNormals();
+    const foliageSurface = new T.MeshStandardMaterial({ color:'#3f6324', roughness:.66, side:T.DoubleSide });
+    k.instances(crate,foliage,foliageSurface,transforms.map(({at,size,angles}) => ({ at:[at[0],at[1] + size[1],at[2]],angles })));
+  }
+}
+
+function khetScene(scene, k, mobile) {
+  const { solid, box, boxes, slab, texture, panel, line, floor, moveTex } = k;
   const board = solid('#4d3b2c', 0.13, 0.69);
   const wood = solid('#92623c', 0.08, 0.72);
   const woodLight = solid('#b78953', 0.14, 0.66);
   const woodDark = solid('#654629', 0.10, 0.73);
   const metal = solid('#354d3b', 0.21, 0.39);
   const bezel = solid('#111f1b', 0.45, 0.32);
-  const stock = solid('#d3c4a3', 0.08, 0.64);
   floor('#5b7656', '#568a41');
   slab(scene, 6.5, 3.68, 0.14, [0, 0.03, 0.05], board, 0.19);
   slab(scene, 6.41, 3.60, 0.046, [0, 0.19, 0.05], metal, 0.18);
@@ -315,40 +465,35 @@ function khetScene(scene, k) {
     group.position.set(...position);
     group.rotation.y = angle;
     scene.add(group);
-    box(group, [1.43, 0.10, 1.06], [0, 0.055, 0], woodDark);
+    const body = [];
+    const highlights = [];
     for (const x of [-0.67, 0.67]) {
-      for (const z of [-0.48, 0.48]) box(group, [0.102, 0.526, 0.102], [x, 0.289, z], wood);
-      for (let i = 0; i < 3; i++) box(group, [0.074, 0.092, 0.95], [x, 0.11 + i * 0.143, 0], i % 2 ? wood : woodLight);
+      for (const z of [-0.48, 0.48]) body.push({ size: [0.102, 0.526, 0.102], at: [x, 0.289, z] });
+      for (let i = 0; i < 3; i++) (i % 2 ? body : highlights).push({ size: [0.074, 0.092, 0.95], at: [x, 0.11 + i * 0.143, 0] });
     }
     for (const z of [-0.49, 0.49]) {
-      for (let i = 0; i < 3; i++) box(group, [1.30, 0.094, 0.065], [0, 0.11 + i * 0.143, z], i % 2 ? wood : woodLight);
+      for (let i = 0; i < 3; i++) (i % 2 ? body : highlights).push({ size: [1.30, 0.094, 0.065], at: [0, 0.11 + i * 0.143, z] });
     }
-    const display = new T.Group();
-    display.position.set(0, crop.height ?? 0.39, 0.04);
-    display.rotation.set(-0.18, 0, 0);
-    group.add(display);
-    if (crop.height) {
-      for (const x of [-0.55, 0.55]) box(group, [0.045, 0.48, 0.061], [x, 0.63, 0.04], woodDark);
-    }
-    box(display, [1.42, 1.16, 0.055], [0, 0.56, 0], stock);
-    const plate = panel(display, [1.29, 0.90], [0, 0.656, 0.03], null);
-    plate.visible = false;
-    photo(crop.slug, (map) => {
-      plate.visible = true;
-      moveTex(plate, map);
+    boxes(group, wood, body);
+    boxes(group, woodLight, highlights);
+    box(group, [1.43, 0.10, 1.06], [0, 0.055, 0], woodDark);
+    if (crop.kind === 'onion') {
+      packRedOnions(group, k, mobile);
+      group.scale.set(1.15, 1, 1.07);
+    } else packMarketFruit(group, k, crop.kind, mobile);
+    const label = texture(360, 140, (ctx, w, h) => {
+      ctx.fillStyle = '#343232'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = crop.accent; ctx.fillRect(0, 0, 10, h);
+      line(ctx, 'MARKET LOT', 23, 44, 24, crop.accent, 670, 'monospace');
+      line(ctx, crop.name, 21, 103, 53, '#f3e2d6', 770);
     });
-    const name = texture(450, 82, (ctx, w, h) => {
-      ctx.fillStyle = '#273e28'; ctx.fillRect(0, 0, w, h);
-      line(ctx, crop.name, 19, 53, 36, '#eff1d8', 750);
-      ctx.fillStyle = crop.accent; ctx.fillRect(407, 30, 18, 18);
-    });
-    panel(display, [1.29, 0.185], [0, 0.10, 0.031], name);
+    panel(group, [.85, .33], [0, .249, .533], label);
     return group;
   }
 
-  const tomatoes = crate([-2.32, 0.25, 0.64], -0.12, { slug: 'tomato', name: 'Tomato', accent: '#e2765f' });
-  const onions = crate([-0.76, 0.25, 0.75], 0.06, { slug: 'onion', name: 'Red onion', accent: '#c47787' });
-  const mangoes = crate([-1.57, 0.25, -0.86], -0.17, { slug: 'mango', name: 'Mango', accent: '#ecbf63', height: 0.82 });
+  const tomatoes = crate([-2.32, 0.25, 0.64], -0.12, { kind: 'tomato', name: 'Tomato', accent: '#e99683' });
+  const onions = crate([-0.80, 0.25, 0.80], -0.10, { kind: 'onion', name: 'Red onion', accent: '#d7a7ac' });
+  const mangoes = crate([-1.57, 0.25, -0.86], -0.17, { kind: 'mango', name: 'Mango', accent: '#ecbf63' });
 
   const device = new T.Group();
   device.position.set(1.01, 0.28, -0.17);
@@ -421,8 +566,8 @@ function khetScene(scene, k) {
   };
 }
 
-function blueprintScene(scene, k) {
-  const { solid, emissive, box, object, slab, texture, panel, line, floor } = k;
+function blueprintScene(scene, k, mobile) {
+  const { solid, emissive, box, boxes, object, slab, texture, panel, line, floor } = k;
   const bezel = solid('#27213b', 0.39, 0.45);
   const dark = solid('#12182d', 0.32, 0.47);
   const plateMetal = solid('#454064', 0.53, 0.39);
@@ -437,21 +582,23 @@ function blueprintScene(scene, k) {
   plateGrid.material.opacity = 0.29;
   scene.add(plateGrid);
 
-  const title = texture(700, 128, (ctx, w, h) => {
+  const title = texture(700, 148, (ctx, w, h) => {
     ctx.fillStyle = '#19172a'; ctx.fillRect(0, 0, w, h);
-    line(ctx, 'JOB-AUTOMATOR', 28, 53, 44, '#ede7fb', 750, 'monospace');
-    line(ctx, 'ARCHITECTURE BLUEPRINT', 28, 102, 29, purple, 650, 'monospace');
+    ctx.fillStyle = purple; ctx.fillRect(0, 0, 7, h);
+    line(ctx, 'JOB-AUTOMATOR', 26, 66, 54, '#ede7fb', 750, 'monospace');
+    line(ctx, 'ARCHITECTURE BLUEPRINT', 30, 111, 31, purple, 650, 'monospace');
   });
-  panel(scene, [3.22, 0.60], [-1.45, 0.66, -2.03], title);
+  const titlePanel = panel(scene, [3.22, 0.68], [-1.45, 0.72, -2.03], title);
+  titlePanel.rotation.set(-.22, .27, 0);
   box(scene, [3.26, 0.055, 0.16], [-1.45, 0.33, -2.06], plateMetal);
 
   const layout = [
     { label: 'INPUT', detail: 'Listing criteria', x: -3.32, z: 0.29, accent: azure, stage: 0, chips: 2 },
-    { label: 'QUEUE', detail: 'Async dispatch', x: -1.72, z: 0.29, accent: purple, stage: 0, chips: 4 },
+    { label: 'QUEUE', detail: 'Async dispatch', x: -1.72, z: 0.29, accent: purple, stage: 0, chips: 0 },
     { label: 'MATCH', detail: 'Semantic scoring', x: -0.18, z: -0.87, accent: purple, stage: 1, chips: 3 },
     { label: 'FALLBACK', detail: 'Provider route', x: -0.16, z: 1.43, accent: copper, stage: 1, chips: 2 },
-    { label: 'HASH', detail: 'Dedup ledger', x: 1.57, z: 0.31, accent: copper, stage: 2, chips: 3 },
-    { label: 'ALREADY SEEN', detail: 'Hold duplicate', x: 3.37, z: 1.35, accent: red, stage: 2, chips: 1 },
+    { label: 'HASH GATE', detail: 'Dedup ledger', x: 1.57, z: 0.31, accent: copper, stage: 2, chips: 3 },
+    { label: 'HOLD', detail: 'Seen before', x: 3.37, z: 1.35, accent: red, stage: 2, chips: 1 },
     { label: 'REVIEW', detail: 'Inspect outcome', x: 3.37, z: -0.91, accent: green, stage: 3, chips: 2 },
   ];
 
@@ -462,24 +609,55 @@ function blueprintScene(scene, k) {
     slab(group, 1.36, 1.23, 0.045, [0, 0, 0], plateMetal, 0.15);
     slab(group, 1.25, 1.13, 0.21, [0, 0.06, 0], bezel, 0.13);
     const edge = emissive(accent, 0.80);
+    const seams = [];
+    const screwGeometry = new T.CylinderGeometry(.036, .036, .018, 8);
+    const screwPositions = [];
     for (const side of [-1, 1]) {
-      box(group, [0.94, 0.025, 0.024], [0, 0.116, 0.577 * side], edge);
-      for (const depth of [-0.435, 0.435]) k.cylinder(group, 0.036, 0.036, 0.018, [0.52 * side, 0.296, depth], fastener, 8);
+      seams.push({ size: [.94, .025, .024], at: [0, .116, .577 * side] });
+      seams.push({ size: [.024, .025, .83], at: [.617 * side, .116, 0] });
+      for (const depth of [-.435, .435]) screwPositions.push({ at: [.52 * side, .296, depth] });
     }
+    k.instances(group, screwGeometry, fastener, screwPositions);
     for (let i = 0; i < chips; i++) {
       box(group, [0.15, 0.093, 0.16], [(i - (chips - 1) / 2) * 0.228, 0.32, 0.33], dark);
-      box(group, [0.076, 0.006, 0.068], [(i - (chips - 1) / 2) * 0.228, 0.369, 0.33], edge);
+      seams.push({ size: [.076, .006, .068], at: [(i - (chips - 1) / 2) * .228, .369, .33] });
     }
+    boxes(group, edge, seams);
     const caption = texture(480, 205, (ctx, w, h) => {
-      ctx.fillStyle = '#231d38'; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = accent; ctx.fillRect(0, 0, 10, h);
-      line(ctx, label, 28, 95, label.length > 9 ? 50 : 71, '#f2eaff', 750, 'monospace');
-      line(ctx, detail, 29, 157, 34, accent, 650);
+      ctx.fillStyle = '#171927'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = accent; ctx.fillRect(0, 0, 10, h); ctx.fillRect(w - 24, 12, 10, 10);
+      line(ctx, label, 28, 95, label.length > 8 ? 64 : 76, '#f2eaff', 750, 'monospace');
+      line(ctx, detail, 29, 161, 38, accent, 680);
     });
     const legend = panel(group, [1.07, 0.49], [0, 0.311, -0.15], caption);
     legend.rotation.x = -Math.PI / 2;
     return { group, edge, stage };
   });
+
+  const queuedItems = [0, 1, 2].map(index => {
+    const ticket = new T.Group();
+    const accent = index === 1 ? azure : purple;
+    boards[1].group.add(ticket);
+    box(ticket, [.70, .038, .142], [0, 0, 0], dark);
+    boxes(ticket, emissive(accent, .89), [
+      { size: [.055, .007, .085], at: [-.25, .022, 0] },
+      { size: [.30, .007, .026], at: [-.014, .022, 0] },
+    ]);
+    return ticket;
+  });
+
+  const review = new T.Group();
+  scene.add(review);
+  const reviewTexture = texture(608, 302, (ctx, w, h) => {
+    ctx.fillStyle = '#16282e'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#a3e9ca'; ctx.fillRect(0, 0, 8, h); ctx.fillRect(28, 98, w - 56, 2);
+    line(ctx, 'DESIGN SCOPE', 28, 69, 48, '#eaf6ec', 760, 'monospace');
+    line(ctx, 'Public source contains', 28, 152, 29, '#a7ddca', 670);
+    line(ctx, 'README + diagrams', 28, 213, 50, '#edfaee', 770);
+    line(ctx, 'Implementation outside published scope', 28, 267, 26, '#a7ddca', 640);
+  });
+  box(review, [2.23, 1.17, .055], [0, 0, 0], plateMetal);
+  panel(review, [2.12, 1.05], [0, 0, .032], reviewTexture);
 
   const connections = [
     { route: [0, 1], points: [], tint: azure, stage: 0 },
@@ -498,19 +676,25 @@ function blueprintScene(scene, k) {
     const lane = emissive(tint, 0.25);
     const signal = emissive(tint, 0.92);
     if (dashed) {
-      for (let i = 1; i < 22; i += 2) {
-        const point = curve.getPointAt(i / 22);
-        const tangent = curve.getTangentAt(i / 22);
-        const segment = box(scene, [0.115, 0.035, 0.039], [point.x, point.y, point.z], lane);
-        segment.rotation.y = -Math.atan2(tangent.z, tangent.x);
-      }
+      const parts = Array.from({ length: 10 }, (_, i) => {
+        const progress = (i + .5) / 10;
+        const point = curve.getPointAt(progress);
+        const tangent = curve.getTangentAt(progress);
+        return { size: [.135, .024, .055], at: point.toArray(), angles: [0, -Math.atan2(tangent.z, tangent.x), 0] };
+      });
+      boxes(scene, lane, parts);
     } else {
-      object(scene, new T.TubeGeometry(curve, 28, 0.027, 8), lane, [0, 0, 0]);
+      object(scene, new T.TubeGeometry(curve, mobile ? 18 : 28, .032, mobile ? 5 : 7), lane, [0, 0, 0]);
     }
-    const pulse = k.sphere(scene, [0.073, 0.055, 0.073], [0, 0, 0], signal);
+    const pulse = new T.Group();
+    scene.add(pulse);
+    box(pulse, [.224, .057, .101], [0, 0, 0], signal);
+    box(pulse, [.060, .014, .067], [.077, .035, 0], emissive('#f1eefd'));
     return { curve, pulse, lane, signal, stage, dashed };
   });
 
+  const point = new T.Vector3();
+  const heading = new T.Vector3();
   return (phase, clock) => {
     for (const { group, edge, stage } of boards) {
       const strength = ease(clamp(1 - Math.abs(phase - stage) * 0.84));
@@ -519,23 +703,36 @@ function blueprintScene(scene, k) {
     }
     for (const [i, { curve, pulse, lane, signal, stage, dashed }] of links.entries()) {
       const strength = ease(clamp(1 - Math.abs(phase - stage) * 0.81));
-      lane.opacity = mix(0.22, dashed ? 0.83 : 0.92, strength);
+      lane.opacity = mix(0.20, dashed ? 0.82 : 0.97, strength);
       pulse.visible = strength > 0.22;
       signal.opacity = mix(0.18, 1, strength);
       if (pulse.visible) {
-        const t = 0.21 + 0.60 * ((clock * 0.59 + i * 0.22 + 0.27) % 1);
-        const point = curve.getPointAt(t);
-        pulse.position.set(point.x, point.y + 0.10, point.z);
+        const t = .23 + .54 * ((clock * .62 + phase * .59 + i * .231 + .27) % 1);
+        curve.getPointAt(t,point);
+        curve.getTangentAt(t,heading);
+        pulse.position.set(point.x, point.y + .067, point.z);
+        pulse.rotation.y = -Math.atan2(heading.z,heading.x);
       }
     }
+    for (const [index, ticket] of queuedItems.entries()) {
+      const handoff = ease(clamp((phase - index * .15) / .8));
+      ticket.position.set(mix(-.24, .26, handoff), .422 + .011 * Math.sin(clock * 2.1 + index), .21 + index * .115);
+      ticket.rotation.y = -.21 * (1 - handoff);
+    }
+    const scope = ease(clamp((phase - 2.06) / .65));
+    review.visible = scope > .02;
+    review.position.set(2.48, mix(.20, 1.42, scope), -1.90);
+    review.rotation.set(mix(-.83, -.27, scope), .32, -.04);
+    review.scale.setScalar(mix(.73, 1, scope));
   };
 }
 
 export function createCounterScene(canvas, options = {}) {
   if (!canvas) return null;
+  const initialMobile = Boolean(options.mobile ?? canvas.clientWidth < 660);
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !initialMobile, powerPreference: 'low-power' });
   } catch {
     return null;
   }
@@ -555,10 +752,10 @@ export function createCounterScene(canvas, options = {}) {
   fill.position.set(3.0, 3.9, 5.1);
   scene.add(new T.HemisphereLight('#f3ddb8', project === 'khet' ? '#192819' : '#251a2e', 2.1), key, rim, fill);
   const kit = visualKit(scene, schedule);
-  const step = project === 'khet' ? khetScene(scene, kit) : project === 'blueprint' ? blueprintScene(scene, kit) : posScene(scene, kit);
+  const step = project === 'khet' ? khetScene(scene, kit, initialMobile) : project === 'blueprint' ? blueprintScene(scene, kit, initialMobile) : posScene(scene, kit);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const state = { progress: 0, chapter: 0, local: 0, paused: reduced.matches, mobile: false, active: true };
+  const state = { progress: 0, chapter: 0, local: 0, paused: reduced.matches, mobile: initialMobile, active: true };
   let time = 0;
   let lastDraw = 0;
   let width = 0;
@@ -582,7 +779,7 @@ export function createCounterScene(canvas, options = {}) {
     if (w === 0 || h === 0) return;
     const mobile = state.mobile || w < 660;
     const aspect = w / h;
-    const ratio = Math.min(devicePixelRatio || 1, mobile ? 1.30 : 1.55);
+    const ratio = Math.min(devicePixelRatio || 1, mobile ? .87 : 1.55);
     if (width !== w || height !== h || measured !== ratio) {
       width = w;
       height = h;
@@ -596,14 +793,14 @@ export function createCounterScene(canvas, options = {}) {
     const selectedChapter = clamp(Number(state.chapter) || 0, 0, 3);
     const within = clamp(Number(state.local) || 0);
     const target = state.paused ? selectedChapter : clamp(selectedChapter + 0.92 * ease(clamp((within - 0.19) / 0.81)), 0, 3);
-    current = state.paused ? target : mix(current, target, 1 - Math.exp(-dt * 8.5));
-    if (!state.paused) time += dt;
+    current = state.paused || mobile ? target : mix(current, target, 1 - Math.exp(-dt * 8.5));
+    if (!state.paused && !mobile) time += dt;
     const from = Math.floor(current);
     const to = Math.min(3, from + 1);
     const t = ease(current - from);
     const a = shots[from];
     const b = shots[to];
-    const sway = state.paused ? 0 : 0.092 * Math.sin(time * 0.54);
+    const sway = state.paused || mobile ? 0 : 0.092 * Math.sin(time * 0.54);
     camera.position.set(mix(a.eye[0], b.eye[0], t) + sway, mix(a.eye[1], b.eye[1], t) + (mobile ? 0.50 : 0), mix(a.eye[2], b.eye[2], t) + (mobile ? 0.82 : 0));
     look.set(mix(a.look[0], b.look[0], t), mix(a.look[1], b.look[1], t), mix(a.look[2], b.look[2], t));
     camera.aspect = aspect;
@@ -612,10 +809,10 @@ export function createCounterScene(canvas, options = {}) {
     camera.updateProjectionMatrix();
     camera.projectionMatrix.elements[8] -= mobile ? 0 : mix(a.shift, b.shift, t) * clamp((aspect - 0.70) / 0.74);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-    step(current, time, dashboard);
+    step(current, mobile ? current * .62 : time, dashboard);
     renderer.render(scene, camera);
     canvas.dataset.ready = 'true';
-    if (!state.paused) schedule();
+    if (!state.paused && !mobile) schedule();
   }
 
   function schedule() {
@@ -701,6 +898,7 @@ export function createCounterScene(canvas, options = {}) {
       delete canvas.dataset.ready;
       const resources = new Set(kit.textures);
       scene.traverse((object) => {
+        if (object.isInstancedMesh) object.dispose();
         if (object.geometry) resources.add(object.geometry);
         if (object.material) resources.add(object.material);
       });

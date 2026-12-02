@@ -11,11 +11,10 @@
   "repoUrl": "https://github.com/Ridhaant/khetsetu",
   "defaultBranch": "main",
   "commitSha": "548918842ff0654d9b7521387d48ce6d87ffeb94",
-  "demo": {
+  "liveSite": {
     "url": "https://ridhaant.github.io/khetsetu/",
-    "label": "Live GitHub Pages Demo",
-    "credentialsNote": "Zero-backend static fallback enabled automatically via pilotClient.ts and pilotStore.mjs (EN/HI switch, 89-crop WebP directory, local quote receipts).",
-    "verifiedAt": "2026-11-26"
+    "note": "The GitHub Pages pilot includes the bilingual crop catalogue and browser-local quote requests.",
+    "verifiedAt": "2026-12-01"
   },
   "categories": ["Full-Stack Apps", "IPC & Data"],
   "summary": "Connects Indian produce growers and wholesale buyers with an 89-crop bilingual React frontend, Cloudflare Worker D1 edge intake, and SERIALIZABLE PostgreSQL commerce backend.",

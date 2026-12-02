@@ -1,8 +1,11 @@
 ---
+import { getCollection } from 'astro:content';
 import { projectTours } from '../data/project-tours';
 import { withBase } from '../config/site';
 import BootTerminal from './BootTerminal';
+import ProjectLinks from './ProjectLinks.astro';
 
+const sourceProjects = new Map((await getCollection('projects')).map(({ data }) => [data.slug, data]));
 const qr = withBase('/assets/sample-gemworld-label.png');
 const sweepHeights = [16, 26, 19, 38, 29, 47, 50, 39, 64, 59, 80, 61, 87, 68, 54, 37, 48, 25];
 const engineeringTraces = [
@@ -69,25 +72,32 @@ const engineeringTraces = [
         </header>
 
         <div class="story-container tour-copy">
-          {project.steps.map((step,index) => (
-            <article class="tour-step" data-tour-step data-shot={step.shot} data-layer={step.layer} data-step-label={step.label} id={`${project.id}-${step.label.toLowerCase()}`}>
-              <div class="tour-step-inner">
-                <p class="tour-kicker">{projectIndex === 0 && index === 0 ? 'Ridhaant Thackur · Software engineer' : `${project.name} / ${step.label}`}</p>
-                {projectIndex === 0 && index === 0 ? <h1>{step.title}</h1> : <h2>{step.title}</h2>}
-                <p class="tour-description">{step.description}</p>
-                <ul class="tour-details">
-                  {step.details.map(detail => <li>{detail}</li>)}
-                </ul>
-                {projectIndex === 0 && index === 0 && <div class="tour-links">
-                  <a class="story-button tour-entry" href="#algostack-price" data-tour-jump="1">Follow the first tick</a>
-                  <button class="story-button tour-replay" type="button" data-boot-replay hidden>Replay startup</button>
-                </div>}
-                {step.links && <div class="tour-links">
-                  {step.links.map(({ label, href }) => <a class="story-button" href={withBase(href)}>{label}</a>)}
-                </div>}
-              </div>
-            </article>
-          ))}
+          {project.steps.map((step,index) => {
+            const finalStep = index === project.steps.length - 1;
+            const linkSlug = step.projectSlug ?? (finalStep ? project.projectSlug ?? project.id : '');
+            const linkedProject = sourceProjects.get(linkSlug);
+            return (
+              <article class="tour-step" data-tour-step data-shot={step.shot} data-layer={step.layer} data-step-label={step.label} id={`${project.id}-${step.label.toLowerCase()}`}>
+                <div class="tour-step-inner">
+                  <p class="tour-kicker">{projectIndex === 0 && index === 0 ? 'Ridhaant Thackur · Software engineer' : `${project.name} / ${step.label}`}</p>
+                  {projectIndex === 0 && index === 0 ? <h1>{step.title}</h1> : <h2>{step.title}</h2>}
+                  <p class="tour-description">{step.description}</p>
+                  <ul class="tour-details">
+                    {step.details.map(detail => <li>{detail}</li>)}
+                  </ul>
+                  {projectIndex === 0 && index === 0 && <div class="tour-links">
+                    <a class="story-button tour-entry" href="#algostack-price" data-tour-jump="1">Follow the first tick</a>
+                    <button class="story-button tour-replay" type="button" data-boot-replay hidden>Replay startup</button>
+                  </div>}
+                  {linkedProject?.liveSite && <ProjectLinks project={linkedProject} variant="tour" />}
+                  {step.links && <div class="tour-links">
+                    {step.links.map(({ label, href }) => <a class="story-button" href={withBase(href)}>{label}</a>)}
+                  </div>}
+                  {linkedProject && !linkedProject.liveSite && <ProjectLinks project={linkedProject} variant="tour" />}
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {project.model === 'algo' && <div class="tour-float tour-market" data-tour-layer="price" data-algostack-price>
@@ -101,12 +111,17 @@ const engineeringTraces = [
             <li><i data-market-level="sell"></i>Sell Below <strong>₹124.72</strong></li>
             <li><i data-market-level="target"></i>First Target <strong>₹125.24</strong></li>
           </ul>
-          <canvas width="690" height="252" data-price-trace aria-label="Sample price line with Buy Above, Sell Below, and First Target levels" role="img"></canvas>
+          <div class="market-plot">
+            <canvas width="690" height="252" data-price-trace aria-label="Sample price line with Buy Above, Sell Below, and First Target levels" role="img"></canvas>
+            <aside class="market-telegram" data-telegram-message aria-label="Sample Telegram notification" hidden>
+              <span class="market-telegram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3.5 10.6 16.1-6.2c.7-.3 1.3.2 1.1 1L18 19c-.1.7-.8.9-1.4.5l-4.3-3.2-2.1 2c-.2.2-.4.4-.8.4l.3-4.4 8-7.2c.3-.3-.1-.5-.5-.2l-10 6.3-4-1.3c-.8-.3-.8-.9.3-1.3Z" fill="currentColor"/></svg></span>
+              <div><div class="market-telegram-meta"><b>Telegram</b><span>Sample</span></div><strong>Buy Above crossed</strong><p>DEMO ₹125.02 · Trigger ₹125.00</p></div>
+            </aside>
+          </div>
           <div class="market-alert-route" aria-label="Sample alert path from the quote feed through AlgoStack to Telegram">
             <span>Quote feed</span><i aria-hidden="true"></i><span>AlgoStack</span><i aria-hidden="true"></i><span>Telegram</span>
           </div>
           <p class="market-signal" data-price-signal role="status">Waiting for a crossing</p>
-          <p class="market-telegram" data-telegram-message hidden><b>Telegram replay</b> DEMO crossed Buy Above ₹125.00 at ₹125.02.</p>
         </div>}
 
         {project.model === 'algo' && <div class="tour-float tour-sweep" data-tour-layer="sweep">

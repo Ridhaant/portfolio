@@ -2,9 +2,9 @@ export const REPO_SLUG = 'portfolio';
 export const GITHUB_OWNER = 'Ridhaant';
 export const SITE_URL = 'https://ridhaant.github.io';
 export const BASE_PATH = `/${REPO_SLUG}`;
-export const PORTFOLIO_UPDATED_AT = '2026-11-30';
+export const PORTFOLIO_UPDATED_AT = '2026-12-02';
 /** Public résumé destination in the portfolio. */
-export const RESUME_URL: string | null = '/resume.html';
+export const RESUME_URL = '/resume.pdf';
 
 export const SITE_META = {
   author: 'Ridhaant Ajoy Thackur',
@@ -15,6 +15,7 @@ export const SITE_META = {
   githubUrl: `https://github.com/${GITHUB_OWNER}`,
   linkedinUrl: 'https://linkedin.com/in/ridhaant',
   whatsappUrl: 'https://wa.me/917021610641',
+  phoneHref: 'tel:+917021610641',
   phoneDisplay: '+91 70216 10641',
   repoUrl: `https://github.com/${GITHUB_OWNER}/${REPO_SLUG}`,
 } as const;

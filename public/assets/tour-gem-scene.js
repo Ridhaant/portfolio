@@ -10,16 +10,16 @@ const turn = 2 * pi;
 const views = [
   [[3.5, 2.55, 7.4], [0, 1.15, 0], 0.29],
   [[2.4, 2.25, 4.75], [0.05, 1.28, 0.02], 0.25],
-  [[3.9, 5.05, 6.5], [0.05, 0.38, 0.18], 0.22],
+  [[2.66, 6.81, 6.05], [0.04, 0.30, 0.19], 0.27],
   [[1.88, 3.36, 6.75], [0.11, 0.91, 0.13], 0.21],
   [[1.05, 2.64, 7.7], [0.2, 1.28, 0.12], 0.21],
 ];
 
-export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
+export function createGemScene(canvas, { qrUrl, dashboardUrl, mobile: startMobile = matchMedia('(hover: none) and (pointer: coarse)').matches } = {}) {
   if (!canvas) return null;
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !startMobile, powerPreference: 'low-power' });
   } catch {
     return null;
   }
@@ -131,7 +131,7 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
   gemGeometry.computeVertexNormals();
   const gem = new T.Mesh(gemGeometry, new T.MeshPhysicalMaterial({
     color: '#f3f8ff', vertexColors: true, metalness: 0.30, roughness: 0.075,
-    transmission: 0.24, thickness: 0.74, ior: 2.39, dispersion: 0.10,
+    transmission: startMobile ? 0 : 0.24, thickness: 0.74, ior: 2.39, dispersion: startMobile ? 0 : 0.10,
     clearcoat: 1, clearcoatRoughness: 0.055, envMapIntensity: 1.45,
   }));
   gem.frustumCulled = false;
@@ -214,11 +214,13 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
     parent.add(mesh);
     return mesh;
   }
-  function paper(parent, coordinates, z, material) {
+  function paper(parent, coordinates, z, material, edge) {
     const shape = new T.Shape();
     for (const [i, [x, y]] of coordinates.entries()) i ? shape.lineTo(x, y) : shape.moveTo(x, y);
     shape.closePath();
-    const mesh = new T.Mesh(new T.ShapeGeometry(shape), material);
+    const geometry = new T.ExtrudeGeometry(shape, { depth: 0.018, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.003, bevelSegments: 1 });
+    geometry.translate(0, 0, -0.009);
+    const mesh = new T.Mesh(geometry, [material, edge]);
     mesh.position.z = z;
     parent.add(mesh);
   }
@@ -266,30 +268,42 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
   const qrMat = imageMat(qrFallback);
   const envelope = new T.Group();
   scene.add(envelope);
-  const sheet = new T.MeshStandardMaterial({ color: '#e4ccab', roughness: 0.93, side: T.DoubleSide });
-  const fold = new T.MeshStandardMaterial({ color: '#bc9e80', roughness: 0.87, side: T.DoubleSide });
-  const flapMaterial = new T.MeshStandardMaterial({ color: '#dac2a3', roughness: 0.85, side: T.DoubleSide });
-  rect(envelope, 3.57, 2.11, 0.055, [0, 0, -0.048], sheet);
+  const sheet = new T.MeshStandardMaterial({ color: '#e3c4a0', roughness: 0.92 });
+  const crease = new T.MeshStandardMaterial({ color: '#c6a382', roughness: 0.91 });
+  const fold = new T.MeshStandardMaterial({ color: '#d6b894', roughness: 0.91 });
+  const flapMaterial = new T.MeshStandardMaterial({ color: '#e8caab', roughness: 0.90 });
+  rect(envelope, 3.57, 2.11, 0.038, [0, 0, -0.018], sheet);
+  rect(envelope, 3.45, 1.98, 0.021, [0, 0, 0.016], flapMaterial);
+  for (const direction of [-1, 1]) {
+    rect(envelope, 0.034, 2.045, 0.29, [direction * 1.758, 0, 0.15], fold);
+    rect(envelope, 3.52, 0.032, 0.29, [0, direction * 1.022, 0.15], fold);
+  }
+  const contact = plane(envelope, 0.92, 0.79, [0.034, 0.065, 0.028], new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { strength: { value: 0 } },
+    vertexShader: 'varying vec2 p; void main(){p=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'varying vec2 p; uniform float strength; void main(){float d=length((p-.5)*2.); gl_FragColor=vec4(.112,.058,.041,pow(max(0.,1.-d),1.75)*strength);}',
+  }));
   const leftFold = new T.Group();
   const rightFold = new T.Group();
   const bottomFold = new T.Group();
-  leftFold.position.set(-1.78, 0, -0.012);
-  rightFold.position.set(1.78, 0, -0.008);
-  bottomFold.position.set(0, -1.05, 0.003);
-  paper(leftFold, [[0, -1.05], [0, 0.86], [2.13, -1.05]], 0, fold);
-  paper(rightFold, [[0, -1.05], [0, 0.86], [-2.13, -1.05]], 0, fold);
-  paper(bottomFold, [[-1.78, 0], [1.78, 0], [1.78, 0.79], [0, 1.41], [-1.78, 0.79]], 0, sheet);
+  leftFold.position.set(-1.77, 0, 0.309);
+  rightFold.position.set(1.77, 0, 0.312);
+  bottomFold.position.set(0, -1.038, 0.332);
+  paper(leftFold, [[0, -1.03], [0, 0.98], [1.53, 0.57], [1.55, -0.57]], 0, fold, crease);
+  paper(rightFold, [[0, -1.03], [0, 0.98], [-1.53, 0.57], [-1.55, -0.57]], 0, fold, crease);
+  paper(bottomFold, [[-1.77, 0], [1.77, 0], [1.24, 1.24], [-1.24, 1.24]], 0, sheet, crease);
   envelope.add(leftFold, rightFold, bottomFold);
   const flap = new T.Group();
-  flap.position.set(0, 1.047, 0.023);
-  paper(flap, [[-1.78, 0], [1.78, 0], [0.09, -0.99], [0, -1.03], [-0.09, -0.99]], 0, flapMaterial);
+  flap.position.set(0, 1.038, 0.350);
+  paper(flap, [[-1.77, 0], [1.77, 0], [0.94, -1.12], [-0.94, -1.12]], 0, flapMaterial, crease);
   envelope.add(flap);
   const sticker = new T.Group();
-  sticker.position.set(0.12, 0.56, 0.055);
+  sticker.position.set(0.045, -0.17, 0.372);
   plane(sticker, 2.94, 0.87, [0, 0, 0], new T.MeshBasicMaterial({ color: '#f6eddb', toneMapped: false, side: T.DoubleSide }));
   plane(sticker, 2.03, 0.87, [-0.42, 0, 0.004], imageMat(printTexture));
   const packageQR = plane(sticker, 0.76, 0.76, [1.013, 0, 0.005], qrMat);
-  bottomFold.add(sticker);
+  envelope.add(sticker);
 
   const scan = new T.Group();
   scene.add(scan);
@@ -333,7 +347,7 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
   }
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const prefs = { progress: 0, chapter: 0, local: 0, paused: false, mobile: false, active: true };
+  const prefs = { progress: 0, chapter: 0, local: 0, paused: false, mobile: startMobile, active: true };
   const eye = new T.Vector3();
   const target = new T.Vector3();
   const pocketPoint = new T.Vector3();
@@ -350,13 +364,14 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
     const bounds = canvas.getBoundingClientRect();
     const w = Math.round(bounds.width), h = Math.round(bounds.height);
     if (!w || !h) return;
-    const scale = Math.min(devicePixelRatio || 1, 1.36, 1770 / w);
+    const mobile = prefs.mobile || w / h < 0.87;
+    const scale = Math.min(devicePixelRatio || 1, mobile ? 0.87 : 1.36, 1770 / w);
     if (w !== width || h !== height || dpr !== scale) {
       width = w; height = h; dpr = scale;
       renderer.setPixelRatio(scale);
       renderer.setSize(w, h, false);
     }
-    const calm = prefs.paused || reduced.matches;
+    const calm = prefs.paused || reduced.matches || mobile;
     const dt = previous && !calm ? Math.min(0.062, (now - previous) / 1000) : 0;
     previous = now;
     time += dt;
@@ -369,8 +384,12 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
     const [a, b] = [views[step], views[step + 1]];
     eye.set(...a[0].map((v, i) => blend(v, b[0][i], section)));
     target.set(...a[1].map((v, i) => blend(v, b[1][i], section)));
-    const mobile = prefs.mobile || w / h < 0.87;
-    if (mobile) eye.sub(target).multiplyScalar(1.16 + between(0.65, 0.96, p) * 0.10).add(target);
+    if (mobile) {
+      const packFraming = between(0.33, 0.49, p) * (1 - between(0.62, 0.75, p));
+      const scanFraming = between(0.64, 0.81, p) * 0.15;
+      const vaultFraming = between(0.83, 0.99, p) * 0.16;
+      eye.sub(target).multiplyScalar(1.16 + packFraming * 0.34 + scanFraming + vaultFraming).add(target);
+    }
     eye.x += pointerNow.x * 0.24;
     eye.y -= pointerNow.y * 0.21;
     camera.position.copy(eye);
@@ -382,29 +401,30 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
     else camera.projectionMatrix.elements[8] -= blend(a[2], b[2], section) * clamp((w / h - 0.75) / 0.57);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
-    const wrapIn = between(0.32, 0.49, p);
+    const wrapIn = between(0.32, 0.47, p);
     const wrapAway = between(0.71, 0.92, p);
+    const liftForScan = between(0.642, 0.751, p);
     envelope.visible = p > 0.32 && p < 0.92;
-    envelope.position.set(0.01 - 0.85 * wrapAway, 0.11 + 0.69 * wrapIn - 0.46 * wrapAway, blend(-0.5, 0.33, wrapIn) - 1.41 * wrapAway);
-    envelope.rotation.set(-0.95 + (p - 0.5) * 0.54, -0.29 + 0.16 * wrapAway, -0.15 + 0.24 * wrapAway);
+    envelope.position.set(0.11 - 0.67 * wrapAway, 0.16 + 0.31 * liftForScan - 0.38 * wrapAway, blend(-0.56, 0.18, wrapIn) - 1.31 * wrapAway);
+    envelope.rotation.set(blend(-pi / 2 + 0.03, -0.81, liftForScan), blend(-0.06, -0.20, liftForScan), blend(-0.05, -0.12, liftForScan));
     envelope.scale.setScalar(blend(0.035, 1.0, wrapIn) * (1 - 0.99 * wrapAway));
-    leftFold.rotation.y = blend(-2.75, 0, between(0.47, 0.57, p));
-    rightFold.rotation.y = blend(2.75, 0, between(0.485, 0.585, p));
-    bottomFold.rotation.x = blend(2.50, 0, between(0.52, 0.605, p));
-    flap.rotation.x = blend(-2.62, 0, between(0.555, 0.655, p));
-    sticker.scale.setScalar(between(0.565, 0.635, p));
+    leftFold.rotation.y = blend(-pi + 0.055, 0, between(0.514, 0.584, p));
+    rightFold.rotation.y = blend(pi - 0.055, 0, between(0.528, 0.601, p));
+    bottomFold.rotation.x = blend(pi - 0.055, 0, between(0.554, 0.622, p));
+    flap.rotation.x = blend(-pi + 0.055, 0, between(0.582, 0.65, p));
+    sticker.scale.setScalar(between(0.637, 0.667, p));
 
     // The gem stays a single mesh. Its final trajectory is relative to the folding paper.
-    const approach = between(0.35, 0.477, p);
-    const insertion = between(0.445, 0.605, p);
-    const tuck = between(0.54, 0.604, p);
-    const resizeGem = between(0.359, 0.51, p);
-    pocketPoint.set(0.04, blend(1.18, -0.17, insertion), blend(0.64, -0.57, tuck));
+    const approach = between(0.36, 0.481, p);
+    const insertion = between(0.453, 0.561, p);
+    const resizeGem = between(0.366, 0.504, p);
+    pocketPoint.set(0.04, blend(0.31, 0.065, insertion), blend(0.97, 0.229, insertion));
     envelope.localToWorld(pocketPoint);
-    stone.visible = p < 0.61;
-    stone.scale.setScalar(blend(1, 0.27, resizeGem));
+    stone.visible = p < 0.647;
+    stone.scale.setScalar(blend(1, 0.167, resizeGem));
     stone.position.set(0, 1.42 + Math.sin(time * 1.35) * 0.058, 0).lerp(pocketPoint, approach);
-    stone.rotation.set(blend(-0.1, -0.54, approach), time * 0.34 * (1 - approach) + p * 4.1, blend(-0.11, 0.04, approach));
+    stone.rotation.set(blend(-0.1, 0.018, approach), blend(time * 0.34 + p * 4.1, 1.28, approach), blend(-0.11, 0.018, approach));
+    contact.material.uniforms.strength.value = approach * blend(0.16, 0.61, insertion);
     glints.forEach((sprite, i) => {
       const pulse = calm ? (i ? 0.46 : 0.88) : 0.23 + 0.77 * Math.max(0, Math.sin(i * 1.89 + time * (2.1 + 0.24 * i))) ** 3;
       sprite.material.opacity = pulse * (1 - approach * 0.82) * (1 - insertion);
@@ -415,15 +435,15 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
     cloud.rotation.y = time * 0.043;
     fog.material.uniforms.heat.value = 0.48 + between(0.08, 0.27, p) * (1 - approach) * 0.20;
 
-    const readIn = between(0.652, 0.756, p), readAway = between(0.83, 0.95, p);
-    scan.visible = p > 0.652 && p < 0.95;
+    const readIn = between(0.685, 0.761, p), readAway = between(0.83, 0.95, p);
+    scan.visible = p > 0.685 && p < 0.95;
     scan.position.set(0.16 + readAway * 0.63, 0.92 + readIn * 0.65, 0.63 - readAway);
     scan.rotation.y = -0.19 + readAway * 0.26;
     scan.scale.setScalar((0.4 + 0.60 * readIn) * (1 - 0.78 * readAway));
     const readComplete = between(0.69, 0.759, p);
     scanCard.visible = p > 0.69;
     scanCard.scale.setScalar(Math.max(0.001, readComplete));
-    beam.position.y = calm ? 0.12 : Math.sin(time * 4.3 + p * 17) * 0.57;
+    beam.position.y = calm ? blend(0.54, -0.43, readIn) : Math.sin(time * 4.3 + p * 17) * 0.57;
     lucent.opacity = 0.48 + 0.35 * (1 - readComplete);
 
     const boardIn = between(0.80, 1.0, p);
@@ -453,7 +473,7 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
   }
 
   canvas.parentElement?.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch' || prefs.paused || reduced.matches) return;
+    if (e.pointerType === 'touch' || prefs.mobile || prefs.paused || reduced.matches) return;
     const box = canvas.getBoundingClientRect();
     pointer.set(2 * clamp((e.clientX - box.left) / Math.max(1, box.width)) - 1, 2 * clamp((e.clientY - box.top) / Math.max(1, box.height)) - 1);
   }, listener);
@@ -481,7 +501,7 @@ export function createGemScene(canvas, { qrUrl, dashboardUrl } = {}) {
     const materials = new Set(), geometries = new Set();
     scene.traverse((node) => {
       if (node.geometry) geometries.add(node.geometry);
-      if (node.material) materials.add(node.material);
+      if (node.material) (Array.isArray(node.material) ? node.material : [node.material]).forEach((material) => materials.add(material));
     });
     materials.forEach((material) => {
       if (material.map) maps.add(material.map);

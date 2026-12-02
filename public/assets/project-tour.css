@@ -116,7 +116,8 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
 .tour-market-value strong { font-size: clamp(1.43rem,4.4vw,3.5rem); line-height: 1.14; }
 .tour-market-value span { color: #cdbfd2; font: 400 .69rem/1.4 var(--mono); }
 .tour-float > p { padding: .25rem .8rem; color: #d2c3d6; font: 400 .69rem/1.4 var(--mono); }
-.tour-market canvas { width: 100%; max-height: 36vh; }
+.market-plot { position: relative; }
+.tour-market canvas { display: block; width: 100%; max-height: 36vh; }
 .tour-market { --alert-travel: 0; }
 .market-actions { display: flex; gap: .35rem; }
 .market-actions button { cursor: pointer; border: 1px solid #695470; color: #f4e8f2; background: #2c2333; padding: .25rem .44rem; font: inherit; white-space: nowrap; }
@@ -134,8 +135,13 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
 .market-alert-route i:nth-of-type(2)::before { content: ''; display: block; position: absolute; width: 5px; height: 5px; top: -2px; border-radius: 50%; background: #d2f9e9; box-shadow: 0 0 9px #7df1bb; left: clamp(0%, calc((var(--alert-travel) * 2 - 1) * 100%), 100%); opacity: clamp(0, calc(var(--alert-travel) * 12 - 4), 1); }
 .tour-market:is([data-price-state='delivered'],[data-price-state='target']) .market-alert-route span:last-child { color: #cdeeff; border-color: #6ca5c7; background: #214254; }
 .tour-market .market-signal { color: #aff0cf; }
-.tour-market .market-telegram { margin: .2rem .8rem 0; padding: .4rem .52rem; border-left: 2px solid #93d7ff; color: #e7f4fd; background: #23394b; }
-.market-telegram b { color: #a7ddfa; margin-right: .25rem; }
+.market-telegram { position: absolute; right: .58rem; bottom: .43rem; z-index: 1; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .57rem; width: min(15.6rem, 54%); padding: .55rem .62rem; color: #eef9ff; background: #102d41; border: 1px solid #569dd3; border-radius: .55rem; box-shadow: 0 8px 30px #080c17bb; }
+.market-telegram-icon { display: grid; place-items: center; width: 1.65rem; height: 1.65rem; background: #42a9eb; color: #fff; border-radius: 50%; }
+.market-telegram-icon svg { width: 72%; height: 72%; }
+.market-telegram-meta { display: flex; align-items: center; justify-content: space-between; gap: .3rem; margin-bottom: .16rem; color: #a5d8fd; font: 500 .68rem/1.2 var(--mono); }
+.market-telegram-meta span { color: #b4c9db; }
+.market-telegram strong { font-size: .82rem; }
+.market-telegram p { color: #d3e3ee; font: 400 .67rem/1.3 var(--mono); margin-top: .15rem; }
 .tour-sweep-grid { display: flex; align-items: end; gap: 1.8%; height: min(33vh,275px); padding: 1rem .8rem; perspective: 500px; }
 .tour-sweep-grid i { display: block; flex: 1; height: calc(var(--sample-height) * var(--tour-local, .2)); min-height: 5%; background: linear-gradient(90deg,#7651b8 65%,#bd97fa 66%); border-top: 2px solid #edcaff; box-shadow: 1px 1px 20px #b585ff44; transform: skewY(-8deg); }
 .tour-trace > p { padding: .66rem .85rem .12rem; }
@@ -180,7 +186,6 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
   .tour-project[data-tour-mode='immersive'] { height: calc(var(--tour-frame) * (var(--tour-duration) - .18)); }
   .tour-art { top: calc(var(--tour-frame) * .30); height: calc(var(--tour-frame) * .70); }
   .tour-poster { object-fit: cover; object-position: 68% 68%; }
-  .tour-vignette { background: linear-gradient(0deg,var(--tour-bg),transparent 22%,transparent 65%,var(--tour-bg)); }
   .tour-hud { inset-block-start: .62rem; }
   .tour-hud p { font-size: .62rem; }
   .tour-hud p:first-child span + span { display: none; }
@@ -199,7 +204,14 @@ html[data-boot='pending'] .boot-overlay, html[data-boot='running'] .boot-overlay
   .tour-float { right: auto; left: 1.25rem; top: 52%; width: calc(100% - 2.5rem); transform: none; }
   .tour-float.tour-market { top: 45%; }
   .tour-float.tour-record[data-tour-layer='record'] { top: 43%; }
-  .tour-market canvas { max-height: 14vh; }
+  .tour-market canvas { max-height: 16svh; }
+  .market-telegram { width: min(12.1rem, 59%); right: .36rem; bottom: .36rem; padding: .35rem .4rem; gap: .35rem; box-shadow: none; }
+  .market-telegram-icon { width: 1.25rem; height: 1.25rem; }
+  .market-telegram-meta, .market-telegram p { font-size: .59rem; }
+  .market-telegram strong { font-size: .73rem; }
+  .tour-vignette { background: linear-gradient(0deg,var(--tour-bg),transparent 22%,transparent 65%,var(--tour-bg)); }
+  .tour-float { box-shadow: none; }
+  .tour-step :is(h1,h2) { text-shadow: 0 2px 12px #101018ab; }
   .market-levels { gap: .23rem .38rem; font-size: .58rem; margin-inline: .65rem; }
   .market-alert-route { font-size: .61rem; margin-inline: .65rem; }
   .tour-packet-picture img { max-height: 10svh; }

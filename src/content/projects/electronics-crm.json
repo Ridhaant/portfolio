@@ -11,11 +11,10 @@
   "repoUrl": "https://github.com/Ridhaant/Electronics-Crm-",
   "defaultBranch": "main",
   "commitSha": "2e301399ec653705efb62468cd56cf6740abc924",
-  "demo": {
+  "liveSite": {
     "url": "https://ridhaant.github.io/Electronics-Crm-/",
-    "label": "Live GitHub Pages Demo",
-    "credentialsNote": "Sign in as owner@soneja.com / Soneja@123 (uses browser-resident handleMockApi when backend API is unmounted).",
-    "verifiedAt": "2026-11-26"
+    "note": "The GitHub Pages build opens the distribution CRM sign-in. The recording below shows the workflow with sample data.",
+    "verifiedAt": "2026-12-01"
   },
   "categories": ["Full-Stack Apps", "IPC & Data"],
   "summary": "Indian wholesale electronics distribution ERP reconciling per-model TV stock, multi-tranche dealer credit aging, and 18% GST Input Tax Credit waterfalls.",

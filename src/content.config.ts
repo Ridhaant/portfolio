@@ -42,11 +42,10 @@ const projectSchema = z.object({
   commitSha: z.string(),
   updatedAt: z.string().default('2026-11-30'),
   blueprintOnly: z.boolean().default(false),
-  demo: z
+  liveSite: z
     .object({
       url: z.url(),
-      label: z.string(),
-      credentialsNote: z.string().optional(),
+      note: z.string().optional(),
       verifiedAt: z.string(),
     })
     .optional(),
