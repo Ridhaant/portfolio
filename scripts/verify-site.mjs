@@ -33,6 +33,7 @@ const SLUGS = [
   'gem-vault',
   'electronics-crm',
   'om-dehlii-darbar-pos',
+  'om-dehlii-darbar-website',
   'job-automator',
 ];
 
@@ -374,15 +375,61 @@ try {
   if (resetCrmStatus !== 'overdue') throw new Error('CRM reset did not restore overdue state');
   summary.crmLive = true;
 
-  // 5d. Verify remaining project cards, 9 live <video> elements, What Does / Doesn't panels, and source links
+  // 5d. Verify remaining project cards, 9 live <video> elements, What Does / Doesn't panels, and strict GitHub/Live link rules
   const projCount = await page.locator('#projects .c3-card').count();
-  if (projCount !== 10) throw new Error(`Expected 10 project cards, got ${projCount}`);
+  if (projCount !== 11) throw new Error(`Expected 11 project cards, got ${projCount}`);
   const videoCount = await page.locator('#projects video').count();
   if (videoCount !== 9) throw new Error(`Expected 9 real-time project videos, got ${videoCount}`);
   const scopeCount = await page.locator('#projects .c3-scope-grid').count();
-  if (scopeCount !== 10) throw new Error(`Expected 10 What-It-Does / Does-Not-Do panels, got ${scopeCount}`);
+  if (scopeCount !== 11) throw new Error(`Expected 11 What-It-Does / Does-Not-Do panels, got ${scopeCount}`);
   const ghCount = await page.locator('#projects a[href*="github.com/"]').count();
-  if (ghCount < 10) throw new Error(`Missing GitHub links on cards: ${ghCount}`);
+  if (ghCount < 11) throw new Error(`Missing GitHub links on cards: ${ghCount}`);
+
+  const expectedLiveSlugs = new Set([
+    'khetsetu',
+    'gem-vault',
+    'electronics-crm',
+    'om-dehlii-darbar-pos',
+    'om-dehlii-darbar-website',
+  ]);
+  for (const slug of SLUGS) {
+    const card = page.locator(`#project-${slug}`);
+    const hasRepo = (await card.locator('.c3-cta-group a[href*="github.com/"]').count()) >= 1;
+    const liveCount = await card.locator('.c3-cta-group a:has-text("Live website")').count();
+    if (!hasRepo) throw new Error(`Missing GitHub repo CTA on lab card ${slug}`);
+    if (expectedLiveSlugs.has(slug) && liveCount !== 1) {
+      throw new Error(`Expected 1 Live website link on ${slug}, got ${liveCount}`);
+    }
+    if (!expectedLiveSlugs.has(slug) && liveCount !== 0) {
+      throw new Error(`Unexpected Live website link on non-web project ${slug}: ${liveCount}`);
+    }
+  }
+
+  for (const [route, cardSel] of [
+    ['/', '.feature-project, .work-card'],
+    ['/projects/', '.project-card'],
+  ]) {
+    await page.goto(`${BASE}${route}`, { waitUntil: 'load' });
+    const cards = await page.locator(cardSel).evaluateAll((els) =>
+      els.map((el) => {
+        const links = [...el.querySelectorAll('a[href]')];
+        const caseHref = links.find((a) => /\/projects\/[^/]+\/$/.test(a.getAttribute('href') || ''))?.getAttribute('href') || '';
+        const slug = caseHref.split('/').filter(Boolean).pop() || '';
+        const ghCount = links.filter((a) => (a.getAttribute('href') || '').includes('github.com/')).length;
+        const liveCount = links.filter((a) => /live website/i.test(a.textContent || '')).length;
+        return { slug, ghCount, liveCount };
+      }),
+    );
+    if (cards.length !== 11) throw new Error(`Expected 11 cards on ${route}, got ${cards.length}`);
+    for (const c of cards) {
+      if (c.ghCount < 1) throw new Error(`Missing GitHub link on ${route} card ${c.slug}`);
+      const wantLive = expectedLiveSlugs.has(c.slug) ? 1 : 0;
+      if (c.liveCount !== wantLive) {
+        throw new Error(`Expected ${wantLive} Live website link(s) on ${route} card ${c.slug}, got ${c.liveCount}`);
+      }
+    }
+  }
+  await page.goto(LAB, { waitUntil: 'load' });
 
   // 6. Axe WCAG AA Light + Dark
   await page.locator('#theme-toggle-btn').click();
@@ -483,7 +530,7 @@ try {
     cards: document.querySelectorAll('.project-card').length,
     faqs: document.querySelectorAll('.faq-item').length,
   }));
-  if (!summary.noJs.h1 || summary.noJs.cards !== 10) {
+  if (!summary.noJs.h1 || summary.noJs.cards !== 11) {
     throw new Error(`No-JS check failed: ${JSON.stringify(summary.noJs)}`);
   }
   await noJsCtx.close();

@@ -1120,7 +1120,7 @@ export default function PersistentStoryStage({ basePath }: PersistentStoryStageP
         }
         .stage-floating-hud {
           position: absolute;
-          top: 5.1rem;
+          top: 7.25rem;
           right: 1.5rem;
           display: flex;
           align-items: center;

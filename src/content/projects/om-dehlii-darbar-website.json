@@ -1,0 +1,108 @@
+{
+  "slug": "om-dehlii-darbar-website",
+  "title": "Om's Dehlii Darbar Mithaiwala Website",
+  "order": 10,
+  "featured": false,
+  "archived": false,
+  "forked": false,
+  "license": "Proprietary Client Production Deployment",
+  "primaryLanguage": "HTML / CSS / JavaScript",
+  "repoName": "Our-Website",
+  "repoUrl": "https://github.com/omsdehliidarbarmithaiwala/Our-Website",
+  "defaultBranch": "main",
+  "commitSha": "b960a581eeeb02b5f2d51f1ebe64a7e25e86b119",
+  "updatedAt": "2026-12-04",
+  "blueprintOnly": false,
+  "liveSite": {
+    "url": "https://omsdehliidarbarmithaiwala.github.io/Our-Website/",
+    "note": "Live 9-page storefront for Om's Dehlii Darbar Mithaiwala (Lower Parel, Mumbai) with printed-rate menu search and 1-tap pre-filled WhatsApp ordering.",
+    "verifiedAt": "2026-12-04"
+  },
+  "categories": ["Client & Commercial", "Full-Stack Apps"],
+  "summary": "Zero-framework 9-page bilingual commercial website built for Om's Dehlii Darbar Mithaiwala (Lower Parel, Mumbai, est. 1947) with a single-file printed menu catalog, instant search filtering, and pre-filled WhatsApp order links.",
+  "problem": "Local traditional sweet shops face high third-party marketplace commissions and outdated static menus, while shop staff need a non-technical way to update seasonal items and printed kg/piece rates without breaking layout markup.",
+  "contribution": "Built the static 9-page storefront (`index.html`, `menu.html`, `sweets.html`, `assortments.html`, `boxes.html`, `corporate.html`, `ganpati.html`, `story.html`, `visit.html`), single-source catalog (`assets/js/products.js`, 69 lines), and client renderer (`assets/js/site.js`, 733 lines) with self-hosted WebP imagery, `.woff2` fonts, and schema.org SEO.",
+  "architecture": "Pure browser-side HTML/CSS/ES5 renderer (`site.js`) reads catalog, festival season banners, hampers, and FAQ data from `products.js` (`SHOP`, `SEASON`, `PRODUCTS`, `BOXES`, `HAMPERS`) and compiles dynamic search/category grids plus encoded `wa.me/91...` order URLs with zero backend or build step.",
+  "howItWorks": [
+    "Single data module `assets/js/products.js` stores English and Hindi Devanagari item names, live visibility toggles, price tiers, and seasonal date rules in one editable structure.",
+    "`assets/js/site.js` renders menu cards across 9 static pages, powers live category pills and search on `menu.html`, and auto-switches festival banners by date.",
+    "`waLink()` and `productWa()` encode the exact sweet name and INR unit rate into one-tap `wa.me` links (81 verified links on `/`, 88 on `menu.html`) with LocalBusiness JSON-LD and geo metadata."
+  ],
+  "whatItDoes": [
+    "Serves 9 fast, self-hosted static pages with live category/keyword menu filtering, print-ready menu formatting, and 1-tap WhatsApp order pre-fill for walk-in and festival customers.",
+    "Updates both storefront rate cards and outbound WhatsApp order text from a single `products.js` catalog edit without frameworks, cookies, or browser storage."
+  ],
+  "whatItDoesNotDo": [
+    "Does NOT include an online checkout cart, server-side order database, or UPI/card payment gateway (all orders route to shop WhatsApp).",
+    "Does NOT run user accounts or live kitchen inventory counters (counter billing is handled separately by `omsdehliidarbarmithaiwala/Billing`)."
+  ],
+  "verificationSummary": "Live Chromium inspection of https://omsdehliidarbarmithaiwala.github.io/Our-Website/ (commit b960a58) returned HTTP 200 across `/` and `menu.html` with 81 homepage and 88 menu WhatsApp order links (2026-12-04).",
+  "tradeoff": "Shipping vanilla ES5 JavaScript over GitHub Pages with self-hosted assets and WhatsApp handoff guarantees zero hosting cost and instant reliability for non-technical shop owners, at the deliberate cost of omitting server-backed carts and online payments.",
+  "skillsDemonstrated": [
+    "Single-source ES5 catalog architecture",
+    "WhatsApp URL pre-fill commerce UX",
+    "Self-hosted WebP & WOFF2 optimization",
+    "Schema.org LocalBusiness & Geo SEO",
+    "Bilingual EN/Devanagari storefront UI"
+  ],
+  "sourceLinks": [
+    {
+      "label": "assets/js/site.js (733 lines storefront renderer & waLink/productWa builders)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Our-Website/blob/b960a581eeeb02b5f2d51f1ebe64a7e25e86b119/assets/js/site.js",
+      "kind": "code"
+    },
+    {
+      "label": "assets/js/products.js (Single-file menu, festival & rate data)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Our-Website/blob/b960a581eeeb02b5f2d51f1ebe64a7e25e86b119/assets/js/products.js",
+      "kind": "code"
+    },
+    {
+      "label": "index.html (JSON-LD LocalBusiness schema & hero storefront)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Our-Website/blob/b960a581eeeb02b5f2d51f1ebe64a7e25e86b119/index.html",
+      "kind": "code"
+    },
+    {
+      "label": "README.md (Storefront update guide for shop owners)",
+      "url": "https://github.com/omsdehliidarbarmithaiwala/Our-Website/blob/b960a581eeeb02b5f2d51f1ebe64a7e25e86b119/README.md",
+      "kind": "readme"
+    }
+  ],
+  "benchmarks": [
+    {
+      "label": "Live storefront pages & WhatsApp order links verified",
+      "value": "9 HTML pages in sitemap.xml · 81 home / 88 menu wa.me order links (HTTP 200)",
+      "backend": "Vanilla HTML5 / CSS / ES5 (site.js 733 lines) on GitHub Pages",
+      "hardware": "Chromium 1440x900 desktop live capture",
+      "workload": "Homepage & Official Menu & Price List render, WebP/WOFF2 load, WhatsApp pre-fill link audit",
+      "sourceNote": "Measured directly against https://omsdehliidarbarmithaiwala.github.io/Our-Website/ on 2026-12-04."
+    }
+  ],
+  "visual": {
+    "kind": "screenshot",
+    "src": "/images/oms-website-home.webp",
+    "width": 1440,
+    "height": 900,
+    "alt": "Om's Dehlii Darbar Mithaiwala live storefront displaying handcrafted modaks hero, shop by counter navigation, and WhatsApp ordering buttons",
+    "caption": "High-DPI live capture of Om's Dehlii Darbar Mithaiwala homepage storefront (Lower Parel, est. 1947).",
+    "simulated": false
+  },
+  "gallery": [
+    {
+      "src": "/images/oms-website-home.webp",
+      "width": 1440,
+      "height": 900,
+      "label": "Home Storefront",
+      "alt": "Om's Dehlii Darbar Mithaiwala homepage storefront with Modak hero banner, category tiles, and WhatsApp order CTA",
+      "caption": "Live storefront landing page showing festival hero, category navigation, and WhatsApp ordering entry point."
+    },
+    {
+      "src": "/images/oms-website-menu.webp",
+      "width": 1440,
+      "height": 900,
+      "label": "Menu & Rate Search",
+      "alt": "Official Menu and Price List page showing category pills, instant search input, English/Hindi product cards, and print/WhatsApp actions",
+      "caption": "Official Menu & Price List (`menu.html`) with live category pills, search filtering, and bilingual product cards."
+    }
+  ],
+  "assetCredit": "Captured live from https://omsdehliidarbarmithaiwala.github.io/Our-Website/ (omsdehliidarbarmithaiwala/Our-Website) built by Ridhaant Thackur."
+}

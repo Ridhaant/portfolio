@@ -106,7 +106,7 @@ export default function ChapterThreeShowcase({
     }
     if (
       filter === 'Client & Commercial' &&
-      !['gem-vault', 'electronics-crm', 'khetsetu', 'om-dehlii-darbar-pos'].includes(p.slug)
+      !['gem-vault', 'electronics-crm', 'khetsetu', 'om-dehlii-darbar-pos', 'om-dehlii-darbar-website'].includes(p.slug)
     ) {
       return false;
     }

@@ -99,7 +99,7 @@ const corePrinciples = [
         </p>
 
         <div class="hero-metrics-strip mono-code" aria-label="Verified engineering highlights">
-          <div><span class="metric-val">10</span> Systems audited (9 real-time videos)</div>
+          <div><span class="metric-val">{rawProjects.length}</span> Systems audited (9 real-time videos)</div>
           <div><span class="metric-val">47.48M/s</span> VectorSweep NumPy peak</div>
           <div><span class="metric-val">97.55%ile</span> JEE Mains · B.Tech CSE</div>
         </div>
@@ -152,7 +152,7 @@ const corePrinciples = [
               Audited Systems, Real-Time Videos &amp; Live Apps ({rawProjects.length})
             </h2>
             <p class="prose-measure concise-lead">
-              Watch live Chromium execution walkthroughs and inspect exact capabilities vs. known test gaps across <strong>AlgoStack</strong>, <strong>Nexus-Price-Bus</strong>, <strong>VectorSweep</strong>, <strong>SentiTrade</strong>, <strong>SentinelVault</strong>, <strong>KhetSetu</strong>, <strong>Gem-Vault</strong>, <strong>Electronics CRM</strong>, <strong>Om&apos;s Dehlii Darbar POS</strong>, and blueprint <strong>Job-Automator</strong>.
+              Watch live Chromium execution walkthroughs and inspect exact capabilities vs. known test gaps across <strong>AlgoStack</strong>, <strong>Nexus-Price-Bus</strong>, <strong>VectorSweep</strong>, <strong>SentiTrade</strong>, <strong>SentinelVault</strong>, <strong>KhetSetu</strong>, <strong>Gem-Vault</strong>, <strong>Electronics CRM</strong>, <strong>Om&apos;s Dehlii Darbar POS</strong>, <strong>Om&apos;s Dehlii Darbar Website</strong>, and blueprint <strong>Job-Automator</strong>.
             </p>
           </div>
           <a href={withBase('/projects/')} class="btn-secondary">
@@ -168,7 +168,7 @@ const corePrinciples = [
           </summary>
           <div class="meta-drawer-body">
             <p class="audit-note mono-code">
-              GitHub audit ({githubInventory.audited_at.slice(0, 10)}): {githubInventory.total_owned_public_repos} owned public repos (0 forks, 0 archived). Added client retail build <code>omsdehliidarbarmithaiwala/Billing</code> and transparently flagged <code>Job-Automator</code> as a docs/SVG blueprint (`0` runnable files) and <code>AlgoStack-Public</code> (`0`-byte stubs). Upgraded over the exported Framer Flint site (`h1=0`, React #405 hydration mismatch, dead `javascript:void(0)` cards, zero WebGL/video) with full procedural Three.js, GLSL shaders, 9 live videos, and WCAG AA accessibility.
+              GitHub audit ({githubInventory.audited_at.slice(0, 10)}): {githubInventory.total_owned_public_repos} owned public repos (0 forks, 0 archived). Added client retail builds <code>omsdehliidarbarmithaiwala/Billing</code> and <code>omsdehliidarbarmithaiwala/Our-Website</code> and transparently flagged <code>Job-Automator</code> as a docs/SVG blueprint (`0` runnable files) and <code>AlgoStack-Public</code> (`0`-byte stubs). Upgraded over the exported Framer Flint site (`h1=0`, React #405 hydration mismatch, dead `javascript:void(0)` cards, zero WebGL/video) with full procedural Three.js, GLSL shaders, 9 live videos, and WCAG AA accessibility.
             </p>
             <DemoAccessPlayground client:idle />
           </div>

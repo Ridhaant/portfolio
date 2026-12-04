@@ -2,7 +2,7 @@ export const REPO_SLUG = 'portfolio';
 export const GITHUB_OWNER = 'Ridhaant';
 export const SITE_URL = 'https://ridhaant.github.io';
 export const BASE_PATH = `/${REPO_SLUG}`;
-export const PORTFOLIO_UPDATED_AT = '2026-12-02';
+export const PORTFOLIO_UPDATED_AT = '2026-12-04';
 /** Public résumé destination in the portfolio. */
 export const RESUME_URL = '/resume.pdf';
 
